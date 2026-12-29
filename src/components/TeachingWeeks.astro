@@ -54,6 +54,7 @@ const cols = 16;
   .tw {
     margin: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
   .tw-grid {
@@ -74,6 +75,30 @@ const cols = 16;
     font-weight: 700;
     font-size: var(--fs-sm);
     display: grid;
+  }
+  /* On phones the row's name sits above its 16 boxes, so all of them fit. */
+  @media (max-width: 640px) {
+    .tw-row {
+      min-width: 0;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+    }
+    .tw-label {
+      grid-column: 1 / -1;
+      border-right: 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      padding: 0.6rem 0 0.35rem;
+    }
+    .tw-head .tw-label {
+      display: none;
+    }
+    .tw-num {
+      font-size: 0.625rem;
+    }
+    .tw-cell {
+      min-height: 2.1rem;
+    }
   }
   .tw-label small {
     font-weight: 400;
