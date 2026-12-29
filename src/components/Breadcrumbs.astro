@@ -1,7 +1,7 @@
 ---
 interface Props {
   items: { label: string; href?: string }[];
-  /** A full-width navy strip above the compact hero. Off inside InstHero, which has its own container. */
+  /** A full-width navy strip above the compact hero. Used on every inner page. */
   strip?: boolean;
 }
 const { items, strip = false } = Astro.props;
@@ -18,7 +18,7 @@ const ld = {
 };
 ---
 
-<nav class:list={['crumbs on-dark', { strip }]} aria-label="Breadcrumb">
+<nav class:list={['crumbs', { strip }]} aria-label="Breadcrumb">
   <ol class:list={{ container: strip }}>
     {
       all.map((c, i) => (
