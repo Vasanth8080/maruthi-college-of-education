@@ -5,12 +5,13 @@ import type { Verification, Verified } from '../data/types';
  * preview deploy with PUBLIC_SHOW_PENDING=true). Production only ever
  * renders VERIFIED content.
  */
-export const showPending: boolean =
-  import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_PENDING === 'true';
-
-/** Notes about figures still to come also show on Vercel previews, so the layout can be judged. Never on the live site. */
 const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
-export const showSlots: boolean = showPending || buildEnv.VERCEL_ENV === 'preview';
+
+/** Also on Vercel preview deployments, so the college office can see what is still owed. Never on the live site. */
+export const showPending: boolean =
+  import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_PENDING === 'true' || buildEnv.VERCEL_ENV === 'preview';
+
+export const showSlots: boolean = showPending;
 
 export function isPublishable(status: Verification): boolean {
   if (status === 'VERIFIED') return true;
