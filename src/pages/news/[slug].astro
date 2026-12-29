@@ -48,7 +48,7 @@ const jsonLd = {
     <article class="article prose">
       <p class="meta">
         <time datetime={eventDate}>{formatted}</time>
-        {item.venue && <> · {item.venue}</>}
+        {item.venue && <>, {item.venue}</>}
       </p>
 
       {hero && (
@@ -78,8 +78,8 @@ const jsonLd = {
             {item.sources.map((source) => (
               <li>
                 {external(source.url) ? <a href={external(source.url)} target="_blank" rel="noopener">{source.label}</a> : source.label.replace('maruthicollegeedu.org', 'earlier college website')}
-                {source.publication && <> · {source.publication}</>}
-                {source.publishedDate && <> · {source.publishedDate}</>}
+                {source.publication && <>, {source.publication}</>}
+                {source.publishedDate && <>, {source.publishedDate}</>}
               </li>
             ))}
           </ul>

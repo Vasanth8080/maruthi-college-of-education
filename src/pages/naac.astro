@@ -54,7 +54,7 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
 
   <Section variant="alt" title="Approval and affiliation records">
     <ul class="doc-list">
-      {affiliation.map((d) => <li><a href={d.href}>{d.title}</a> <span>{d.period} · {d.format}</span></li>)}
+      {affiliation.map((d) => <li><a href={d.href}>{d.title}</a> <span>{d.period}, {d.format}</span></li>)}
     </ul>
     <p style="margin-top:1rem"><a class="link-arrow" href="/mandatory-disclosures/#documents">All published documents</a></p>
   </Section>

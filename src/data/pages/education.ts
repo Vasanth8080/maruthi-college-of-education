@@ -217,7 +217,7 @@ export const educationPages: PageContent[] = [
     description: 'Labs and learning spaces at Maruthi College of Education: computer and language labs, science and psychology labs, ICT resource centre, library, seminar hall and sports courts.',
     heading: 'Spaces for learning to teach',
     lede: 'Student-teachers practise speaking, planning and teaching in the college’s classrooms and labs, including computer and language labs where 20 students work at a time.',
-    photo: photos.eduLanguageLab,
+    photo: photos.eduLibrary,
     institution: inst,
     primary: visit,
     secondary: enquiry,
