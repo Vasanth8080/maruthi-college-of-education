@@ -1,5 +1,5 @@
 ---
-/** Closing band of an institution page: come and see it, with the enquiry in gold. */
+/** Closing band: the blackboard, with a photo of the college beside it. */
 import { admissionContact, institutionFromPath } from '../data/site';
 interface Props {
   title: string;
@@ -15,15 +15,15 @@ const { title, text, enquireHref, visitHref, photo, pos = '50% 50%' } = Astro.pr
 const phone = admissionContact(institutionFromPath(enquireHref));
 ---
 
-<section class="container visit" aria-labelledby="visit-h">
-  <div class="visit-stage on-dark">
+<section class="visit on-dark" aria-labelledby="visit-h">
+  <div class="container visit-stage">
     <div>
       <h2 id="visit-h">{title}</h2>
       <p>{text}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
         <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-        <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Admissions: {phone.display}</a>
+        <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
       </div>
     </div>
     <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />
@@ -32,27 +32,26 @@ const phone = admissionContact(institutionFromPath(enquireHref));
 
 <style>
   .visit {
-    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--board);
+    color: var(--chalk);
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem);
   }
   .visit-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
-    padding: clamp(1.75rem, 4.5vw, 3.5rem);
-    border-radius: var(--r-lg);
-    background: radial-gradient(120% 120% at 0% 100%, var(--lc-ink-2) 0%, var(--lc-ink) 55%, var(--lc-ink-3) 100%);
-    color: #fff;
   }
   h2 {
-    color: #fff;
-    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-    line-height: 1.1;
-    margin: 0 0 0.9rem;
+    color: var(--chalk);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    line-height: 1.08;
+    margin: 0 0 1rem;
   }
   p {
-    color: var(--lc-text);
-    margin: 0 0 1.5rem;
+    color: var(--chalk-2);
+    margin: 0 0 1.75rem;
     max-width: 32rem;
   }
   img {

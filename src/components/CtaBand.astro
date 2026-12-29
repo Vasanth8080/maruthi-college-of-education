@@ -21,8 +21,9 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
+  /* The blackboard: chalk on slate, the one dark band on a page. */
   .cta-band {
-    background: var(--navy);
+    background: var(--board);
     color: var(--lc-text);
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
@@ -37,8 +38,9 @@ const { headline, text, primary, secondary } = Astro.props;
     }
   }
   h2 {
-    color: #fff;
-    font-size: var(--fs-xl);
+    color: var(--chalk);
+    font-size: var(--fs-2xl);
+    font-weight: 400;
     margin-bottom: 0.4rem;
   }
   p {

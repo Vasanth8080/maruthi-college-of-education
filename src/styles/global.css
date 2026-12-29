@@ -1,212 +1,90 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/caveat';
 
+/*
+ * Maruthi College of Education: "the ruled notebook".
+ * The material of teacher training in Tamil Nadu: a long ruled notebook with
+ * pale blue lines and a red margin rule, royal-blue fountain-pen ink, the red pen
+ * that ticks and corrects, and the classroom blackboard. Nothing here is shared
+ * with the group site's look; only the Maruthi name and contacts are.
+ */
 :root {
-  /* Palette */
-  --ink: #16241d;
-  --ink-2: #3b4a42;
-  --ink-3: #5a675f; /* ≥5:1 on paper, paper-2 and white (WCAG AA) */
-  --paper: #f6f5f0;
-  --paper-2: #ebe8dd;
+  /* Paper and ink */
+  --paper: #fbfbf8;        /* notebook page */
+  --paper-2: #f1f3f2;      /* the next page, for alternating sections */
   --surface: #ffffff;
-  --line: #e0ddd2;
-  --line-2: #cbc7b8;
-  --line-input: #7d8797;
-  --focus: var(--lc-ink);
-
-  /* The one navy and the one gold. --lc-* are the values; these are the everyday names. */
-  --navy: var(--lc-ink);
-  --navy-2: var(--lc-ink-2);
-  --navy-ink: var(--lc-ink-3);
-  --marigold: var(--lc-gold);
-  --marigold-hover: #f7be6e;
+  --ink: #1b1f2a;          /* graphite, for text */
+  --ink-2: #434a59;
+  --ink-3: #5c6372;        /* ≥5:1 on paper */
+  --rule: #cbd8e6;         /* the notebook's blue lines */
+  --rule-2: #9fb3cb;
+  --margin: #c8382e;       /* the red margin rule, as a line */
+  --red-pen: #b3302a;      /* red pen, for marks and short notes (5.6:1) */
+  --royal: #2b3889;        /* royal-blue ink: links and the main action */
+  --royal-2: #1f2a6e;
+  --board: #1f2b27;        /* blackboard */
+  --board-2: #2a3833;
+  --chalk: #ecebe4;
+  --chalk-2: #c7cbc3;
   --error: #b3261e;
 
-  /* Institution colours: identity marks only, where all four appear together */
-  --c-school: #2a7052;
-  --c-poly: #1f5ea8;
-  --c-edu: #74418f;
-  --c-hotel: #a64b26;
-  /* The logo's green: ticks, links and small accents on every page */
-  --accent: var(--brand-green-ink);
-
-  /* Frame system (Forest and marigold; the names say navy for history) */
-  --lc-ink: #1e4a36;
-  --lc-ink-2: #2a6047;
-  --lc-ink-3: #123123;
-  --lc-gold: #f2a341;
-  --lc-text: #e2efe6;
-  --lc-text-2: #c8dccf;
-  --lc-muted: #b8d2c2;
-  /* The same frame, shade and gold as plain RGB numbers, for see-through layers. */
-  --frame-rgb: 30 74 54;
-  --shade-rgb: 18 49 35;
-  --gold-rgb: 242 163 65;
-  /* Brand green from the Maruthi logo (the open book) and the old site.
-     Logo #00b050 for marks and fills; -ink for text on light; -on-dark for text on navy. */
-  --brand-green: #2fa866;
-  --brand-green-ink: #1b6e42;
-  --brand-green-on-dark: #f5c784;
-  --brand-green-tint: #e4f1e8;
-  /* Institution accents that read on navy */
-  --c-school-on-dark: #8fd9b0;
-  --c-poly-on-dark: #9cc3f2;
-  --c-edu-on-dark: #d2b2e6;
-  --c-hotel-on-dark: #f2ad8a;
+  /* Names the shared components already use, mapped onto this palette. */
+  --line: var(--rule);
+  --line-2: var(--rule-2);
+  --line-input: #7a8496;
+  --focus: var(--royal);
+  --navy: var(--board);
+  --navy-2: var(--royal);
+  --navy-ink: var(--ink);
+  --marigold: var(--royal);
+  --marigold-hover: var(--royal-2);
+  --accent: var(--royal);
+  --c-edu: var(--royal);
+  --brand-green-ink: var(--royal);
+  --brand-green-on-dark: var(--chalk);
+  --lc-ink: var(--board);
+  --lc-ink-2: var(--board-2);
+  --lc-ink-3: #16201c;
+  --lc-gold: var(--chalk);
+  --lc-text: var(--chalk);
+  --lc-text-2: var(--chalk-2);
+  --lc-muted: var(--chalk-2);
+  --frame-rgb: 31 43 39;
+  --shade-rgb: 22 32 28;
+  --gold-rgb: 236 235 228;
 
   --pending-bg: #fff4d6;
   --pending-ink: #7a5300;
 
-  /* Type */
-  --f-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  /* Type: Literata is a book face; Atkinson Hyperlegible was drawn for readers who
+     struggle with letterforms. Caveat is the red pen, for a few short notes only. */
+  --f-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-hand: 'Caveat Variable', 'Segoe Print', cursive;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
   --fs-lg: 1.25rem;
-  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
-  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
-  --fs-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
+  --fs-xl: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  --fs-2xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.625rem);
+  --fs-3xl: clamp(2.375rem, 1.6rem + 3.4vw, 4rem);
 
-  /* Space & shape */
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --max: 76rem;
-  --r-sm: 6px;
-  --r: 12px;
-  --r-lg: 20px;
-  --shadow: 0 1px 2px rgba(22, 36, 29, 0.06), 0 8px 24px -12px rgba(22, 36, 29, 0.18);
+  /* Space and shape: paper has square corners. */
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --max: 74rem;
+  --margin-x: clamp(0rem, -2rem + 8vw, 6rem); /* width of the margin column */
+  /* Where the red margin rule sits inside a container; text starts 1.25rem after it. */
+  --ml: calc(var(--gutter) + var(--margin-x) * 0.75);
+  --r-sm: 2px;
+  --r: 3px;
+  --r-lg: 4px;
+  --shadow: none;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
-}
-
-/* PREVIEW ONLY: trial palettes beside the default Forest and marigold (chosen by
-   Vasanth, 29 Dec 2026). The switcher (PaletteSwitcher.astro) sets data-palette on
-   <html>; with no attribute the site is Forest and marigold. Remove these blocks and
-   the switcher once the team is done comparing. */
-html[data-palette="navy"] {
-  /* The earlier navy and gold, kept as a trial palette. */
-  --lc-ink: #1d2266;
-  --lc-ink-2: #2a2f86;
-  --lc-ink-3: #12164a;
-  --lc-gold: #f4b740;
-  --marigold-hover: #ffd36b;
-  --lc-text: #dfe2f8;
-  --lc-text-2: #c9cdee;
-  --lc-muted: #b9bde2;
-  --brand-green: #00b050;
-  --brand-green-ink: #007a3d;
-  --brand-green-on-dark: #3fd283;
-  --brand-green-tint: #e3f6ea;
-  --paper: #f5f6fb;
-  --paper-2: #e9ebf5;
-  --line: #dcdfec;
-  --line-2: #c5cadd;
-  --ink: #16202e;
-  --ink-2: #3d4a5c;
-  --ink-3: #5a6679;
-  --frame-rgb: 29 34 102;
-  --shade-rgb: 14 17 60;
-  --gold-rgb: 244 183 64;
-}
-html[data-palette="matcha"] {
-  --lc-ink: #2f4a3a;
-  --lc-ink-2: #426652;
-  --lc-ink-3: #1f3328;
-  --lc-gold: #f2ac85;
-  --marigold-hover: #f6c1a2;
-  --lc-text: #eef3ec;
-  --lc-text-2: #d7e3d5;
-  --lc-muted: #d0ddcf;
-  --brand-green: #6a9a78;
-  --brand-green-ink: #3d6b4f;
-  --brand-green-on-dark: #cfe6c9;
-  --brand-green-tint: #e6efe4;
-  --paper: #f4f1ea;
-  --paper-2: #e9e4d8;
-  --line: #ddd7c9;
-  --line-2: #c8c1b0;
-  --ink: #1d2721;
-  --ink-2: #3f4a43;
-  --ink-3: #5b645e;
-  --frame-rgb: 47 74 58;
-  --shade-rgb: 31 51 40;
-  --gold-rgb: 242 172 133;
-}
-html[data-palette="lagoon"] {
-  --lc-ink: #123f4c;
-  --lc-ink-2: #1b5566;
-  --lc-ink-3: #0b2a33;
-  --lc-gold: #c8d84a;
-  --marigold-hover: #dbe87a;
-  --lc-text: #dcecef;
-  --lc-text-2: #c2dade;
-  --lc-muted: #a9c9cf;
-  --brand-green: #1fa58f;
-  --brand-green-ink: #0b6e7a;
-  --brand-green-on-dark: #7ed6c4;
-  --brand-green-tint: #e0f1ef;
-  --paper: #f3f7f7;
-  --paper-2: #e3eeee;
-  --line: #d6e3e3;
-  --line-2: #bccfd0;
-  --ink: #13242a;
-  --ink-2: #384a4f;
-  --ink-3: #55676c;
-  --frame-rgb: 18 63 76;
-  --shade-rgb: 11 42 51;
-  --gold-rgb: 200 216 74;
-}
-/* From Coolors' trending list (Dec 27): "Olive Garden Feast" (#283618, #606c38, #fefae0, #dda15e).
-   Ochre lifted to #e6ad68 and the cream toned down so every text pair is at least 4.5:1. */
-html[data-palette="olive"] {
-  --lc-ink: #283618;
-  --lc-ink-2: #3d4d24;
-  --lc-ink-3: #18210e;
-  --lc-gold: #e6ad68;
-  --marigold-hover: #eec28d;
-  --lc-text: #e5e9c8;
-  --lc-text-2: #d3d8b2;
-  --lc-muted: #c2c8a0;
-  --brand-green: #606c38;
-  --brand-green-ink: #4f5a2a;
-  --brand-green-on-dark: #c9d48f;
-  --brand-green-tint: #eef0d8;
-  --paper: #fbf8ea;
-  --paper-2: #f1ecd4;
-  --line: #e4dfc8;
-  --line-2: #cfc8ab;
-  --ink: #22281a;
-  --ink-2: #3e4630;
-  --ink-3: #5a604a;
-  --frame-rgb: 40 54 24;
-  --shade-rgb: 24 33 14;
-  --gold-rgb: 230 173 104;
-}
-/* From Coolors' trending list (Dec 27): "Neutral Harmony Bliss" (#3d405b, #81b29a, #f2cc8f, #f4f1de).
-   Its terracotta (#e07a5f) is only 3.4:1 on the slate, so it is left out of text and buttons. */
-html[data-palette="slate"] {
-  --lc-ink: #3d405b;
-  --lc-ink-2: #4c5070;
-  --lc-ink-3: #2a2c40;
-  --lc-gold: #f2cc8f;
-  --marigold-hover: #f7dcae;
-  --lc-text: #e8e9f2;
-  --lc-text-2: #d0d2e2;
-  --lc-muted: #c8cbdc;
-  --brand-green: #81b29a;
-  --brand-green-ink: #2f6b50;
-  --brand-green-on-dark: #a9d3bd;
-  --brand-green-tint: #e5f0ea;
-  --paper: #f7f5ea;
-  --paper-2: #ece8d6;
-  --line: #dedac6;
-  --line-2: #c9c3ab;
-  --ink: #1f2130;
-  --ink-2: #41435a;
-  --ink-3: #5d6075;
-  --frame-rgb: 61 64 91;
-  --shade-rgb: 42 44 64;
-  --gold-rgb: 242 204 143;
+  /* One ruled line, for the hero and the register. */
+  --ruled: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), var(--rule) calc(2rem - 1px) 2rem);
 }
 
 *,
@@ -247,23 +125,25 @@ img {
   height: auto;
 }
 a {
-  color: var(--navy-2);
+  color: var(--royal);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
 a:hover {
-  color: var(--navy-ink);
+  color: var(--royal-2);
+  text-decoration-thickness: 2px;
 }
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--f-serif);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0 0 0.5em;
-  color: var(--navy-ink);
+  color: var(--ink);
   text-wrap: balance;
 }
 h1 {
@@ -274,24 +154,24 @@ h2 {
 }
 h3 {
   font-size: var(--fs-lg);
-  font-family: var(--f-sans);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.005em;
+  line-height: 1.25;
 }
 p {
   margin: 0 0 1em;
   text-wrap: pretty;
 }
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 1px;
 }
 
 /* Dark surfaces need a light focus ring. */
 .on-dark,
 .section--navy {
-  --focus: var(--marigold);
+  --focus: var(--chalk);
 }
 
 .skip-link {
@@ -410,11 +290,12 @@ p {
   gap: 0.5rem;
   min-height: 48px;
   padding: 0.7rem 1.35rem;
-  border-radius: 999px;
+  border-radius: var(--r);
   border: 1.5px solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  font: 600 var(--fs-sm) / 1.2 var(--f-sans);
+  font: 700 var(--fs-sm) / 1.2 var(--f-sans);
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -431,24 +312,34 @@ p {
   transform: scale(0.97);
 }
 .btn--primary {
-  --_bg: var(--marigold);
-  --_bd: var(--marigold);
-  --_fg: var(--navy);
+  --_bg: var(--royal);
+  --_bd: var(--royal);
+  --_fg: #fff;
 }
 .btn--primary:hover {
-  --_bg: var(--marigold-hover);
-  --_bd: var(--marigold-hover);
-  --_fg: var(--navy);
+  --_bg: var(--royal-2);
+  --_bd: var(--royal-2);
+  --_fg: #fff;
+}
+.on-dark .btn--primary {
+  --_bg: var(--chalk);
+  --_bd: var(--chalk);
+  --_fg: var(--board);
+}
+.on-dark .btn--primary:hover {
+  --_bg: #fff;
+  --_bd: #fff;
+  --_fg: var(--board);
 }
 .btn--secondary {
   --_bg: transparent;
-  --_fg: var(--navy);
-  --_bd: var(--line-2);
+  --_fg: var(--royal);
+  --_bd: var(--rule-2);
 }
 .btn--secondary:hover {
   --_bg: var(--surface);
-  --_bd: var(--navy);
-  --_fg: var(--navy-ink);
+  --_bd: var(--royal);
+  --_fg: var(--royal-2);
 }
 .section--navy .btn--secondary,
 .on-dark .btn--secondary {
@@ -483,30 +374,21 @@ p {
   color: #fff;
 }
 
-/* Card base: one even border, never a coloured edge */
+/* An entry on the page: a ruled line above it, no box. */
 .card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 1.5rem;
-  transition:
-    border-color 180ms var(--ease),
-    box-shadow 180ms var(--ease),
-    transform 180ms var(--ease);
+  background: transparent;
+  border-top: 1px solid var(--rule-2);
+  padding: 1.1rem 0 0.25rem;
 }
 .card > :last-child {
   margin-bottom: 0;
 }
-@media (max-width: 599px) {
-  .card {
-    padding: 1.05rem 1.15rem;
-  }
-}
 .card--link:hover {
-  border-color: var(--line-2);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
+  border-top-color: var(--royal);
+}
+.card--link:hover h3 a {
+  text-decoration-thickness: 2px;
 }
 .card h3 {
   margin-bottom: 0.4rem;
@@ -527,7 +409,7 @@ p {
   font-size: var(--fs-xs);
   font-weight: 600;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--r);
   background: var(--paper-2);
   color: var(--ink-2);
 }
@@ -544,10 +426,9 @@ p {
   vertical-align: middle;
 }
 .notice {
-  border: 1px solid var(--line);
+  border-left: 2px solid var(--margin);
   background: var(--surface);
-  padding: 1rem 1.25rem;
-  border-radius: var(--r-sm);
+  padding: 0.85rem 1.1rem;
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
@@ -568,18 +449,18 @@ p {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.45em;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  top: 0.3em;
+  width: 1.1rem;
+  height: 1.1rem;
+  /* A red-pen tick, drawn by hand. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2.5 11.2c1.6 1 2.9 2.4 3.9 4.3C8.6 10 12.3 5.6 17.6 2.8' fill='none' stroke='%23b3302a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
 }
 
 /* Tables */
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--rule-2);
   background: var(--surface);
 }
 table {
@@ -595,10 +476,14 @@ td {
   vertical-align: top;
 }
 th {
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink-2);
-  background: var(--paper);
+  background: transparent;
   font-size: var(--fs-xs);
+}
+/* The register's margin: a red rule after the first column. */
+tr > :first-child {
+  border-right: 1.5px solid var(--margin);
 }
 tr:last-child td {
   border-bottom: 0;
@@ -616,25 +501,20 @@ tr:last-child td {
 .steps li {
   counter-increment: step;
   position: relative;
-  padding: 1.1rem 1.25rem 1.1rem 4rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  padding: 0.9rem 0 0.9rem 3.5rem;
+  border-top: 1px solid var(--rule);
 }
 .steps li::before {
   content: counter(step);
   position: absolute;
-  left: 1.1rem;
-  top: 1rem;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: var(--fs-sm);
-  background: var(--accent);
-  color: #fff;
+  left: 0;
+  top: 0.55rem;
+  width: 2.5rem;
+  text-align: right;
+  padding-right: 0.75rem;
+  border-right: 1.5px solid var(--margin);
+  font: 500 1.6rem/1.1 var(--f-serif);
+  color: var(--royal);
 }
 .steps strong {
   display: block;
@@ -647,15 +527,11 @@ tr:last-child td {
 
 /* Accent word in a heading (marked *like this* in the page data, see lib/accent.ts):
    the Nature homepage's italic serif, in the palette's green on light and its gold on dark. */
+/* Page data marks one word *like this*; this design does not single it out. */
 em.acc {
-  font-family: var(--f-serif);
-  font-style: italic;
+  font-style: inherit;
   font-weight: inherit;
-  color: var(--brand-green-ink);
-}
-.on-dark em.acc,
-.section--navy em.acc {
-  color: var(--lc-gold);
+  color: inherit;
 }
 
 /* Motion */
@@ -663,8 +539,8 @@ em.acc {
    script has started (html.js), so a slow phone never shows blank space. */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 1;
+    transform: none;
     transition:
       opacity 400ms var(--ease),
       transform 400ms var(--ease);
@@ -690,10 +566,8 @@ em.acc {
   margin: 0 0 1rem;
 }
 .facts-row > div {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--rule-2);
+  padding: 0.8rem 0 0;
 }
 .facts-row dt {
   font-size: var(--fs-xs);
@@ -797,4 +671,90 @@ em.acc {
   .step-cards {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+
+/* ------------------------------------------------------------------
+   The notebook page
+   ------------------------------------------------------------------ */
+
+/* One red margin rule runs the length of every page; all text starts right of it. */
+main {
+  position: relative;
+}
+main::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(max(0px, (100% - var(--max)) / 2) + var(--ml));
+  width: 1.5px;
+  background: var(--margin);
+  opacity: 0.85;
+  pointer-events: none;
+}
+main .container {
+  padding-left: calc(var(--ml) + 1.25rem);
+}
+/* The blackboard covers the rule. */
+main .on-dark,
+main .section--navy {
+  position: relative;
+  z-index: 2;
+}
+
+/* A note in the margin column, right-aligned against the red rule.
+   On phones it sits inline above what it annotates. */
+.margin-note {
+  display: block;
+  font: 600 1.2rem/1.1 var(--f-hand);
+  color: var(--red-pen);
+  margin: 0 0 0.35rem;
+}
+@media (min-width: 900px) {
+  .has-margin {
+    position: relative;
+  }
+  .margin-note {
+    position: absolute;
+    right: calc(100% + 1.25rem + 0.6rem);
+    top: 0.2rem;
+    width: calc(var(--margin-x) * 0.75 + var(--gutter) - 1rem);
+    text-align: right;
+    margin: 0;
+  }
+}
+
+/* Section headings sit on the page like a chapter title: large, quiet, left. */
+.section-head h2 {
+  font-weight: 400;
+  font-size: var(--fs-2xl);
+}
+.section-head {
+  max-width: 46rem;
+}
+.section--alt {
+  background: var(--paper-2);
+}
+.section + .section:not(.section--alt):not(.section--navy) {
+  border-top: 1px solid var(--rule);
+}
+
+/* Body text set as a book: serif, a little more leading, short lines. */
+.prose {
+  font-family: var(--f-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 38rem;
+}
+.prose ul.checklist,
+.prose .notice {
+  font-family: var(--f-sans);
+}
+
+/* The ruled register: blue lines a hand's height apart. */
+.ruled {
+  background-image: var(--ruled);
+  background-attachment: local;
 }

@@ -11,8 +11,10 @@ interface Props {
   exclude?: string;
   /** Name the institution on each card; off where the page already says it. */
   showInstitution?: boolean;
+  /** "index": a dated list, the date in the margin, the photo shown beside each entry on wide screens. */
+  layout?: 'cards' | 'index';
 }
-const { institution, limit = 3, kinds, exclude, showInstitution = true } = Astro.props;
+const { institution, limit = 3, kinds, exclude, showInstitution = true, layout = 'cards' } = Astro.props;
 const items = getPublishedEditorial({ institution, kinds })
   .filter((item) => item.slug !== exclude)
   .slice(0, limit);
@@ -22,7 +24,27 @@ const fmt = (d: string) =>
 ---
 
 {
-  items.length > 0 && (
+  items.length > 0 && layout === 'index' && (
+    <ol class="index">
+      {items.map((item) => {
+        const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
+        const d = item.eventDate ?? item.publishedAt;
+        return (
+          <li class="has-margin">
+            <time class="margin-note idx-date" datetime={d}>{fmt(d)}</time>
+            <div class="idx-text">
+              <h3><a href={`/news/${item.slug}/`}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+            </div>
+            {hero && <img src={hero.src} alt="" loading="lazy" decoding="async" />}
+          </li>
+        );
+      })}
+    </ol>
+  )
+}
+{
+  items.length > 0 && layout === 'cards' && (
     <div class="grid stories">
       {items.map((item) => {
         const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
@@ -49,6 +71,61 @@ const fmt = (d: string) =>
 }
 
 <style>
+  .index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1.5px solid var(--ink);
+  }
+  .index li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    gap: 1.5rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .index h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--fs-xl);
+    font-weight: 400;
+  }
+  .index h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .index h3 a:hover {
+    color: var(--royal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .index p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    max-width: 40rem;
+  }
+  .index img {
+    width: 9rem;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r);
+  }
+  .idx-date {
+    font-family: var(--f-sans);
+    font-weight: 700;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+  @media (max-width: 640px) {
+    .index li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .index img {
+      display: none;
+    }
+  }
   /* auto-fill, so a single story keeps the size of a card. */
   .stories {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));

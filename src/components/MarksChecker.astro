@@ -1,0 +1,202 @@
+---
+/**
+ * "Do my marks qualify?" for the standard undergraduate B.Ed route.
+ * The minimum marks table is in the HTML, so it works without JavaScript;
+ * the script turns it into an instant answer. Marks are compared exactly,
+ * because the Government rules do not round marks up.
+ */
+import { bedGuide } from '../data/bedGuide';
+const rows = bedGuide.marks.map((m) => ({ community: m.community, min: Number.parseFloat(m.min) }));
+---
+
+<div class="mc" data-marks>
+  <form class="mc-form" novalidate>
+    <div class="field">
+      <label for="mc-community">Your community</label>
+      <select id="mc-community" name="community">
+        {rows.map((r, i) => <option value={String(i)}>{r.community}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="mc-marks">Part III percentage</label>
+      <div class="pct">
+        <input id="mc-marks" name="marks" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 52.5" aria-describedby="mc-help mc-error" />
+        <span aria-hidden="true">%</span>
+      </div>
+      <p class="help" id="mc-help">Major and allied subjects only, without the language papers.</p>
+      <p class="error" id="mc-error" hidden></p>
+    </div>
+  </form>
+
+  <div class="mc-answer" aria-live="polite" data-answer>
+    <p class="idle">Type your percentage to see whether it meets the minimum for {bedGuide.year}.</p>
+  </div>
+
+  <div class="table-wrap mc-table">
+    <table>
+      <caption class="sr-only">Minimum Part III marks for the standard undergraduate B.Ed route, {bedGuide.year}</caption>
+      <thead><tr><th scope="col">Community</th><th scope="col">Minimum</th></tr></thead>
+      <tbody>{bedGuide.marks.map((m) => <tr><th scope="row">{m.community}</th><td>{m.min}</td></tr>)}</tbody>
+    </table>
+  </div>
+</div>
+
+<script define:vars={{ rows }}>
+  const root = document.querySelector('[data-marks]');
+  if (root) {
+    const sel = root.querySelector('#mc-community');
+    const inp = root.querySelector('#mc-marks');
+    const err = root.querySelector('#mc-error');
+    const out = root.querySelector('[data-answer]');
+    const tick = '<svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 11.2c1.6 1 2.9 2.4 3.9 4.3C8.6 10 12.3 5.6 17.6 2.8"/></svg>';
+    const ring = '<svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.6c-4.6-.4-8 2.6-8 7.1 0 4.2 3.4 7.6 7.7 7.6 4.3 0 7.6-3.3 7.6-7.4 0-3.1-1.7-5.6-4.6-6.6"/></svg>';
+    const fmt = (n) => (Number.isInteger(n) ? String(n) : String(n));
+    let timer;
+    const render = () => {
+      const raw = inp.value.trim().replace('%', '').replace(',', '.');
+      const r = rows[Number(sel.value)];
+      err.hidden = true;
+      inp.removeAttribute('aria-invalid');
+      if (!raw) {
+        out.innerHTML = '<p class="idle">Type your percentage to see whether it meets the minimum.</p>';
+        return;
+      }
+      const v = Number(raw);
+      if (!Number.isFinite(v) || v < 0 || v > 100) {
+        err.textContent = 'Enter a percentage between 0 and 100, like 52.5.';
+        err.hidden = false;
+        inp.setAttribute('aria-invalid', 'true');
+        out.innerHTML = '';
+        return;
+      }
+      if (v >= r.min) {
+        out.innerHTML = `<p class="yes">${tick}<span><strong>${fmt(v)}% meets the ${r.min}% minimum for ${r.community}.</strong> Next, check that your degree subject is one you can teach. <a href="/programmes/bed/#subjects">Subjects and degrees</a></span></p>`;
+      } else {
+        const gap = Math.round((r.min - v) * 100) / 100;
+        out.innerHTML = `<p class="no">${ring}<span><strong>${fmt(v)}% is ${gap} below the ${r.min}% minimum for ${r.community}.</strong> Marks are not rounded up. A relevant master’s degree or a B.E./B.Tech has its own rules, so ask us about those routes. <a href="/admissions/#enquire">Ask the admissions office</a></span></p>`;
+      }
+    };
+    inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 180); });
+    sel.addEventListener('change', render);
+    root.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); render(); });
+    root.classList.add('is-live');
+  }
+</script>
+
+<style>
+  .mc {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    max-width: 52rem;
+  }
+  .mc-form {
+    display: grid;
+    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: start;
+  }
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    margin-bottom: 0.35rem;
+  }
+  select,
+  input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    border-radius: 0;
+    background: var(--surface);
+    font: 500 1.25rem/1.2 var(--f-serif);
+    color: var(--ink);
+  }
+  select {
+    font: 600 var(--fs-base) / 1.2 var(--f-sans);
+  }
+  input[aria-invalid='true'] {
+    border-bottom-color: var(--error);
+  }
+  .pct {
+    position: relative;
+  }
+  .pct span {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    font: 500 1.1rem var(--f-serif);
+  }
+  .help {
+    margin: 0.4rem 0 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+  .error {
+    margin: 0.4rem 0 0;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--error);
+  }
+  .mc-answer {
+    min-height: 3.5rem;
+  }
+  .mc-answer :global(p) {
+    margin: 0;
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    max-width: 44rem;
+  }
+  .mc-answer :global(.idle) {
+    color: var(--ink-3);
+    font-family: var(--f-serif);
+    font-style: italic;
+  }
+  .mc-answer :global(.mark) {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: var(--red-pen);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mc-answer :global(.mark path) {
+      stroke-dasharray: 40;
+      animation: draw 420ms var(--ease) both;
+    }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 40; }
+    to { stroke-dashoffset: 0; }
+  }
+  .mc-answer :global(strong) {
+    display: block;
+    font: 500 1.2rem/1.35 var(--f-serif);
+    margin-bottom: 0.25rem;
+  }
+  .mc-answer :global(a) {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-weight: 700;
+  }
+  /* Without the script there is no answer box, only the table. */
+  .mc:not(.is-live) .mc-form,
+  .mc:not(.is-live) .mc-answer {
+    display: none;
+  }
+  .mc.is-live .mc-table {
+    max-width: 30rem;
+  }
+  td {
+    font: 500 1.1rem var(--f-serif);
+  }
+</style>

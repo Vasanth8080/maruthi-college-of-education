@@ -1,16 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstHero from '../components/InstHero.astro';
-import AdmissionBanner from '../components/AdmissionBanner.astro';
-import NavyPoints from '../components/NavyPoints.astro';
-import Section from '../components/Section.astro';
-import FramedPhoto from '../components/FramedPhoto.astro';
 import Faq from '../components/Faq.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
 import EditorialList from '../components/EditorialList.astro';
 import VisitBand from '../components/VisitBand.astro';
-import { institutionById } from '../data/institutions';
-import { educationProgrammes } from '../data/programmes';
+import MarksChecker from '../components/MarksChecker.astro';
+import TeachingWeeks from '../components/TeachingWeeks.astro';
+import { educationProgrammes, educationRecognition } from '../data/programmes';
 import { bedGuide } from '../data/bedGuide';
 import { photos } from '../data/media';
 import { marketingEducationFaqs, faqJsonLd } from '../data/collegeFaqs';
@@ -18,40 +14,31 @@ import { recognitionSummary } from '../data/disclosures';
 import { v } from '../lib/verify';
 import { site, whatsappUrl } from '../data/site';
 
-const inst = institutionById('college-of-education');
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi College of Education. When can I come?');
-const marksUrl = whatsappUrl('Hello, my degree is ___ and my Part III marks are ___%. Can I join the B.Ed at Maruthi College of Education?');
-
-const facts = [
-  { label: 'Programmes', value: 'B.Ed (100 seats) · M.Ed (50 seats)' },
-  { label: 'Recognised by', value: `NCTE (${recognitionSummary.bedCode})` },
-  { label: 'Affiliated to', value: 'TNTEU, Chennai' },
-  { label: 'Established', value: '2007, Maruthi Educational Trust' },
-];
 
 const extra: Record<string, { forWhom: string; leads: string }> = {
   bed: {
     forWhom: 'You have a degree and want to bring your subject to life in a classroom.',
-    leads: 'Build classroom skills and prepare for teaching opportunities, including applicable eligibility tests.',
+    leads: 'Classroom skills, and a route to teaching posts and the eligibility tests that go with them.',
   },
   med: {
-    forWhom: 'You want to deepen your understanding of education, research and professional practice.',
-    leads: 'Explore further study, teacher education, curriculum and education leadership with the relevant qualifications and experience.',
+    forWhom: 'You hold a B.Ed and want to study education itself: curriculum, research and how teachers are trained.',
+    leads: 'Further study, teacher education, curriculum work and school leadership, with the right experience.',
   },
 };
 
-const practice = [
-  { title: 'Learn the skills', text: 'Plan a lesson, explain, question, and use the board well.' },
-  { title: 'Practise with classmates', text: 'Short lessons with feedback before you face a real class.' },
-  { title: 'First year: about 4 weeks', text: 'In a school, watching classes and learning how it runs.' },
-  { title: 'Second year: about 16 weeks', text: 'Teaching regular lessons in your subject, with guidance.' },
+const spaces = [
+  { photo: photos.eduLanguageLab, title: 'Language lab', text: '20 headset stations for listening and speaking practice.' },
+  { photo: photos.eduBiologyLab, title: 'Science labs', text: 'Physical science and biology labs for the experiments you will run in school.' },
+  { photo: photos.eduPsychologyLab, title: 'Psychology lab', text: 'Tests and experiments on how children learn.' },
+  { photo: photos.eduLibrary, title: 'Library', text: '8,053 books, 30 journals (2023–24) and a 50-seat reading room.' },
 ];
 
-const spaces = [
-  { photo: photos.eduLanguageLab, title: 'Language lab', text: '20-seat headset stations for listening and speaking.' },
-  { photo: photos.eduBiologyLab, title: 'Science labs', text: 'Physical Science & Biology labs to practise school experiments.' },
-  { photo: photos.eduPsychologyLab, title: 'Psychology lab', text: 'Experiments and tests on how children learn and behave.' },
-  { photo: photos.eduLibrary, title: 'Library', text: '8,053 books, 30 journals (2023–24), and a 50-seat reading room.' },
+const register = [
+  { what: 'B.Ed', who: 'NCTE recognition', ref: educationRecognition.bed.reference, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf },
+  { what: 'M.Ed', who: 'NCTE recognition', ref: educationRecognition.med.reference, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf },
+  { what: 'Both', who: 'Affiliation', ref: 'TNTEU', detail: 'Tamil Nadu Teachers Education University, Chennai', href: '/mandatory-disclosures/' },
+  { what: 'College', who: 'NAAC accreditation', ref: `${recognitionSummary.naacGrade}`, detail: `Awarded in ${recognitionSummary.naacYear}`, href: '/naac/' },
 ];
 
 const faqs = marketingEducationFaqs.flatMap((f) => {
@@ -63,146 +50,149 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with 20 weeks school teaching practice and M.Ed near Attur, Salem."
+  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with at least 20 weeks of teaching practice in schools, and M.Ed, near Attur, Salem."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
-  <InstHero
-    logo={inst.logo}
-    logoAlt={`${inst.officialName} logo`}
-    kicker="NCTE Recognised · Affiliated to TNTEU, Chennai · Est. 2007"
-    title="Become the teacher students *remember*"
-    lede="Turn your subject knowledge into the confidence to teach. Our two-year B.Ed includes at least 20 weeks in real schools; M.Ed opens the next stage of professional education."
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
-    secondary={{ label: 'Check the marks you need', href: '#marks' }}
-    image={photos.eduStudentTeachers.src}
-    imageAlt={photos.eduStudentTeachers.alt}
-    imagePos="50% 25%"
-    imagePosNarrow="45% 25%"
-    facts={facts}
-  />
-
-  <AdmissionBanner institution="college-of-education" />
-
-  <Section id="programmes" title="Which programme is *for you*?">
-    <ul class="progs">
-      {educationProgrammes.map((p) => (
-        <li class="card card--link">
-          <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
-          <p>{extra[p.id].forWhom}</p>
-          <dl>
-            {v(p.duration) && <div><dt>Length</dt><dd>{v(p.duration)}</dd></div>}
-            {v(p.intake) && <div><dt>Sanctioned intake</dt><dd>{v(p.intake)} seats</dd></div>}
-          </dl>
-          <p class="leads">{extra[p.id].leads}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section id="marks" variant="alt">
-    <div class="split split--mid">
-      <div>
-        <h2>The marks you need for B.Ed</h2>
-        <p>For the standard undergraduate route, count Part III major and allied subjects, excluding language papers. Relevant PG qualifications (50%) and B.E./B.Tech (55%) have separate rules; check subject eligibility and current seats.</p>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container hero-grid">
+      <div class="hero-text has-margin">
+        <span class="margin-note">since 2007</span>
+        <p class="hero-name">Maruthi College of Education, Attur</p>
+        <h1 id="hero-h">Become the teacher students remember</h1>
+        <p class="lede">A two-year B.Ed that puts you in real schools for at least 20 weeks, and an M.Ed for the next step. NCTE recognised and affiliated to TNTEU, Chennai.</p>
         <div class="btn-row">
-          <a class="btn btn--secondary" href={marksUrl} target="_blank" rel="noopener">Discuss your eligibility</a>
+          <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+          <a class="btn btn--secondary" href="#marks">Check your marks</a>
         </div>
-        <p><a class="link-arrow" href="/programmes/bed/#subjects">Which subject can I teach with my degree?</a> · <a href="/programmes/bed/#eligibility">Full B.Ed eligibility and special cases</a></p>
       </div>
-      <div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Community</th><th scope="col">Standard undergraduate marks</th></tr></thead>
-            <tbody>{bedGuide.marks.map((m) => <tr><th scope="row">{m.community}</th><td>{m.min}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <p class="src">Tamil Nadu Government rules for {bedGuide.year}. <a href="/programmes/bed/#eligibility">Full eligibility and source</a></p>
+      <figure class="hero-photo">
+        <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="programmes" aria-labelledby="prog-h">
+    <div class="container">
+      <div class="section-head"><h2 id="prog-h">Two programmes, both two years</h2></div>
+      <ul class="progs">
+        {educationProgrammes.map((p) => (
+          <li>
+            <h3><a href={p.url}>{p.officialName}</a></h3>
+            <p class="seats"><span>{v(p.intake)}</span> seats a year</p>
+            <p>{extra[p.id].forWhom}</p>
+            <p class="leads">{extra[p.id].leads}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="practice" aria-labelledby="practice-h">
+    <div class="container">
+      <div class="section-head has-margin">
+        <span class="margin-note">20 weeks, at least</span>
+        <h2 id="practice-h">You learn to teach in a classroom, not only about it</h2>
+        <p>Before you take a class, you practise short lessons on your classmates and get feedback. Then you go into schools, a little in the first year and for most of the second.</p>
+      </div>
+      <TeachingWeeks />
+      <p class="more"><a href="/teaching-practice/">How teaching practice works</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="marks" aria-labelledby="marks-h">
+    <div class="container">
+      <div class="section-head has-margin">
+        <span class="margin-note">not rounded up</span>
+        <h2 id="marks-h">Do your marks meet the B.Ed minimum?</h2>
+        <p>For the usual route with a bachelor’s degree, count only your Part III major and allied subjects. These are the Tamil Nadu Government rules for {bedGuide.year}.</p>
+      </div>
+      <MarksChecker />
+      <p class="more"><a href="/programmes/bed/#eligibility">Full eligibility, special cases and the Government order</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="ennum-h">
+    <div class="container story">
+      <figure>
+        <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
+        <figcaption>Ennum Ezhuthum certificates, September 2024</figcaption>
+      </figure>
+      <div class="prose">
+        <h2 id="ennum-h">In 2024 our student-teachers tested reading in village schools</h2>
+        <p>For the State’s Ennum Ezhuthum programme, B.Ed students checked young children’s reading and number skills in local government schools.</p>
+        <p>Later that year they assessed pupils around Salem district for the National Achievement Survey. It is a close look at how learning is measured, and at what children in different classrooms need.</p>
+        <p><a href="/news/coe-ennum-ezhuthum-2024/">Read about the Ennum Ezhuthum work</a></p>
       </div>
     </div>
-  </Section>
+  </section>
 
-  <Section title="What you learn in B.Ed and M.Ed" intro="B.Ed builds teaching and assessment skills; M.Ed develops deeper study of education, curriculum and research.">
-    <div class="grid grid-3">
-      <article class="card"><h3>Become a confident communicator</h3><p>Develop the way you explain ideas, ask questions, organise a lesson and engage a classroom.</p></article>
-      <article class="card"><h3>Understand how children learn</h3><p>Explore educational psychology, learning differences and assessment, then connect theory to classroom practice.</p></article>
-      <article class="card"><h3>Grow beyond the classroom</h3><p>M.Ed offers deeper study of curriculum, educational research and professional practice for those who want to develop further.</p><p><a class="link-arrow" href="/programmes/med/">Explore M.Ed</a></p></article>
+  <section class="section" aria-labelledby="spaces-h">
+    <div class="container">
+      <div class="section-head"><h2 id="spaces-h">Where you will study</h2></div>
+      <ul class="spaces">
+        {spaces.map((s, i) => (
+          <li class:list={[`sp-${i}`]}>
+            <img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" />
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/facilities/">All facilities and laboratories</a></p>
     </div>
-  </Section>
+  </section>
 
-  <NavyPoints
-    id="practice-h"
-    title="B.Ed teaching practice: at least 20 weeks in schools"
-    link={{ label: 'How teaching practice works', href: '/teaching-practice/' }}
-    points={practice}
-  />
-
-  <Section>
-    <div class="split split--mid split--flip">
-      <div>
-        <h2>B.Ed students in local schools: 2024 assessments</h2>
-        <p>In 2024 our B.Ed students checked young children’s reading and number skills in local government schools, for the State’s Ennum Ezhuthum programme.</p>
-        <p>Later that year they assessed students in schools around Salem district for the National Achievement Survey. For a future teacher, this is an opportunity to see how learning is measured beyond a textbook, and to understand the needs of children in different classrooms.</p>
-        <p><a class="link-arrow" href="/news/coe-ennum-ezhuthum-2024/">Read about the Ennum Ezhuthum work</a></p>
+  <section class="section section--alt" aria-labelledby="rec-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="rec-h">Recognition on record</h2>
+        <p>Founded in 2007 by Maruthi Educational Trust for student-teachers from rural Salem, with fee concessions for students who need them.</p>
       </div>
-      <FramedPhoto photo={photos.eduEnnum} ratio="16 / 10" />
+      <div class="table-wrap register">
+        <table>
+          <caption class="sr-only">Recognition and affiliation of Maruthi College of Education</caption>
+          <thead><tr><th scope="col">Programme</th><th scope="col">Body</th><th scope="col">Reference</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            {register.map((r) => (
+              <tr>
+                <th scope="row">{r.what}</th>
+                <td>{r.who}</td>
+                <td class="ref">{r.ref}</td>
+                <td><a href={r.href}>{r.detail}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="more"><a href="/mandatory-disclosures/">Mandatory disclosures</a></p>
     </div>
-  </Section>
+  </section>
 
-  <Section variant="alt" title="Where you will study">
-    <ul class="photo-cards">
-      {spaces.map((s) => (
-        <li>
-          <FramedPhoto photo={s.photo} sizes="(min-width: 900px) 24vw, 50vw" />
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a class="link-arrow" href="/facilities/">All facilities and laboratories</a></p>
-  </Section>
-
-  <Section title="Statutory recognition & quality" intro="Established in 2007 by Maruthi Educational Trust to serve rural student-teachers with merit-based admissions and fee concessions for deserving students.">
-    <div class="grid grid-3">
-      <article class="card">
-        <h3>NCTE &amp; TNTEU</h3>
-        <p>Recognised by NCTE (Order No. {recognitionSummary.ncteInitialOrder}, dated {recognitionSummary.ncteInitialDate}) and affiliated to Tamil Nadu Teachers Education University, Chennai.</p>
-        <p><a class="link-arrow" href="/mandatory-disclosures/">Mandatory disclosures</a></p>
-      </article>
-      <article class="card">
-        <h3>NAAC &amp; quality</h3>
-        <p>The college was accredited with ‘B’ Grade by the National Assessment and Accreditation Council (NAAC) in 2013–14, and works to a published Quality Policy.</p>
-        <p><a class="link-arrow" href="/naac/">NAAC &amp; quality assurance</a></p>
-      </article>
-      <article class="card">
-        <h3>Scholarships &amp; concessions</h3>
-        <p>Maruthi Educational Trust extends tuition fee concessions to economically deserving students, awards scholarships for talent, and honours toppers.</p>
-        <p><a class="link-arrow" href="/admissions/">Admissions &amp; support</a></p>
-      </article>
-    </div>
-  </Section>
-
-  <Section id="faq" variant="alt">
-    <div class="faq-lead">
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="container faq-lead">
       <div>
-        <h2>Questions graduates ask</h2>
+        <h2 id="faq-h">Questions graduates ask</h2>
         <Faq items={faqs} name="edu-faq" openFirst />
       </div>
-      <div>
-        <h2>Who leads the college</h2>
+      <aside aria-labelledby="lead-h">
+        <h2 id="lead-h">Who leads the college</h2>
         <PeopleBlock institution="college-of-education" roles={['Principal']} limit={1} />
-        <p style="margin-top:1rem"><a class="link-arrow" href="/about/#leadership">Management &amp; leadership</a></p>
-      </div>
+        <p class="more"><a href="/about/#leadership">Management and leadership</a></p>
+      </aside>
     </div>
-  </Section>
+  </section>
 
-  <Section title="News & campus events">
-    <EditorialList institution="college-of-education" limit={3} showInstitution={false} />
-    <p class="more"><a class="link-arrow" href="/news/">All news &amp; events</a></p>
-  </Section>
+  <section class="section section--alt" aria-labelledby="news-h">
+    <div class="container">
+      <div class="section-head"><h2 id="news-h">News and events</h2></div>
+      <EditorialList institution="college-of-education" limit={4} showInstitution={false} layout="index" />
+      <p class="more"><a href="/news/">All news and events</a></p>
+    </div>
+  </section>
 
   <VisitBand
-    title="Come and meet the faculty."
-    text={`Bring your mark sheets and we will check them with you. ${site.officeHours}`}
+    title="Come and meet the faculty"
+    text={`Bring your mark sheets and we will go through them with you. ${site.officeHours}`}
     enquireHref="/admissions/#enquire"
     visitHref={visitUrl}
     photo={photos.eduConvocation}
@@ -210,79 +200,215 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 </BaseLayout>
 
 <style>
+  .hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 4vw, 6rem);
+    background-image: var(--ruled);
+    background-position: 0 1.4rem;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: end;
+  }
+  .hero-name {
+    margin: 0 0 1.25rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 450;
+    max-width: 13ch;
+    margin: 0 0 1.5rem;
+    font-variation-settings: 'opsz' 72;
+  }
+  .hero .lede {
+    max-width: 34rem;
+    background: var(--paper);
+    box-shadow: 0 0 0 0.35rem var(--paper);
+  }
+  .hero-photo {
+    margin: 0;
+  }
+  .hero-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--r);
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+  @media (max-width: 899px) {
+    .hero-photo img {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
   .progs {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1rem;
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
   }
   .progs li {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1.25rem;
+    max-width: 34rem;
   }
   .progs h3 {
-    margin: 0 0 0.5rem;
-    font: 600 1.5rem/1.2 var(--f-serif);
+    margin: 0 0 0.75rem;
+    font-size: var(--fs-xl);
+    font-weight: 450;
   }
   .progs h3 a {
-    color: var(--navy-ink);
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--accent);
+    color: var(--ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .progs h3 a:hover {
+    color: var(--royal);
+  }
+  .seats {
+    margin: 0 0 1rem;
+    color: var(--ink-3);
+  }
+  .seats span {
+    font: 400 2.75rem/1 var(--f-serif);
+    color: var(--royal);
+    margin-right: 0.35rem;
+    vertical-align: -0.2rem;
   }
   .progs p {
-    margin: 0;
-  }
-  .progs dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-    margin: 1.25rem 0;
-  }
-  .progs dt {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--ink-3);
-  }
-  .progs dd {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 650;
-    color: var(--ink);
+    margin: 0 0 0.75rem;
   }
   .progs .leads {
-    margin-top: auto;
-    color: var(--accent);
-    font-weight: 600;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
   }
-  .src {
-    margin: 0.75rem 0 0;
+  @media (min-width: 760px) {
+    .progs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .more {
+    margin: 1.75rem 0 0;
+    font-weight: 700;
+  }
+
+  .story {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .story figure {
+    margin: 0;
+  }
+  .story img {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    border-radius: var(--r);
+  }
+  .story figcaption {
+    margin-top: 0.6rem;
     font-size: var(--fs-xs);
     color: var(--ink-3);
   }
-  td {
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
+  .story h2 {
+    font-size: var(--fs-2xl);
+    font-weight: 400;
   }
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  .spaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem 1.5rem;
+  }
+  .spaces img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r);
+  }
+  .spaces h3 {
+    margin: 0.85rem 0 0.25rem;
+    font-size: var(--fs-lg);
+    font-weight: 500;
+  }
+  .spaces p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    max-width: 28rem;
+  }
+  @media (min-width: 640px) {
+    .spaces {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    /* One large room, three smaller ones stacked against it. */
+    .spaces {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+    }
+    .sp-0 {
+      grid-row: span 2;
+    }
+    .sp-0 img {
+      aspect-ratio: 4 / 5;
+    }
+    .sp-3 {
+      grid-column: 2 / span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.5rem;
+      align-items: start;
+    }
+    .sp-3 img {
+      grid-row: span 2;
+    }
+    .sp-3 h3 {
+      margin-top: 0;
+    }
+  }
+
+  .register td.ref {
+    font: 500 1.05rem var(--f-serif);
+    white-space: nowrap;
+  }
+  .register th[scope='row'] {
+    font-weight: 700;
+  }
+
   .faq-lead {
     display: grid;
     gap: 3rem clamp(2rem, 5vw, 4rem);
   }
   .faq-lead h2 {
     margin-bottom: 1.5rem;
+    font-size: var(--fs-2xl);
+    font-weight: 400;
   }
   @media (min-width: 1000px) {
     .faq-lead {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    }
-  }
-  .more {
-    margin: 1.25rem 0 0;
-  }
-  @media (min-width: 760px) {
-    .progs {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>
