@@ -362,26 +362,30 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     }
   }
   @media (min-width: 1000px) {
-    /* One large room, three smaller ones stacked against it. */
+    /* One wide room first, the others set unevenly around it. */
     .spaces {
-      grid-template-columns: 1.4fr 1fr 1fr;
-      grid-template-rows: auto auto;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: start;
     }
     .sp-0 {
-      grid-row: span 2;
+      grid-column: 1 / span 2;
     }
     .sp-0 img {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 16 / 9;
+      object-position: 50% 30%;
+    }
+    .sp-1 {
+      margin-top: 4rem;
     }
     .sp-3 {
       grid-column: 2 / span 2;
       display: grid;
       grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
       column-gap: 1.5rem;
-      align-items: start;
     }
     .sp-3 img {
-      grid-row: span 2;
+      grid-row: 1 / span 2;
     }
     .sp-3 h3 {
       margin-top: 0;

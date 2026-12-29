@@ -759,3 +759,8 @@ main .section--navy {
   background-image: var(--ruled);
   background-attachment: local;
 }
+
+/* The footer lines up with the text column above it. */
+.site-footer .container {
+  padding-left: calc(var(--ml) + 1.25rem);
+}
