@@ -1,0 +1,38 @@
+{
+  "id": "coe-brain-based-activities-2024",
+  "slug": "coe-brain-based-activities-2024",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "A day of learning through activities",
+  "summary": "Student-teachers worked in groups on brain-based activities on 24 February 2024.",
+  "body": [
+    "B.Ed and M.Ed students spent 24 February 2024 on group activities in the seminar hall with the Principal and Assistant Professors. The work included building models from old newspapers.",
+    "Activity-based teaching is easier to use in a classroom once you have been the learner yourself."
+  ],
+  "eventDate": "2024-02-24",
+  "publishedAt": "2024-02-24",
+  "updatedAt": "2026-12-22",
+  "venue": "Seminar Hall",
+  "images": [
+    {
+      "src": "/images/news/coe/refresher-2024-groups.webp",
+      "alt": "Student-teachers sitting in groups on the seminar hall floor working on activities",
+      "isHero": true
+    },
+    {
+      "src": "/images/news/coe/refresher-2024-paper.webp",
+      "alt": "Student-teachers with the models they made from newspaper",
+      "caption": "Models made from newspaper"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "other",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the institution's own published notice, checked 22 Dec 2026."
+}

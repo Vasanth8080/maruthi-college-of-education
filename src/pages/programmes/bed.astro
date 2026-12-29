@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { educationProgrammes, educationRecognition, educationRecognitionSource } from '../../data/programmes';
+import { admissions } from '../../data/admissions';
+import { v } from '../../lib/verify';
+import { photos } from '../../data/media';
+import { bedGuide } from '../../data/bedGuide';
+
+const p = educationProgrammes.find((x) => x.id === 'bed')!;
+const recognition = educationRecognition.bed;
+---
+
+<BaseLayout
+  title={p.officialName}
+  description={`${p.officialName} at Maruthi College of Education: eligibility, subject mapping, teaching practice and NCTE recognition.`}
+  crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
+>
+  <PageHero
+    title="Is B.Ed *right for me*?"
+    lede="A two-year programme for graduates who want to teach in schools. You'll learn how children learn, how to plan lessons and how to manage a classroom."
+    primary={{ label: 'Check eligibility', href: '#eligibility' }}
+    secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    image={photos.eduLanguageLab.src}
+    imageAlt={photos.eduLanguageLab.alt}
+    imageFrame="wide"
+    imagePos="50% 18%"
+  />
+
+  <Section tight variant="alt">
+    <dl class="facts-row">
+      <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
+      <div><dt>For</dt><dd>Graduates &amp; Postgraduates</dd></div>
+      <div><dt>Sanctioned intake</dt><dd>{recognition.intake} seats · {recognition.reference}</dd></div>
+      <div><dt>Initial NCTE Order</dt><dd>{recognition.initialOrder}</dd></div>
+    </dl>
+    <p class="fine">
+      Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference}, {recognition.order})</a> and{' '}
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation and vacancies with the college office.
+    </p>
+  </Section>
+
+  <Section title="Turn your subject knowledge into a teaching career" intro="Knowing a subject is one thing. Helping a classroom of children understand it is another.">
+    <div class="grid grid-3">
+      <div class="card"><h3>Understand the learner</h3><p>Explore how children think, learn and respond differently to the same lesson.</p></div>
+      <div class="card"><h3>Develop your teaching craft</h3><p>Learn to plan lessons, explain ideas clearly, use teaching aids and check whether students understand.</p></div>
+      <div class="card"><h3>Practise in schools</h3><p>The B.Ed curriculum provides at least 20 weeks of school engagement and internship.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
+    </div>
+  </Section>
+
+  <Section variant="alt" title="What teaching can mean to you">
+    <div class="prose">
+      <p>Whether your degree is in Mathematics, English, Science or another eligible subject, B.Ed helps you move from knowing the content to making it accessible to learners. A lesson on a difficult topic can become an opportunity to encourage curiosity and confidence.</p>
+      <p>Our student-teachers participated in Ennum Ezhuthum assessment work in local schools in 2024. <a href="/news/coe-ennum-ezhuthum-2024/">Read the campus story.</a></p>
+    </div>
+  </Section>
+
+  <Section id="eligibility" title="Am I eligible?" intro={`Standard undergraduate route: eligible degree and minimum marks below. Separate postgraduate and B.E./B.Tech rules apply. Rules for ${bedGuide.year}.`}>
+    <div class="marks">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Community</th><th scope="col">Standard undergraduate marks</th></tr></thead>
+          <tbody>{bedGuide.marks.map((m) => <tr><th scope="row">{m.community}</th><td>{m.min}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>How to count your marks</h3>
+        <p>For the standard undergraduate route, count Part III major and allied subjects excluding language papers. A relevant postgraduate degree with 50% or B.E./B.Tech with 55% may qualify under separate conditions; see Special cases below.</p>
+        <p>Marks are not rounded up: 44.9% does not count as 45%.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="alt" id="subjects" title="Which subject can I teach with my degree?" intro="Your degree decides the school subject you train in.">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Your degree</th><th scope="col">You train to teach</th></tr></thead>
+        <tbody>{bedGuide.subjects.map((s) => <tr><td>{s.degrees}</td><th scope="row">{s.teach}</th></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="ask">Subjects and seats differ from year to year. <a href="/admissions/#enquire">Ask us</a> which subjects have seats this year.</p>
+  </Section>
+
+  <Section title="Special cases">
+    <dl class="cases">
+      {bedGuide.cases.map((c) => <div><dt>{c.title}</dt><dd>{c.text}</dd></div>)}
+    </dl>
+    <p class="fine">Source: <a href={bedGuide.source.href} target="_blank" rel="noopener">{bedGuide.source.label}</a>. The Government issues new guidelines each year. {admissions['college-of-education'].note}</p>
+  </Section>
+
+  <Section variant="alt" title="Who is it for?">
+    <ul class="checklist prose">
+      <li>Graduates who want a career in school teaching</li>
+      <li>Those preparing for teacher eligibility tests (TNTET / CTET) after B.Ed</li>
+    </ul>
+    <p style="margin-top:1.25rem"><a class="link-arrow" href="/programmes/med/">M.Ed, after your B.Ed</a></p>
+  </Section>
+
+  <CtaBand
+    headline={`Apply for ${p.shortName}`}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Careers in education', href: '/careers/' }}
+  />
+</BaseLayout>
+
+<style>
+  .fine { font-size: var(--fs-xs); color: var(--ink-3); max-width: 48rem; margin: 2rem 0 0; }
+  .marks { display: grid; gap: 1.5rem 3rem; align-items: start; }
+  .marks h3 { margin-top: 0; }
+  tbody th { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--ink); background: none; }
+  tbody tr:last-child th { border-bottom: 0; }
+  .marks td { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .ask { margin: 1.25rem 0 0; }
+  .cases { display: grid; gap: 1.5rem 3rem; margin: 0; }
+  .cases dt { font-size: var(--fs-base, 1rem); text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 650; }
+  .cases dd { margin: 0.25rem 0 0; font-weight: 400; color: var(--ink-2); }
+  @media (min-width: 760px) {
+    .marks { grid-template-columns: 1fr 1fr; }
+    .cases { grid-template-columns: 1fr 1fr; }
+  }
+</style>

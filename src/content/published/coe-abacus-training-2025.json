@@ -1,0 +1,39 @@
+{
+  "id": "coe-abacus-training-2025",
+  "slug": "coe-abacus-training-2025",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Student-teachers learn to teach with the abacus",
+  "summary": "A one-day abacus training programme for B.Ed and M.Ed students was held on 14 February 2025.",
+  "body": [
+    "B.Ed and M.Ed students took part in a one-day abacus training programme in the college seminar hall on 14 February 2025.",
+    "The programme was led by Dr. C. Udhayakumar, Chairman of Edfocus International Abacus Academy.",
+    "An abacus lets children see and move numbers with their hands, which makes it a useful aid for a teacher of young children."
+  ],
+  "eventDate": "2025-02-14",
+  "publishedAt": "2025-02-14",
+  "updatedAt": "2026-12-22",
+  "venue": "Seminar Hall",
+  "images": [
+    {
+      "src": "/images/news/coe/abacus-2025-demo.webp",
+      "alt": "A trainer holding up a large abacus in front of student-teachers in the seminar hall",
+      "isHero": true
+    },
+    {
+      "src": "/images/news/coe/abacus-2025-hall.webp",
+      "alt": "Student-teachers standing in the seminar hall at the start of the programme",
+      "caption": "The start of the programme"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "other",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the institution's own published notice, checked 22 Dec 2026."
+}

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { educationProgrammes, educationRecognition, educationRecognitionSource } from '../../data/programmes';
+import { admissions } from '../../data/admissions';
+import { v } from '../../lib/verify';
+import { photos } from '../../data/media';
+
+const p = educationProgrammes.find((x) => x.id === 'med')!;
+const elig = admissions['college-of-education'].eligibility.find((e) => e.route.startsWith('M.Ed'))!;
+const recognition = educationRecognition.med;
+---
+
+<BaseLayout
+  title={p.officialName}
+  description={`${p.officialName} at Maruthi College of Education: eligibility, research dissertation, fieldwork and NCTE recognition.`}
+  crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
+>
+  <PageHero
+    title="Should I *continue* with M.Ed?"
+    lede="A two-year postgraduate programme for B.Ed holders who want to move into teacher education, curriculum or school leadership roles."
+    primary={{ label: 'Check eligibility', href: '#eligibility' }}
+    secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    image={photos.eduReadingRoom.src}
+    imageAlt={photos.eduReadingRoom.alt}
+    imageFrame="wide"
+    imagePos="50% 20%"
+  />
+
+  <Section tight variant="alt">
+    <dl class="facts-row">
+      <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
+      <div><dt>For</dt><dd>B.Ed holders</dd></div>
+      <div><dt>Sanctioned intake</dt><dd>{recognition.intake} seats · {recognition.reference}</dd></div>
+      <div><dt>Affiliation</dt><dd>TNTEU, Chennai</dd></div>
+    </dl>
+    <p class="fine">
+      Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference})</a> and the{' '}
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation and vacancies with the college before admission.
+    </p>
+  </Section>
+
+  <Section title="What you study in M.Ed" intro="Develop skills in education research, curriculum and assessment, and explore how schools and teachers can improve their practice.">
+    <div class="grid grid-3">
+      <div class="card"><h3>Educational research</h3><p>Learn to frame a research question, select methods, collect and analyse evidence, and explain your findings.</p></div>
+      <div class="card"><h3>Curriculum and assessment</h3><p>Explore how learning goals, teaching methods and assessment can support children and teachers.</p></div>
+      <div class="card"><h3>Professional growth</h3><p>Build an academic foundation for further research, teacher education and other education roles.</p></div>
+    </div>
+    <div class="prose" style="margin-top: 2rem;">
+      <h3>How the dissertation develops across four semesters</h3>
+      <p>The TNTEU CBCS framework, used for the 2025–27 batch research proposal circular, sets out four phases:</p>
+      <ol>
+        <li><strong>Semester 1:</strong> identify research topics with faculty committee supervision.</li>
+        <li><strong>Semester 2:</strong> prepare and present the research proposal.</li>
+        <li><strong>Semester 3:</strong> develop research tools and collect data.</li>
+        <li><strong>Semester 4:</strong> analyse the data, complete the dissertation and attend the viva.</li>
+      </ol>
+      <p class="fine">
+        Sources: <a href="https://www.tnteu.ac.in/admin/file_storage/cms/M.Ed%20Proposal%20%282025-2027%20Batch%29%20-%20Circular%20-%20%28WEB%20POST%29%20-%2003.03.2026.pdf#page=1" target="_blank" rel="noopener">TNTEU circular, 3 March 2026 (2025–27 batch)</a> and{' '}
+        <a href="https://www.tnteu.ac.in/pdf/Criteria1/Criteria1.1/1.1.1/M.Ed_syllabus_CBCS_2020-2021.pdf#page=15" target="_blank" rel="noopener">M.Ed CBCS regulations</a>.
+      </p>
+      <h3>Fieldwork and professional practice</h3>
+      <p>The college-hosted CBCS syllabus also describes practical work to develop the perspective of a teacher educator:</p>
+      <ul>
+        <li><strong>Semester 1:</strong> ten working days of immersion in cooperating schools, followed by a reflective report.</li>
+        <li><strong>Semester 2:</strong> ten working days of visits to teacher-education institutions and at least ten psychology practicals.</li>
+        <li><strong>Semester 3:</strong> five working days of school-based observation and a fifteen-day placement in a teacher-education institution, including twelve classes to be taught under the framework.</li>
+        <li><strong>Semester 4:</strong> hands-on training and academic writing alongside the dissertation and viva.</li>
+      </ul>
+      <p class="fine">
+        Source: <a href="https://maruthicollegeedu.org/images/Aug22/M.Ed%20Syllabus%20%28Semester%20Pattern%29.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. Confirm the current framework, research topics, supervision and placement arrangements for your admission batch with the college.
+      </p>
+      <p>For examples of activities attended jointly by B.Ed and M.Ed students, see the <a href="/news/coe-abacus-training-2025/">February 2025 abacus training programme</a> and the <a href="/news/coe-brain-based-activities-2024/">February 2024 activity-based learning programme</a>.</p>
+    </div>
+  </Section>
+
+  <Section variant="alt" title="The difference between B.Ed and M.Ed">
+    <div class="prose">
+      <p>B.Ed builds the skills needed for school teaching. M.Ed develops a deeper understanding of education itself: investigating teaching practices and considering how learning and institutions can improve. If you are interested in teacher education or research, explore the qualifications required for your intended role alongside the degree.</p>
+      <p><a class="link-arrow" href="/academics/">Explore the academic focus of both programmes</a></p>
+    </div>
+  </Section>
+
+  <Section id="eligibility" title="Am I eligible?">
+    <div class="prose">
+      <p set:html={elig.detail} />
+      <p class="fine">{admissions['college-of-education'].note}</p>
+    </div>
+  </Section>
+
+  <Section variant="alt" title="Who is it for?">
+    <ul class="checklist prose">
+      <li>B.Ed holders aiming to become teacher educators</li>
+      <li>Teachers moving towards curriculum, research or leadership roles</li>
+    </ul>
+    <p style="margin-top:1.25rem"><a class="link-arrow" href="/programmes/bed/">Back to B.Ed</a></p>
+  </Section>
+
+  <CtaBand
+    headline={`Apply for ${p.shortName}`}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Careers in education', href: '/careers/' }}
+  />
+</BaseLayout>
+
+<style>
+  .fine { font-size: var(--fs-xs); color: var(--ink-3); }
+</style>

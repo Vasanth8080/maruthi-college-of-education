@@ -1,0 +1,31 @@
+{
+  "id": "coe-drug-free-pledge-2026",
+  "slug": "coe-drug-free-pledge-2026",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Student-teachers take the Drug Free Tamil Nadu pledge",
+  "summary": "Second-year students and staff took the pledge on campus on 11 August 2026.",
+  "body": [
+    "Second-year students and staff of Maruthi College of Education took the Drug Free Tamil Nadu pledge at the college on 11 August 2026."
+  ],
+  "eventDate": "2026-08-11",
+  "publishedAt": "2026-08-11",
+  "updatedAt": "2026-12-22",
+  "images": [
+    {
+      "src": "/images/news/coe/pledge-2026.webp",
+      "alt": "Student-teachers and staff with arms raised, taking the pledge in the seminar hall",
+      "isHero": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "staff-entry",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the college's own news page, checked 22 Dec 2026."
+}

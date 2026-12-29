@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import PeopleBlock from '../components/PeopleBlock.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos } from '../data/media';
+import { groupSite } from '../data/site';
+import { governingBody, recognitionSummary, visionAndMission } from '../data/disclosures';
+
+const trustTimeline = [
+  { year: '1996', institution: 'Maruthi Polytechnic College', detail: 'First institution started by Maruthi Educational Trust.' },
+  { year: '2001', institution: 'Maruthi Higher Secondary School', detail: 'Expanded the Trust’s work into school education.' },
+  { year: '2006', institution: 'Maruthi Teacher Training Institute', detail: 'Early teacher training initiative.' },
+  { year: '2007', institution: 'Maruthi College of Education', detail: 'Established with NCTE approval (24/10/2006) and TNTEU affiliation.' },
+  { year: '2008', institution: 'Sri Jay Maruthi Polytechnic College', detail: 'Additional technical education initiative.' },
+];
+---
+
+<BaseLayout
+  title="About the College"
+  description="Established in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE, affiliated to TNTEU Chennai, and accredited with NAAC B Grade."
+  crumbs={[{ label: 'About' }]}
+>
+  <PageHero
+    title="Training teachers for rural and regional schools *since 2007*"
+    lede="Maruthi Educational Trust founded Maruthi College of Education in 2007 with an intake of 100 students, approved by NCTE and the Government of Tamil Nadu, and affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai."
+    primary={{ label: 'Explore B.Ed & M.Ed', href: '/programmes/' }}
+    secondary={{ label: 'Mandatory Disclosures', href: '/mandatory-disclosures/' }}
+    image={photos.eduBuilding.src}
+    imageAlt={photos.eduBuilding.alt}
+    imageFrame="wide"
+  />
+
+  <Section tight variant="alt">
+    <dl class="facts-row">
+      <div><dt>Established</dt><dd>{recognitionSummary.established}</dd></div>
+      <div><dt>NCTE Recognition</dt><dd>{recognitionSummary.ncteInitialOrder}</dd></div>
+      <div><dt>University</dt><dd>TNTEU, Chennai</dd></div>
+      <div><dt>NAAC Accreditation</dt><dd>{recognitionSummary.naacGrade} ({recognitionSummary.naacYear})</dd></div>
+    </dl>
+  </Section>
+
+  <Section title="Commitment to rural education">
+    <div class="prose">
+      <p>
+        Every year, graduates with the required marks are admitted strictly on merit. The college has consistently achieved strong university results and supports graduates into teaching opportunities across private institutions and government schools. In the academic year 2013–14, the college was accredited with <strong>‘B’ Grade by the National Assessment and Accreditation Council (NAAC)</strong>.
+      </p>
+      <p>
+        Maruthi Educational Trust extends a helping hand to economically deserving students through tuition fee concessions, awards scholarships for talented students, and presents cash awards to toppers to encourage higher studies. Located on NH 79 at Manivizhundhan South near Attur, the college shares a calm, green campus with its sister institutions in the{' '}
+        <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> group.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="vision" variant="alt" title="Vision, Mission &amp; Quality Policy">
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Our Vision</h3>
+        <p>{visionAndMission.vision}</p>
+      </article>
+      <article class="card">
+        <h3>Quality Policy</h3>
+        <p>{visionAndMission.qualityPolicy}</p>
+      </article>
+    </div>
+    <div class="grid grid-3" style="margin-top: 1.5rem;">
+      {visionAndMission.mission.map((m) => (
+        <article class="card">
+          <h3>{m.title}</h3>
+          <p>{m.text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="leadership" title="Management &amp; Principal">
+    <PeopleBlock institution="college-of-education" />
+  </Section>
+
+  <Section variant="alt" title="Trust Governing Body">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Sl. No.</th><th scope="col">Name</th><th scope="col">Designation</th></tr>
+        </thead>
+        <tbody>
+          {governingBody.map((m, idx) => (
+            <tr>
+              <td>{idx + 1}</td>
+              <td><strong>{m.name}</strong></td>
+              <td>{m.designation}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section title="Maruthi Educational Trust (Founded 1996)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Year</th><th scope="col">Institution</th><th scope="col">Milestone</th></tr>
+        </thead>
+        <tbody>
+          {trustTimeline.map((row) => (
+            <tr>
+              <td><strong>{row.year}</strong></td>
+              <td>{row.institution}</td>
+              <td>{row.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 1.25rem;">
+      <a class="link-arrow" href={groupSite.url} target="_blank" rel="noopener">Visit the Maruthi Institutions group website</a>
+    </p>
+  </Section>
+
+  <CtaBand
+    headline="Want to visit the campus?"
+    text="Meet the Principal and faculty, see the laboratories and library, and discuss B.Ed or M.Ed admissions."
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Contact Office', href: '/contact/' }}
+  />
+</BaseLayout>

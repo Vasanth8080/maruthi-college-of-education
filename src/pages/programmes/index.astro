@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { educationProgrammes, educationRecognition } from '../data/programmes';
+import { photos } from '../data/media';
+import { v } from '../lib/verify';
+---
+
+<BaseLayout
+  title="Programmes"
+  description="B.Ed (Bachelor of Education, 100 seats) and M.Ed (Master of Education, 50 seats) at Maruthi College of Education, affiliated to TNTEU Chennai."
+  crumbs={[{ label: 'Programmes' }]}
+>
+  <PageHero
+    title="B.Ed and M.Ed *programmes*"
+    lede="Two-year teacher education degrees recognised by NCTE and affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai."
+    primary={{ label: 'Explore B.Ed', href: '/programmes/bed/' }}
+    secondary={{ label: 'Explore M.Ed', href: '/programmes/med/' }}
+    image={photos.eduTeaching.src}
+    imageAlt={photos.eduTeaching.alt}
+    imageFrame="wide"
+  />
+
+  <Section title="Choose your degree">
+    <div class="grid grid-2">
+      {educationProgrammes.map((p) => {
+        const rec = educationRecognition[p.id];
+        return (
+          <article class="card card--link">
+            <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
+            <p>{p.descriptor}</p>
+            <dl class="prog-meta">
+              <div><dt>Duration</dt><dd>{v(p.duration)}</dd></div>
+              <div><dt>Entry Level</dt><dd>{p.entryLevel}</dd></div>
+              <div><dt>Sanctioned Intake</dt><dd>{rec.intake} seats ({rec.reference})</dd></div>
+            </dl>
+            <p class="link-arrow" style="margin-top: 1rem;">View {p.shortName} eligibility &amp; details</p>
+          </article>
+        );
+      })}
+    </div>
+  </Section>
+
+  <Section variant="alt" title="Training, syllabus &amp; career pathways">
+    <div class="grid grid-3">
+      <article class="card card--link">
+        <h3><a class="stretched" href="/teaching-practice/">Teaching Practice</a></h3>
+        <p>At least 20 weeks of school engagement and supervised classroom internship across two years.</p>
+      </article>
+      <article class="card card--link">
+        <h3><a class="stretched" href="/academics/">Academics &amp; Syllabus</a></h3>
+        <p>TNTEU CBCS semester-pattern curriculum frameworks for B.Ed and M.Ed.</p>
+      </article>
+      <article class="card card--link">
+        <h3><a class="stretched" href="/careers/">Careers &amp; TNTET</a></h3>
+        <p>School teaching in private and government schools, TNTET Paper II, TRB recruitment and teacher education.</p>
+      </article>
+    </div>
+  </Section>
+
+  <CtaBand
+    headline="Need help checking your eligibility?"
+    text="Bring or share your degree mark sheet and our admissions office will confirm your subject and marks eligibility."
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'B.Ed Eligibility Guide', href: '/programmes/bed/#eligibility' }}
+  />
+</BaseLayout>
+
+<style>
+  .prog-meta {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+  }
+  .prog-meta dt {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .prog-meta dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+  }
+</style>

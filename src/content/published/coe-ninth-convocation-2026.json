@@ -1,0 +1,47 @@
+{
+  "id": "coe-ninth-convocation-2026",
+  "slug": "coe-ninth-convocation-2026",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Ninth convocation at Maruthi College of Education",
+  "summary": "B.Ed graduates of two batches and M.Ed graduates received their degrees on campus on 26 July 2026.",
+  "body": [
+    "The college held its ninth convocation on 26 July 2026 for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22.",
+    "Prof. S. Srinivasan, former Associate Professor at PSG College of Arts and Science, Coimbatore, delivered the convocation address. The Chairman, Secretary and Treasurer of the Trust and the Principal took part with faculty and students."
+  ],
+  "eventDate": "2026-07-26",
+  "publishedAt": "2026-07-26",
+  "updatedAt": "2026-12-22",
+  "images": [
+    {
+      "src": "/images/news/coe/convocation-2026-stage.webp",
+      "alt": "Guests, management and faculty in academic robes at the ninth convocation",
+      "isHero": true
+    },
+    {
+      "src": "/images/news/coe/convocation-2026-degree.webp",
+      "alt": "A graduate receiving a degree certificate on stage",
+      "caption": "A graduate receives her degree"
+    },
+    {
+      "src": "/images/news/coe/convocation-2026-address.webp",
+      "alt": "A speaker at the lectern with guests seated on the stage",
+      "caption": "On the convocation stage"
+    },
+    {
+      "src": "/images/news/coe/convocation-2026-welcome.webp",
+      "alt": "Four student-teachers at the welcome table",
+      "caption": "The welcome table"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "staff-entry",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the college's own news page, checked 22 Dec 2026."
+}

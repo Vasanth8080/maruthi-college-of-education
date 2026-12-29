@@ -1,0 +1,37 @@
+{
+  "id": "coe-eighth-convocation-2024",
+  "slug": "coe-eighth-convocation-2024",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Eighth convocation at Maruthi College of Education",
+  "summary": "B.Ed graduates of three batches and M.Ed graduates received their degrees on 29 December 2024.",
+  "body": [
+    "The college held its eighth convocation on campus on 29 December 2024 for the B.Ed batches of 2018–20, 2019–21 and 2020–22 and the M.Ed batch of 2019–21.",
+    "Dr. A. P. Ramasamy, former Professor at Government Mohan Kumaramangalam Medical College and Hospital, Salem, delivered the convocation address."
+  ],
+  "eventDate": "2024-12-29",
+  "publishedAt": "2024-12-29",
+  "updatedAt": "2026-12-22",
+  "images": [
+    {
+      "src": "/images/news/coe/convocation-2024-stage.webp",
+      "alt": "Guests, management and faculty in academic robes on the convocation stage",
+      "isHero": true
+    },
+    {
+      "src": "/images/news/coe/convocation-2024-degree.webp",
+      "alt": "A graduate receiving a degree certificate on stage",
+      "caption": "A graduate receives her degree"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "other",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the institution's own published notice, checked 22 Dec 2026."
+}

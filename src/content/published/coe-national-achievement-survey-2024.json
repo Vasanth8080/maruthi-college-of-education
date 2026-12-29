@@ -1,0 +1,38 @@
+{
+  "id": "coe-national-achievement-survey-2024",
+  "slug": "coe-national-achievement-survey-2024",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Student-teachers help with the National Achievement Survey",
+  "summary": "After two days of training, our student-teachers assessed school students across Salem district.",
+  "body": [
+    "Student-teachers of the college took part in the National Achievement Survey, a national assessment of what school students in Classes 3, 5, 8 and 10 have learned.",
+    "Faculty from the District Institute of Education and Training (DIET), Uthamasolapuram, trained them on 23 and 28 November 2024. The student-teachers then assessed students in schools around Salem district.",
+    "For someone learning to teach, it is a close look at how a large assessment is run and how students in different schools respond."
+  ],
+  "eventDate": "2024-11-28",
+  "publishedAt": "2024-11-28",
+  "updatedAt": "2026-12-22",
+  "images": [
+    {
+      "src": "/images/news/coe/nas-2024-training.webp",
+      "alt": "A trainer speaking to student-teachers in the seminar hall during survey training",
+      "isHero": true
+    },
+    {
+      "src": "/images/news/coe/nas-2024-stage.webp",
+      "alt": "Trainers on the seminar hall stage; the board reads National Achievement Survey 2024",
+      "caption": "Training for the survey"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "other",
+      "label": "News page, maruthicollegeedu.org",
+      "url": "https://maruthicollegeedu.org/news.html"
+    }
+  ],
+  "reviewNote": "Taken from the institution's own published notice, checked 22 Dec 2026."
+}

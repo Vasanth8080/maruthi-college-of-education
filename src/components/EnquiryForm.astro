@@ -1,0 +1,447 @@
+---
+/**
+ * Admission enquiry form for Maruthi College of Education (B.Ed & M.Ed).
+ * Submitting opens WhatsApp with the enquiry pre-filled so the visitor can send it directly.
+ */
+import { site } from '../data/site';
+
+const phone = site.primaryPhone;
+const programmes = [
+  { id: 'bed', name: 'Bachelor of Education (B.Ed)', note: '2 years · For graduates & postgraduates' },
+  { id: 'med', name: 'Master of Education (M.Ed)', note: '2 years · For B.Ed holders' },
+];
+const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Com.', 'B.Ed.'];
+---
+
+<form class="enquiry" data-enquiry data-whatsapp={phone.whatsapp} novalidate>
+  <div class="progress full" aria-hidden="true" hidden>
+    <span class="progress-label">Step <b data-step-now>1</b> of 3</span>
+    <span class="progress-bar"><span data-step-bar></span></span>
+  </div>
+
+  <fieldset class="step full" data-step="1">
+    <legend class="step-q" tabindex="-1"><span class="sr-only">Step 1 of 3: </span>Which programme are you interested in?</legend>
+    <div class="inst-grid">
+      {
+        programmes.map((p) => (
+          <label class="inst">
+            <input type="radio" name="programme" value={p.name} required />
+            <span class="inst-card">
+              <span class="inst-name">{p.name}</span>
+              <span class="inst-note">{p.note}</span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="step full" data-step="2">
+    <p class="step-q" tabindex="-1"><span class="sr-only">Step 2 of 3: </span>What is your highest qualification?</p>
+    <p class="hint" data-chosen aria-live="polite"></p>
+    <div class="field">
+      <label for="enq-qual">Degree / subject &amp; percentage <span class="opt">(optional)</span></label>
+      <div class="quick">
+        {quals.map((q) => <button type="button" class="chip" data-fill={q}>{q}</button>)}
+      </div>
+      <input id="enq-qual" name="qualification" placeholder="e.g. B.Sc. Mathematics (68%), B.Ed." />
+    </div>
+    <div class="field">
+      <label for="enq-msg">Your question <span class="opt">(optional)</span></label>
+      <textarea id="enq-msg" name="message" rows="3" placeholder="Ask about subject eligibility, fees, hostel or college bus routes"></textarea>
+    </div>
+  </div>
+
+  <div class="step full" data-step="3">
+    <p class="step-q" tabindex="-1"><span class="sr-only">Step 3 of 3: </span>How should we address you?</p>
+    <div class="pair">
+      <div class="field">
+        <label for="enq-name">Your name</label>
+        <input id="enq-name" name="name" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="enq-phone">Alternate contact number <span class="opt">(optional)</span></label>
+        <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" />
+      </div>
+    </div>
+  </div>
+
+  <p class="error full" id="enq-error" role="alert" hidden>Please choose a programme, enter your name and check the alternate number if supplied.</p>
+
+  <div class="full actions">
+    <button class="btn btn--secondary back" type="button" data-back hidden>Back</button>
+    <button class="btn btn--primary next" type="button" data-next hidden>Next</button>
+    <button class="btn btn--primary send" type="submit" disabled>Continue to WhatsApp</button>
+    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. Prefer to call? <a href={`tel:${phone.tel}`}>{phone.display}</a> or <a href="tel:+914282230880">04282-230880</a></p>
+  </div>
+  <div class="sent full" role="status" tabindex="-1" hidden>
+    <p><strong>Not sent yet.</strong> Press Send in WhatsApp to finish. If WhatsApp did not open, use one of these.</p>
+    <div class="btn-row">
+      <a class="btn" data-wa-link href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+    </div>
+  </div>
+  <noscript><p class="full">This form needs JavaScript. Please call {phone.display} / 04282-230880 or <a href={`https://wa.me/${phone.whatsapp}`}>message us on WhatsApp</a>.</p></noscript>
+</form>
+
+<style>
+  .enquiry {
+    display: grid;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  }
+  @media (min-width: 640px) {
+    .enquiry {
+      grid-template-columns: 1fr 1fr;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  label {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-3);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.75rem 0.85rem;
+    border: 1.5px solid var(--line-input);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 48px;
+    width: 100%;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgb(var(--frame-rgb) / 0.18);
+    background: var(--surface);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .hint {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    max-width: 28rem;
+  }
+  .sent {
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .sent[hidden] {
+    display: none;
+  }
+  .error {
+    color: var(--error);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+  fieldset.step {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .step {
+    display: grid;
+    gap: 1rem;
+  }
+  .step-q {
+    margin: 0;
+    padding: 0;
+    font: 650 1.25rem/1.25 var(--f-serif);
+    color: var(--ink);
+  }
+  .step-q:focus {
+    outline: none;
+  }
+  fieldset.step .step-q {
+    margin-bottom: 1rem;
+  }
+  .pair {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .inst-grid {
+    display: grid;
+    gap: 0.6rem;
+  }
+  @media (min-width: 640px) {
+    .inst-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .inst {
+    position: relative;
+    display: grid;
+    cursor: pointer;
+  }
+  .inst input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    min-height: 0;
+    cursor: pointer;
+  }
+  .inst-card {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    min-height: 64px;
+    border: 1.5px solid var(--line-input);
+    border-radius: 12px;
+    background: var(--paper);
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .inst-name {
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .inst-note {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  .inst input:checked + .inst-card {
+    border-color: var(--c-edu);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1.5px var(--c-edu);
+  }
+  .inst input:focus-visible + .inst-card {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .inst input[aria-invalid='true'] + .inst-card {
+    border-color: var(--error);
+  }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid var(--line-input);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  .progress[hidden] {
+    display: none;
+  }
+  .progress b {
+    color: var(--ink);
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .progress-bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--c-edu);
+    transform: scaleX(0.334);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .enquiry.stepped .step:not(.on) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar span,
+    .inst-card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
+    const q = <T extends Element>(sel: string) => form.querySelector<T>(sel)!;
+    const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+    const last = steps.length;
+    const sent = q<HTMLElement>('.sent');
+    const err = q<HTMLElement>('.error');
+    const back = q<HTMLButtonElement>('[data-back]');
+    const next = q<HTMLButtonElement>('[data-next]');
+    const send = q<HTMLButtonElement>('[type=submit]');
+    const progress = q<HTMLElement>('.progress');
+    const qual = q<HTMLInputElement>('#enq-qual');
+    let step = 1;
+
+    form.classList.add('stepped');
+    progress.hidden = false;
+    send.disabled = false;
+
+    const messages: Record<string, string> = {
+      programme: 'Please choose a programme.',
+      name: 'Please enter your name.',
+      phone: 'Please check the optional alternate contact number. It needs at least 10 digits.',
+    };
+    const fail = (n: number) => {
+      const wrong = new Set([...steps[n - 1].querySelectorAll<HTMLInputElement>('[aria-invalid="true"]')].map((el) => el.name));
+      err.textContent = [...wrong].map((name) => messages[name]).join(' ');
+      err.hidden = false;
+    };
+
+    const fieldsIn = (n: number) =>
+      [...steps[n - 1].querySelectorAll<HTMLInputElement>('[required], input[name=phone]')];
+
+    const check = (els: HTMLInputElement[]) => {
+      let ok = true;
+      els.forEach((el) => {
+        const valid = el.checkValidity() && (!el.required || el.value.trim() !== '');
+        el.setAttribute('aria-invalid', String(!valid));
+        if (valid) el.removeAttribute('aria-describedby');
+        else el.setAttribute('aria-describedby', 'enq-error');
+        if (!valid) ok = false;
+      });
+      return ok;
+    };
+
+    const show = (n: number, focus = true) => {
+      step = n;
+      steps.forEach((s, i) => s.classList.toggle('on', i === n - 1));
+      q<HTMLElement>('[data-step-now]').textContent = String(n);
+      q<HTMLElement>('[data-step-bar]').style.transform = `scaleX(${n / last})`;
+      back.hidden = n === 1;
+      next.hidden = n === last;
+      send.hidden = n !== last;
+      err.hidden = true;
+      if (focus) steps[n - 1].querySelector<HTMLElement>('.step-q')?.focus({ preventScroll: true });
+    };
+
+    const goNext = () => {
+      if (!check(fieldsIn(step))) {
+        fail(step);
+        steps[step - 1].querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      show(step + 1);
+      form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+
+    next.addEventListener('click', goNext);
+    back.addEventListener('click', () => show(step - 1));
+
+    form.querySelectorAll<HTMLInputElement>('input[name=programme]').forEach((r) => {
+      r.addEventListener('change', () => {
+        const chosen = q<HTMLInputElement>('input[name=programme]:checked');
+        q<HTMLElement>('[data-chosen]').textContent = chosen ? `Enquiring about: ${chosen.value}` : '';
+      });
+      r.addEventListener('click', (e) => {
+        form.querySelectorAll('input[name=programme]').forEach((x) => x.setAttribute('aria-invalid', 'false'));
+        if (step === 1 && e.detail > 0) window.setTimeout(goNext, 180);
+      });
+    });
+
+    const chips = [...form.querySelectorAll<HTMLButtonElement>('[data-fill]')];
+    const syncChips = () => chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.fill === qual.value)));
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        qual.value = qual.value === c.dataset.fill ? '' : c.dataset.fill!;
+        syncChips();
+      }),
+    );
+    qual.addEventListener('input', syncChips);
+    syncChips();
+
+    form.addEventListener('input', () => (sent.hidden = true));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (step < last) {
+        goNext();
+        return;
+      }
+      const all = [...form.querySelectorAll<HTMLInputElement>('[required], input[name=phone]')];
+      const ok = check(all);
+      err.hidden = ok;
+      sent.hidden = true;
+      if (!ok) {
+        const bad = all.find((el) => el.getAttribute('aria-invalid') === 'true')!;
+        const at = steps.findIndex((s) => s.contains(bad)) + 1;
+        if (at !== step) show(at, false);
+        fail(at);
+        bad.focus();
+        return;
+      }
+      const d = new FormData(form);
+      const lines = [
+        'Admission enquiry: Maruthi College of Education',
+        `Name: ${d.get('name')}`,
+        d.get('phone') ? `Alternate contact: ${d.get('phone')}` : '',
+        `Programme: ${d.get('programme')}`,
+        d.get('qualification') ? `Qualification: ${d.get('qualification')}` : '',
+        d.get('message') ? `Question: ${d.get('message')}` : '',
+      ].filter(Boolean);
+      const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+      q<HTMLAnchorElement>('[data-wa-link]').href = url;
+      sent.hidden = false;
+      sent.focus({ preventScroll: true });
+      sent.scrollIntoView({ block: 'nearest' });
+      window.open(url, '_blank', 'noopener');
+    });
+
+    show(step, false);
+  });
+</script>

@@ -1,0 +1,200 @@
+---
+/**
+ * A floating switcher for trying the trial palettes on every page, and for
+ * opening the nature-style homepage concept. On the production site it stays
+ * hidden unless the page was opened with ?try=1 (see BaseLayout), so ordinary
+ * visitors never see it.
+ * The palettes themselves are the html[data-palette] blocks in global.css.
+ */
+const palettes = [
+  { id: 'forest', name: 'Forest and marigold', note: 'The site default', sw: ['#1e4a36', '#f2a341', '#f6f5f0'] },
+  { id: 'navy', name: 'Navy and gold', note: 'The earlier default', sw: ['#1d2266', '#f4b740', '#f5f6fb'] },
+  { id: 'matcha', name: 'Matcha and clay', note: 'Calm, soft, premium', sw: ['#2f4a3a', '#f2ac85', '#f4f1ea'] },
+  { id: 'lagoon', name: 'Lagoon and lime', note: 'Uniform teal, fresh', sw: ['#123f4c', '#c8d84a', '#f3f7f7'] },
+  { id: 'olive', name: 'Olive and ochre', note: 'Earthy, rural, warm', sw: ['#283618', '#e6ad68', '#fbf8ea'] },
+  { id: 'slate', name: 'Slate and sand', note: 'Quiet, academic', sw: ['#3d405b', '#f2cc8f', '#f7f5ea'] },
+];
+---
+
+<div class="pal" data-pal>
+  <button type="button" class="pal-toggle" aria-expanded="false" aria-controls="pal-panel" title="Try colours and homepage looks" data-pal-toggle>
+    <span class="pal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="pal-label">Try colours</span>
+  </button>
+  <div class="pal-panel" id="pal-panel" hidden data-pal-panel>
+    <p class="pal-h">Preview only: colour palette</p>
+    <ul class="pal-list">
+      {
+        palettes.map((p) => (
+          <li>
+            <button type="button" class="pal-opt" data-pal-set={p.id} aria-pressed="false" title={p.note}>
+              <span class="pal-sw" aria-hidden="true">
+                {p.sw.map((c) => <i style={`background:${c}`} />)}
+              </span>
+              <span class="pal-txt">
+                <b>{p.name}</b>
+                <span>{p.note}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="pal-h">Homepage look</p>
+    <div class="pal-links">
+      <a href="/?home=ref" data-pal-home="ref" aria-pressed="false">Nature (homepage)</a>
+      <a href="/preview/home-current/?home=current" data-pal-home="current" aria-pressed="false">Earlier look</a>
+    </div>
+    <p class="pal-note">Choices stay as you move between pages. Visitors see Forest and marigold and the Nature homepage.</p>
+  </div>
+</div>
+
+<script>
+  // Only runs where the switcher is on: always on previews, after ?try=1 on the live site.
+  if (document.documentElement.classList.contains('pal-on')) {
+    const KEY = 'maruthi-palette';
+    const root = document.documentElement;
+    const theme = document.querySelector('meta[name="theme-color"]');
+    const apply = (id: string) => {
+      if (id === 'forest') root.removeAttribute('data-palette');
+      else root.setAttribute('data-palette', id);
+      try { localStorage.setItem(KEY, id); } catch { /* private mode */ }
+      document.querySelectorAll<HTMLButtonElement>('[data-pal-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.palSet === id)));
+      if (theme) theme.setAttribute('content', getComputedStyle(root).getPropertyValue('--lc-ink-3').trim() || '#123123');
+    };
+    apply(root.getAttribute('data-palette') ?? 'forest');
+    let home = 'current';
+    try { home = localStorage.getItem('maruthi-home') ?? 'ref'; } catch { /* private mode */ }
+    document.querySelectorAll<HTMLAnchorElement>('[data-pal-home]').forEach((a) => a.setAttribute('aria-pressed', String(a.dataset.palHome === home)));
+    document.querySelectorAll<HTMLButtonElement>('[data-pal-set]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.palSet!)));
+    const toggle = document.querySelector<HTMLButtonElement>('[data-pal-toggle]')!;
+    const panel = document.querySelector<HTMLElement>('[data-pal-panel]')!;
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(panel.hasAttribute('hidden')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
+    document.addEventListener('click', (e) => { if (!panel.hidden && !(e.target as Element).closest('[data-pal]')) setOpen(false); });
+  }
+</script>
+
+<style>
+  :global(html:not(.pal-on)) .pal { display: none; }
+  /* A small tab peeking from the right edge, so it covers as little of the
+     page as possible: never the hero's thumbnails or cards. */
+  .pal {
+    position: fixed;
+    z-index: 90;
+    right: 0;
+    bottom: 1.25rem;
+    font-family: var(--f-sans);
+  }
+  .pal-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 44px;
+    padding: 0 0 0 6px;
+    border-radius: 999px 0 0 999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-right: 0;
+    background: #16202e;
+    color: #fff;
+    font: 650 0.875rem/1 var(--f-sans);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+    cursor: pointer;
+  }
+  .pal-dots { display: inline-flex; }
+  .pal-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #16202e; margin-left: -5px; }
+  .pal-dots i:first-child { margin-left: 0; background: var(--lc-ink); }
+  .pal-dots i:nth-child(2) { background: var(--lc-gold); }
+  .pal-dots i:nth-child(3) { background: var(--paper); }
+  .pal-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pal-panel {
+    position: absolute;
+    right: 0.75rem;
+    bottom: calc(100% + 0.6rem);
+    width: min(20rem, calc(100vw - 1.5rem));
+    padding: 1rem;
+    border-radius: 18px;
+    background: #fff;
+    color: #16202e;
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+    border: 1px solid #dcdfec;
+  }
+  .pal-panel[hidden] { display: none; }
+  .pal-h { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 650; color: #5a6679; }
+  .pal-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.35rem; }
+  .pal-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background: #f5f6fb;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+  }
+  .pal-opt:hover { border-color: #c5cadd; }
+  .pal-opt[aria-pressed='true'] { border-color: #16202e; background: #fff; }
+  .pal-sw { display: inline-flex; flex: none; }
+  .pal-sw i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; box-shadow: 0 0 0 1px #dcdfec; }
+  .pal-sw i:first-child { margin-left: 0; }
+  .pal-txt { display: grid; line-height: 1.25; }
+  .pal-txt b { font-size: 0.9375rem; }
+  .pal-txt span { font-size: 0.8125rem; color: #5a6679; }
+  .pal-links { display: grid; gap: 0.4rem; margin: 0 0 0.75rem; }
+  .pal-links a {
+    flex: 1;
+    text-align: center;
+    padding: 0.55rem 0.5rem;
+    border-radius: 999px;
+    border: 1.5px solid #c5cadd;
+    color: #16202e;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .pal-links a[aria-pressed='true'] { background: #16202e; border-color: #16202e; color: #fff; }
+  .pal-note { margin: 0; font-size: 0.8125rem; color: #5a6679; line-height: 1.4; }
+  @media (min-width: 900px) {
+    /* On laptops the tab says what it is: a short visible label beside the dots. */
+    .pal-toggle { width: auto; gap: 0.5rem; padding: 0 0.9rem 0 0.6rem; }
+    .pal-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+    /* The open panel sits compact at the top right, over the photo and below the
+       header, so it covers neither homepage look's hero card nor the institution bar. */
+    .pal-panel {
+      position: fixed;
+      top: calc(var(--header-h) + 0.75rem);
+      right: 0.75rem;
+      bottom: auto;
+      width: 21rem;
+      max-height: calc(100vh - var(--header-h) - 6rem);
+      overflow-y: auto;
+      padding: 0.85rem;
+    }
+    .pal-list { grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-bottom: 0.75rem; }
+    .pal-opt { gap: 0.5rem; padding: 0.45rem 0.5rem; }
+    .pal-sw i { width: 16px; height: 16px; margin-left: -5px; }
+    .pal-txt b { font-size: 0.8125rem; line-height: 1.2; }
+    .pal-txt span { display: none; }
+    .pal-links { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .pal-links a { padding: 0.4rem 0.5rem; font-size: 0.8125rem; white-space: nowrap; }
+    .pal-note { font-size: 0.75rem; }
+  }
+  @media (max-width: 899px) {
+    /* On phones the tab sits above the bottom bar. */
+    .pal { bottom: calc(64px + 1rem + env(safe-area-inset-bottom, 0px)); }
+    .pal-toggle { width: 34px; height: 40px; padding-left: 4px; opacity: 0.92; }
+    .pal-dots i { width: 10px; height: 10px; margin-left: -4px; border-width: 1.5px; }
+    /* The panel opens as a sheet inside the screen, never off its edge. */
+    .pal-panel { position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(64px + 4rem + env(safe-area-inset-bottom, 0px)); width: auto; max-height: calc(100vh - 64px - 6rem); overflow-y: auto; }
+  }
+</style>

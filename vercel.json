@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": { "**": false, "main": true }
+  },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/courses.html", "destination": "/programmes/", "permanent": true },
+    { "source": "/infrastructure.html", "destination": "/facilities/", "permanent": true },
+    { "source": "/admissions.html", "destination": "/admissions/", "permanent": true },
+    { "source": "/naac.html", "destination": "/naac/", "permanent": true },
+    { "source": "/profiles.html", "destination": "/about/#leadership", "permanent": true },
+    { "source": "/documents.html", "destination": "/mandatory-disclosures/", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact/", "permanent": true },
+    { "source": "/bed/", "destination": "/programmes/bed/", "permanent": true },
+    { "source": "/med/", "destination": "/programmes/med/", "permanent": true }
+  ]
+}
