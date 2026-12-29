@@ -107,7 +107,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
       </ul>
       <p class="drawer-contact">
         <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
-        <a href="tel:+914282230880">04282-230880</a>
+        <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </nav>

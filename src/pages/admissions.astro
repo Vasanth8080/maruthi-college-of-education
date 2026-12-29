@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import NeedNotes from '../components/NeedNotes.astro';
+import AdmissionBanner from '../components/AdmissionBanner.astro';
+import { admissions } from '../data/admissions';
+import { photos } from '../data/media';
+import { hostel, hostelFor } from '../data/hostel';
+import { site } from '../data/site';
+import { publishedDocuments } from '../data/disclosures';
+
+const a = admissions['college-of-education'];
+const fees = publishedDocuments.find((d) => d.category === 'Finance & Fees' && d.title.startsWith('Fees'));
+---
+
+<BaseLayout
+  title="Admissions"
+  description="How to join the B.Ed or M.Ed at Maruthi College of Education: eligibility, documents, admission steps and a WhatsApp enquiry form."
+  crumbs={[{ label: 'Admissions' }]}
+>
+  <PageHero
+    title="How to join *B.Ed or M.Ed*"
+    lede={a.intro}
+    primary={{ label: 'Admission Enquiry', href: '#enquire' }}
+    secondary={{ label: 'B.Ed eligibility guide', href: '/programmes/bed/#eligibility' }}
+    image={photos.eduSeminarHall.src}
+    imageAlt={photos.eduSeminarHall.alt}
+  />
+
+  <AdmissionBanner institution="college-of-education" />
+
+  <Section tight id="eligibility" title="Who can apply">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Programme</th><th scope="col">Eligibility</th></tr>
+        </thead>
+        <tbody>
+          {a.eligibility.map((e) => <tr><td><strong>{e.route}</strong></td><td set:html={e.detail} /></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">{a.note}</p>
+  </Section>
+
+  <Section variant="alt" title="Admission steps">
+    <div class="split">
+      <ol class="steps">
+        {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
+      </ol>
+      <div class="card">
+        <h3>Documents to bring</h3>
+        <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
+        <h3 class="sub-h">Fees</h3>
+        <p class="body">Ask the office for the current B.Ed and M.Ed fees in writing when you call or visit.{fees && <> The last fee sheet published by the college is for {fees.period}: <a href={fees.href}>{fees.title} ({fees.format})</a>.</>}</p>
+        <NeedNotes ids={['edu-fees']} />
+        <h3 class="sub-h">Scholarships and concessions</h3>
+        <p class="body">Maruthi Educational Trust gives tuition fee concessions to students who need them, scholarships for talented students and cash awards for toppers. If fees are a worry, tell the office; concessions are considered case by case.</p>
+        <h3 class="sub-h">Hostel</h3>
+        <p class="body">{hostelFor('college-of-education')} {hostel.separate} <a href={hostel.href}>Hostel arrangements on the Maruthi Institutions site</a>.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="enquire" title="Make an admission enquiry" intro="Tell us your degree and marks and we will get back to you with the next step.">
+    <div class="split">
+      <div><EnquiryForm /></div>
+      <div>
+        <ContactBlock heading="Admissions office" institutionName={site.name} />
+        <p style="margin-top:1rem"><a class="link-arrow" href="/contact/">Directions and visiting</a></p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .sub-h {
+    margin-top: 1.5rem;
+  }
+  .body {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .fine {
+    margin-top: 1rem;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    max-width: 48rem;
+  }
+  @media (min-width: 900px) {
+    :global(#enquire .split) {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+</style>

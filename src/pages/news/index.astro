@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import { getPublishedEditorial } from '../../content/repository';
+import { photos } from '../../data/media';
+
+const items = getPublishedEditorial({ institution: 'college-of-education' });
+const years = [...new Set(items.map((n) => (n.eventDate ?? n.publishedAt).slice(0, 4)))];
+---
+
+<BaseLayout
+  title="News & Events"
+  description="Convocations, school assessments, celebrations, competitions and tours at Maruthi College of Education, newest first."
+  crumbs={[{ label: 'News & Events' }]}
+>
+  <PageHero
+    title="News from the *college*"
+    lede="Convocations, work in local schools, celebrations and tours, newest first."
+    image={photos.eduConvocation.src}
+    imageAlt={photos.eduConvocation.alt}
+    imageFrame="wide"
+  />
+
+  <Section variant="alt" tight srTitle="All stories">
+    {items.length > 0 ? (
+      <>
+        <p class="count">{items.length} stories from {years[years.length - 1]} to {years[0]}</p>
+        <EditorialList institution="college-of-education" limit={items.length} showInstitution={false} />
+      </>
+    ) : (
+      <p>No news has been published yet.</p>
+    )}
+  </Section>
+</BaseLayout>
+
+<style>
+  .count {
+    margin: 0 0 1.25rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+</style>

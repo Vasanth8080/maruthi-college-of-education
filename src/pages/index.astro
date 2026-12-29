@@ -26,7 +26,7 @@ const facts = [
   { label: 'Programmes', value: 'B.Ed (100 seats) · M.Ed (50 seats)' },
   { label: 'Recognised by', value: `NCTE (${recognitionSummary.bedCode})` },
   { label: 'Affiliated to', value: 'TNTEU, Chennai' },
-  { label: 'Accredited & Est.', value: 'NAAC B Grade (2013–14) · Est. 2007' },
+  { label: 'Established', value: '2007, Maruthi Educational Trust' },
 ];
 
 const extra: Record<string, { forWhom: string; leads: string }> = {
@@ -63,13 +63,13 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated, NAAC B Grade): B.Ed with 20 weeks school teaching practice and M.Ed near Attur, Salem."
+  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with 20 weeks school teaching practice and M.Ed near Attur, Salem."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
   <InstHero
     logo={inst.logo}
     logoAlt={`${inst.officialName} logo`}
-    kicker="NCTE Recognised · Affiliated to TNTEU, Chennai · NAAC ‘B’ Grade"
+    kicker="NCTE Recognised · Affiliated to TNTEU, Chennai · Est. 2007"
     title="Become the teacher students *remember*"
     lede="Turn your subject knowledge into the confidence to teach. Our two-year B.Ed includes at least 20 weeks in real schools; M.Ed opens the next stage of professional education."
     primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
@@ -169,8 +169,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         <p><a class="link-arrow" href="/mandatory-disclosures/">Mandatory disclosures</a></p>
       </article>
       <article class="card">
-        <h3>NAAC ‘B’ Grade</h3>
-        <p>Accredited with ‘B’ Grade by the National Assessment and Accreditation Council (NAAC) in 2013–14, guided by a clear Quality Policy.</p>
+        <h3>NAAC &amp; quality</h3>
+        <p>The college was accredited with ‘B’ Grade by the National Assessment and Accreditation Council (NAAC) in 2013–14, and works to a published Quality Policy.</p>
         <p><a class="link-arrow" href="/naac/">NAAC &amp; quality assurance</a></p>
       </article>
       <article class="card">

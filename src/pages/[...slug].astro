@@ -1,0 +1,20 @@
+---
+/**
+ * Builds the data-driven pages in src/data/pages/education.ts
+ * (Teaching Practice, Academics, Careers, Facilities, Student Life, Faculty).
+ */
+import type { GetStaticPaths } from 'astro';
+import ContentPage from '../components/ContentPage.astro';
+import { educationPages } from '../data/pages/education';
+import type { PageContent } from '../data/pages/types';
+
+export const getStaticPaths = (() =>
+  educationPages.map((page) => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }))) satisfies GetStaticPaths;
+
+interface Props {
+  page: PageContent;
+}
+const { page } = Astro.props;
+---
+
+<ContentPage page={page} />

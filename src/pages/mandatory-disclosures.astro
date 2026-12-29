@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import NeedNotes from '../components/NeedNotes.astro';
+import {
+  governingBody,
+  instructionalFacilityRows,
+  landAndBuildingRows,
+  publishedDocuments,
+  recognitionSummary,
+  statutoryCommittees,
+  type StatutoryDocument,
+} from '../data/disclosures';
+import { educationRecognition, educationRecognitionSource } from '../data/programmes';
+import { showPending } from '../lib/verify';
+import { site } from '../data/site';
+
+const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Staff & Library', 'Safety & Publications'];
+const grouped = categories
+  .map((c) => ({ title: c, docs: publishedDocuments.filter((d) => d.category === c) }))
+  .filter((g) => g.docs.length > 0);
+---
+
+<BaseLayout
+  title="Mandatory Disclosures"
+  description="NCTE recognition, TNTEU affiliation, published statutory documents, land and instructional facilities, and statutory committees of Maruthi College of Education."
+  crumbs={[{ label: 'Mandatory Disclosures' }]}
+>
+  <PageHero
+    title="Mandatory disclosures"
+    lede="Recognition, affiliation, statutory documents, facilities and committees of Maruthi College of Education, as required by NCTE and the affiliating university."
+    primary={{ label: 'Published documents', href: '#documents' }}
+    secondary={{ label: 'Statutory committees', href: '#committees' }}
+  />
+
+  <Section tight id="recognition" title="Recognition and affiliation">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">B.Ed</th><th scope="col">M.Ed</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">NCTE institution code</th><td>{educationRecognition.bed.reference}</td><td>{educationRecognition.med.reference}</td></tr>
+          <tr><th scope="row">Sanctioned intake</th><td>{educationRecognition.bed.intake} seats</td><td>{educationRecognition.med.intake} seats</td></tr>
+          <tr><th scope="row">First NCTE order</th><td>{recognitionSummary.ncteInitialOrder}, dated {recognitionSummary.ncteInitialDate}</td><td>See continuation order</td></tr>
+          <tr><th scope="row">Latest order on file</th><td>{educationRecognition.bed.order}</td><td>{educationRecognition.med.order}</td></tr>
+          <tr><th scope="row">Affiliating university</th><td colspan="2">{recognitionSummary.affiliation}</td></tr>
+          <tr><th scope="row">Managed by</th><td colspan="2">{recognitionSummary.trust}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">
+      <a href={educationRecognition.bed.continuationPdf}>B.Ed continuation order (PDF)</a> ·
+      <a href={educationRecognition.med.continuationPdf}>M.Ed continuation order (PDF)</a> ·
+      <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE Southern Regional Committee list, Tamil Nadu</a>
+    </p>
+    <NeedNotes ids={['edu-ncte-med']} />
+  </Section>
+
+  <Section id="documents" variant="alt" title="Published documents" intro="Copies kept on this website. Each shows the year it covers; ask the office if you need a newer copy.">
+    <div class="docs">
+      {grouped.map((g) => (
+        <div>
+          <h3>{g.title}</h3>
+          <ul class="doc-list">
+            {g.docs.map((d) => (
+              <li>
+                <a href={d.href}>{d.title}</a>
+                <span>{d.period} · {d.format}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <NeedNotes ids={['edu-documents', 'edu-fire-noc']} />
+  </Section>
+
+  <Section id="land" title="Land and building">
+    <div class="table-wrap">
+      <table>
+        <tbody>{landAndBuildingRows.map((r) => <tr><th scope="row">{r.item}</th><td>{r.detail}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section id="facilities" variant="alt" title="Instructional facilities">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Facility</th><th scope="col">Details</th></tr></thead>
+        <tbody>{instructionalFacilityRows.map((r) => <tr><th scope="row">{r.facility}</th><td>{r.spec}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem"><a class="link-arrow" href="/facilities/">Photos of the facilities</a></p>
+  </Section>
+
+  <Section id="committees" title="Statutory committees" intro="Any student-teacher can raise a concern with these committees in person, by phone or by email.">
+    <div class="grid grid-3">
+      {statutoryCommittees.map((c) => (
+        <article class="card">
+          <h3>{c.name}</h3>
+          <p>{c.purpose}</p>
+          <p class="contact">{c.contact}</p>
+        </article>
+      ))}
+    </div>
+    <NeedNotes ids={['edu-committees']} />
+  </Section>
+
+  {showPending && (
+    <Section id="governing-body" variant="alt" title="Trust governing body">
+      <p class="notice"><span class="pending">Pending</span> Shown in preview only. The Trust lists on maruthicollegeedu.org and maruthipolytechnic.com disagree; this table appears on the live site once the Trust confirms the current list.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Designation</th></tr></thead>
+          <tbody>{governingBody.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </Section>
+  )}
+
+  <CtaBand
+    headline="Need an official document?"
+    text={`Tell us the programme and academic year, and the office will share the current copy. Email ${site.email}.`}
+    primary={{ label: 'Contact the office', href: '/contact/' }}
+    secondary={{ label: 'NAAC & quality', href: '/naac/' }}
+  />
+</BaseLayout>
+
+<style>
+  .fine {
+    margin-top: 1rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .docs {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .docs h3 {
+    font-size: var(--fs-lg);
+    margin-bottom: 0.75rem;
+  }
+  .doc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .doc-list li {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .doc-list span {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+  .contact {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  table th[scope='row'] {
+    text-align: left;
+    width: 32%;
+  }
+</style>
