@@ -22,24 +22,29 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
 </div>
 
 <style>
-  /* Questions as ruled lines in the notebook: a plus in the margin of each line, no box. */
   .faq {
     display: grid;
+    gap: 0.6rem;
     max-width: 48rem;
-    border-top: 1.5px solid var(--ink);
   }
   .faq details {
-    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    transition: border-color 160ms var(--ease);
+  }
+  .faq details[open] {
+    border-color: var(--rule-2);
   }
   .faq summary {
     cursor: pointer;
     list-style: none;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 1rem;
-    padding: 1rem 0;
-    font: 500 1.125rem/1.4 var(--f-serif);
+    padding: 1.05rem 1.25rem;
+    font: 600 1.0625rem/1.35 var(--f-sans);
     color: var(--ink);
   }
   .faq summary::-webkit-details-marker {
@@ -48,14 +53,19 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
   .faq summary::after {
     content: '+';
     flex: none;
-    width: 1.5rem;
-    text-align: center;
-    font: 400 1.5rem/1 var(--f-serif);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--paper-2);
     color: var(--royal);
+    font: 500 1.25rem/1 var(--f-sans);
   }
   .faq details[open] summary::after {
     content: '–';
-    color: var(--red-pen);
+    background: var(--royal);
+    color: #fff;
   }
   .faq summary:hover {
     color: var(--royal);
@@ -63,11 +73,11 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
   .faq summary:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
+    border-radius: var(--r);
   }
   .faq details > div {
-    padding: 0 2.5rem 1.25rem 0;
+    padding: 0 3.5rem 1.25rem 1.25rem;
     color: var(--ink-2);
     line-height: 1.7;
-    max-width: 40rem;
   }
 </style>

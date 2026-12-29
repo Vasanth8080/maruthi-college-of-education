@@ -5,7 +5,6 @@ import PeopleBlock from '../components/PeopleBlock.astro';
 import EditorialList from '../components/EditorialList.astro';
 import VisitBand from '../components/VisitBand.astro';
 import MarksChecker from '../components/MarksChecker.astro';
-import TeachingWeeks from '../components/TeachingWeeks.astro';
 import { educationProgrammes, educationRecognition } from '../data/programmes';
 import { bedGuide } from '../data/bedGuide';
 import { photos } from '../data/media';
@@ -26,6 +25,20 @@ const extra: Record<string, { forWhom: string; leads: string }> = {
     leads: 'Further study, teacher education, curriculum work and school leadership, with the right experience.',
   },
 };
+
+const facts = [
+  { n: '2007', label: 'Training teachers since' },
+  { n: '100', label: 'B.Ed seats a year' },
+  { n: '50', label: 'M.Ed seats a year' },
+  { n: '20+', label: 'Weeks teaching in schools' },
+];
+
+const path = [
+  { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
+  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practice lessons with your classmates. Then about 4 weeks in a school, watching classes.', weeks: 4 },
+  { title: 'B.Ed, second year', text: 'About 16 weeks in a school, teaching your own lessons with a mentor beside you.', weeks: 16 },
+  { title: 'Your own classroom', text: 'Ready for the TNTET or CTET and for teaching posts, or for the M.Ed.' },
+];
 
 const spaces = [
   { photo: photos.eduLanguageLab, title: 'Language lab', text: '20 headset stations for listening and speaking practice.' },
@@ -53,21 +66,65 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with at least 20 weeks of teaching practice in schools, and M.Ed, near Attur, Salem."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="container hero-grid">
-      <div class="hero-text has-margin">
-        <span class="margin-note">since 2007</span>
-        <p class="hero-name">Maruthi College of Education, Attur</p>
-        <h1 id="hero-h">Become the teacher students remember</h1>
-        <p class="lede">A two-year B.Ed that puts you in real schools for at least 20 weeks, and an M.Ed for the next step. NCTE recognised and affiliated to TNTEU, Chennai.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
-          <a class="btn btn--secondary" href="#marks">Check your marks</a>
-        </div>
+  <section class="hero on-dark" aria-labelledby="hero-h">
+    <div class="hero-photo">
+      <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
+    </div>
+    <div class="container hero-copy">
+      <p class="kicker">Maruthi College of Education, Attur</p>
+      <h1 id="hero-h">Become the teacher students remember</h1>
+      <p class="hero-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step. Recognised by NCTE and affiliated to TNTEU, Chennai.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
+        <a class="hero-link" href="/admissions/#enquire">Admission enquiry</a>
       </div>
-      <figure class="hero-photo">
-        <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
-      </figure>
+    </div>
+  </section>
+
+  <div class="container">
+    <dl class="facts">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.n}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <section class="section" id="practice" aria-labelledby="path-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="path-h">From your degree to your own classroom</h2>
+        <p>The B.Ed takes two years. You spend more of the second year in schools than in college.</p>
+      </div>
+      <ol class="path" data-path>
+        {path.map((step, i) => (
+          <li>
+            <span class="path-n" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            {step.weeks && (
+              <div class="weeks" role="img" aria-label={`${step.weeks} weeks in a school`}>
+                {Array.from({ length: 16 }, (_, w) => <span class:list={{ on: w < step.weeks! }} style={`--w:${w}`} />)}
+                <small>{step.weeks} weeks in a school</small>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a href="/teaching-practice/">How teaching practice works</a></p>
+    </div>
+  </section>
+
+  <section class="section marks-band on-dark" id="marks" aria-labelledby="marks-h">
+    <div class="container marks-grid">
+      <div class="marks-copy">
+        <h2 id="marks-h">Do your marks meet the B.Ed minimum?</h2>
+        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}.</p>
+        <p class="small">Marks are not rounded up, so 44.9% does not count as 45%. <a href="/programmes/bed/#eligibility">Full eligibility and special cases</a></p>
+      </div>
+      <MarksChecker />
     </div>
   </section>
 
@@ -77,51 +134,32 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <ul class="progs">
         {educationProgrammes.map((p) => (
           <li>
-            <h3><a href={p.url}>{p.officialName}</a></h3>
-            <p class="seats"><span>{v(p.intake)}</span> seats a year</p>
-            <p>{extra[p.id].forWhom}</p>
-            <p class="leads">{extra[p.id].leads}</p>
+            <div class="photo prog-photo">
+              <img src={p.id === 'bed' ? photos.eduTeaching.src : photos.eduSeminarHall.src} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="prog-body">
+              <p class="seats">{v(p.intake)} seats a year</p>
+              <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
+              <p>{extra[p.id].forWhom}</p>
+              <p class="leads">{extra[p.id].leads}</p>
+            </div>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="section section--alt" id="practice" aria-labelledby="practice-h">
-    <div class="container">
-      <div class="section-head has-margin">
-        <span class="margin-note">20 weeks, at least</span>
-        <h2 id="practice-h">You learn to teach in a classroom, not only about it</h2>
-        <p>Before you take a class, you practise short lessons on your classmates and get feedback. Then you go into schools, a little in the first year and for most of the second.</p>
-      </div>
-      <TeachingWeeks />
-      <p class="more"><a href="/teaching-practice/">How teaching practice works</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="marks" aria-labelledby="marks-h">
-    <div class="container">
-      <div class="section-head has-margin">
-        <span class="margin-note">not rounded up</span>
-        <h2 id="marks-h">Do your marks meet the B.Ed minimum?</h2>
-        <p>For the usual route with a bachelor’s degree, count only your Part III major and allied subjects. These are the Tamil Nadu Government rules for {bedGuide.year}.</p>
-      </div>
-      <MarksChecker />
-      <p class="more"><a href="/programmes/bed/#eligibility">Full eligibility, special cases and the Government order</a></p>
-    </div>
-  </section>
-
   <section class="section section--alt" aria-labelledby="ennum-h">
     <div class="container story">
-      <figure>
+      <div class="photo story-photo">
         <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
-        <figcaption>Ennum Ezhuthum certificates, September 2024</figcaption>
-      </figure>
-      <div class="prose">
-        <h2 id="ennum-h">In 2024 our student-teachers tested reading in village schools</h2>
+      </div>
+      <div>
+        <p class="kicker">Ennum Ezhuthum, 2024</p>
+        <h2 id="ennum-h">Our student-teachers tested reading in village schools</h2>
         <p>For the State’s Ennum Ezhuthum programme, B.Ed students checked young children’s reading and number skills in local government schools.</p>
-        <p>Later that year they assessed pupils around Salem district for the National Achievement Survey. It is a close look at how learning is measured, and at what children in different classrooms need.</p>
-        <p><a href="/news/coe-ennum-ezhuthum-2024/">Read about the Ennum Ezhuthum work</a></p>
+        <p>Later that year they assessed pupils across Salem district for the National Achievement Survey: a close look at how learning is measured, and at what children in different classrooms need.</p>
+        <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
       </div>
     </div>
   </section>
@@ -130,9 +168,9 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container">
       <div class="section-head"><h2 id="spaces-h">Where you will study</h2></div>
       <ul class="spaces">
-        {spaces.map((s, i) => (
-          <li class:list={[`sp-${i}`]}>
-            <img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" />
+        {spaces.map((s) => (
+          <li>
+            <div class="photo"><img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" /></div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
           </li>
@@ -145,26 +183,18 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   <section class="section section--alt" aria-labelledby="rec-h">
     <div class="container">
       <div class="section-head">
-        <h2 id="rec-h">Recognition on record</h2>
+        <h2 id="rec-h">Recognised and affiliated</h2>
         <p>Founded in 2007 by Maruthi Educational Trust for student-teachers from rural Salem, with fee concessions for students who need them.</p>
       </div>
-      <div class="table-wrap register">
-        <table>
-          <caption class="sr-only">Recognition and affiliation of Maruthi College of Education</caption>
-          <thead><tr><th scope="col">Programme</th><th scope="col">Body</th><th scope="col">Reference</th><th scope="col">Detail</th></tr></thead>
-          <tbody>
-            {register.map((r) => (
-              <tr>
-                <th scope="row">{r.what}</th>
-                <td>{r.who}</td>
-                <td class="ref">{r.ref}</td>
-                <td><a href={r.href}>{r.detail}</a></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="more"><a href="/mandatory-disclosures/">Mandatory disclosures</a></p>
+      <ul class="recog">
+        {register.map((r) => (
+          <li>
+            <p class="recog-who">{r.who}, {r.what}</p>
+            <p class="recog-ref">{r.ref}</p>
+            <a href={r.href}>{r.detail}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -196,57 +226,280 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     enquireHref="/admissions/#enquire"
     visitHref={visitUrl}
     photo={photos.eduConvocation}
+    pos="50% 30%"
   />
 </BaseLayout>
 
+<script>
+  // The week boxes fill once, in order, when the path scrolls into view.
+  const path = document.querySelector<HTMLElement>('[data-path]');
+  if (path && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    path.classList.add('is-waiting');
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        path.classList.replace('is-waiting', 'is-filling');
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(path);
+  }
+</script>
+
 <style>
+  /* Hero: the photo of the student-teachers fills the right of the screen; the words sit on royal blue. */
   .hero {
-    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 4vw, 6rem);
-    background-image: var(--ruled);
-    background-position: 0 1.4rem;
-  }
-  .hero-grid {
-    display: grid;
-    gap: 2.5rem;
-    align-items: end;
-  }
-  .hero-name {
-    margin: 0 0 1.25rem;
-    font-weight: 700;
-    color: var(--ink-2);
-  }
-  .hero h1 {
-    font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    font-weight: 450;
-    max-width: 13ch;
-    margin: 0 0 1.5rem;
-    font-variation-settings: 'opsz' 72;
-  }
-  .hero .lede {
-    max-width: 34rem;
-    line-height: 2rem;
+    position: relative;
+    isolation: isolate;
+    background: var(--royal-deep);
+    color: var(--on-royal-2);
+    overflow: hidden;
   }
   .hero-photo {
-    margin: 0;
+    position: absolute;
+    inset: 0 0 0 38%;
+    z-index: -1;
   }
   .hero-photo img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    object-position: 50% 25%;
-    border-radius: var(--r);
+    object-position: 45% 30%;
   }
-  @media (min-width: 900px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr);
-      gap: clamp(2rem, 5vw, 5rem);
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--royal-deep) 0%, rgb(17 26 85 / 0.55) 30%, rgb(17 26 85 / 0) 60%);
+  }
+  .hero-copy {
+    padding-block: clamp(4rem, 2rem + 9vw, 9.5rem) clamp(6rem, 4rem + 8vw, 11rem);
+  }
+  .hero-copy > * {
+    max-width: 36rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 11ch;
+    margin: 0 0 1.5rem;
+  }
+  .hero-lede {
+    font-size: var(--fs-lg);
+    line-height: 1.6;
+    margin: 0 0 2.25rem;
+    max-width: 32rem;
+  }
+  .btn--lg {
+    min-height: 56px;
+    padding-inline: 1.9rem;
+    font-size: var(--fs-base);
+  }
+  .hero-link {
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 0.5rem;
+  }
+  .hero-link:hover {
+    color: var(--sky);
+  }
+  @media (max-width: 860px) {
+    .hero-photo {
+      position: relative;
+      inset: auto;
+      height: min(70vw, 26rem);
+    }
+    .hero-photo::after {
+      background: linear-gradient(0deg, var(--royal-deep) 0%, rgb(17 26 85 / 0) 45%);
+    }
+    .hero-copy {
+      padding-block: 0.5rem 6rem;
+      margin-top: -2.5rem;
     }
   }
-  @media (max-width: 899px) {
-    .hero-photo img {
-      aspect-ratio: 3 / 2;
+
+  /* Four numbers on a white card that overlaps the hero. */
+  .facts {
+    position: relative;
+    z-index: 2;
+    margin: -3.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--rule);
+  }
+  .facts > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem) clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  }
+  .facts > div + div {
+    border-left: 1px solid var(--rule);
+  }
+  .facts dd {
+    margin: 0;
+    font: 650 clamp(2rem, 1.4rem + 2.2vw, 3.25rem) / 1 var(--f-display);
+    letter-spacing: -0.04em;
+    color: var(--royal);
+  }
+  .facts dt {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  @media (max-width: 700px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+    .facts > div:nth-child(3) {
+      border-left: 0;
+    }
+    .facts > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* The path: four steps joined by a line, the school weeks shown as boxes. */
+  .path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    position: relative;
+  }
+  .path::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    left: 1.375rem;
+    right: 1.375rem;
+    height: 2px;
+    background: var(--rule);
+  }
+  .path li {
+    position: relative;
+  }
+  .path-n {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--royal);
+    color: #fff;
+    font: 650 1.1rem/1 var(--f-display);
+    box-shadow: 0 0 0 6px var(--paper);
+    margin-bottom: 1.25rem;
+  }
+  .path h3 {
+    font-size: var(--fs-xl);
+    margin: 0 0 0.5rem;
+  }
+  .path p {
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 18rem;
+  }
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-top: 1.25rem;
+    max-width: 12rem;
+  }
+  .weeks span {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .weeks span.on {
+    background: var(--sky);
+    border-color: var(--sky);
+  }
+  .weeks small {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--sky-ink);
+  }
+  .is-waiting .weeks span.on {
+    background: var(--paper-2);
+    border-color: var(--rule);
+  }
+  .is-filling .weeks span.on {
+    animation: fill 220ms var(--ease) both;
+    animation-delay: calc(var(--w) * 55ms + 200ms);
+  }
+  .is-filling li:nth-child(3) .weeks span.on {
+    animation-delay: calc(var(--w) * 55ms + 520ms);
+  }
+  @keyframes fill {
+    from { background: var(--paper-2); border-color: var(--rule); transform: scale(0.7); }
+    to { background: var(--sky); border-color: var(--sky); transform: scale(1); }
+  }
+  @media (max-width: 960px) {
+    .path {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .path::before {
+      top: 1.375rem;
+      bottom: 1.375rem;
+      left: 1.375rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    .path li {
+      padding-left: 4.25rem;
+    }
+    .path-n {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .path p {
+      max-width: 34rem;
+    }
+  }
+
+  .more {
+    margin: 2rem 0 0;
+    font-weight: 600;
+  }
+
+  /* The marks checker on royal blue: the one action on the page. */
+  .marks-band {
+    background: var(--royal);
+    color: var(--on-royal-2);
+  }
+  .marks-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .marks-copy h2 {
+    font-size: var(--fs-2xl);
+  }
+  .marks-copy p {
+    max-width: 30rem;
+  }
+  .marks-copy .small {
+    font-size: var(--fs-sm);
+  }
+  .marks-copy a {
+    color: #fff;
+  }
+  @media (min-width: 1100px) {
+    .marks-grid {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     }
   }
 
@@ -255,42 +508,51 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+    gap: 1.5rem;
   }
   .progs li {
-    border-top: 1.5px solid var(--ink);
-    padding-top: 1.25rem;
-    max-width: 34rem;
+    position: relative;
+    display: grid;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+  .progs li:hover {
+    border-color: var(--rule-2);
+    box-shadow: var(--shadow);
+  }
+  .prog-photo {
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .prog-body {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+  .seats {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+    color: var(--sky-ink);
   }
   .progs h3 {
-    margin: 0 0 0.75rem;
     font-size: var(--fs-xl);
-    font-weight: 450;
+    margin: 0 0 0.75rem;
   }
   .progs h3 a {
     color: var(--ink);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
   }
-  .progs h3 a:hover {
+  .progs li:hover h3 a {
     color: var(--royal);
-  }
-  .seats {
-    margin: 0 0 1rem;
-    color: var(--ink-3);
-  }
-  .seats span {
-    font: 400 2.75rem/1 var(--f-serif);
-    color: var(--royal);
-    margin-right: 0.35rem;
-    vertical-align: -0.2rem;
   }
   .progs p {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.6rem;
   }
   .progs .leads {
-    color: var(--ink-2);
+    color: var(--ink-3);
     font-size: var(--fs-sm);
+    margin: 0;
   }
   @media (min-width: 760px) {
     .progs {
@@ -298,37 +560,24 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     }
   }
 
-  .more {
-    margin: 1.75rem 0 0;
-    font-weight: 700;
-  }
-
   .story {
     display: grid;
-    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
-  .story figure {
-    margin: 0;
-  }
-  .story img {
-    width: 100%;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
-    border-radius: var(--r);
-  }
-  .story figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
+  .story-photo {
+    aspect-ratio: 4 / 3;
   }
   .story h2 {
     font-size: var(--fs-2xl);
-    font-weight: 400;
+  }
+  .story p {
+    color: var(--ink-2);
+    max-width: 34rem;
   }
   @media (min-width: 900px) {
     .story {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     }
   }
 
@@ -337,67 +586,58 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
   }
-  .spaces img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: var(--r);
+  .spaces .photo {
+    aspect-ratio: 4 / 5;
   }
   .spaces h3 {
-    margin: 0.85rem 0 0.25rem;
+    margin: 1rem 0 0.25rem;
     font-size: var(--fs-lg);
-    font-weight: 500;
   }
   .spaces p {
     margin: 0;
     color: var(--ink-2);
     font-size: var(--fs-sm);
-    max-width: 28rem;
   }
-  @media (min-width: 640px) {
+  @media (max-width: 960px) {
     .spaces {
       grid-template-columns: 1fr 1fr;
     }
-  }
-  @media (min-width: 1000px) {
-    /* One wide room first, the others set unevenly around it. */
-    .spaces {
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: start;
-    }
-    .sp-0 {
-      grid-column: 1 / span 2;
-    }
-    .sp-0 img {
-      aspect-ratio: 16 / 9;
-      object-position: 50% 30%;
-    }
-    .sp-1 {
-      margin-top: 4rem;
-    }
-    .sp-3 {
-      grid-column: 2 / span 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto 1fr;
-      column-gap: 1.5rem;
-    }
-    .sp-3 img {
-      grid-row: 1 / span 2;
-    }
-    .sp-3 h3 {
-      margin-top: 0;
+    .spaces .photo {
+      aspect-ratio: 4 / 3;
     }
   }
 
-  .register td.ref {
-    font: 500 1.05rem var(--f-serif);
-    white-space: nowrap;
+  .recog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
   }
-  .register th[scope='row'] {
-    font-weight: 700;
+  .recog li {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    padding: 1.5rem;
+  }
+  .recog-who {
+    margin: 0 0 0.5rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  .recog-ref {
+    margin: 0 0 0.75rem;
+    font: 650 1.75rem/1 var(--f-display);
+    letter-spacing: -0.02em;
+    color: var(--royal);
+  }
+  .recog a {
+    font-size: var(--fs-sm);
+    font-weight: 600;
   }
 
   .faq-lead {
@@ -407,7 +647,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   .faq-lead h2 {
     margin-bottom: 1.5rem;
     font-size: var(--fs-2xl);
-    font-weight: 400;
   }
   @media (min-width: 1000px) {
     .faq-lead {

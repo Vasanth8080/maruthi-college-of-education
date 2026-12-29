@@ -1,6 +1,6 @@
 ---
 /**
- * Inner-page opening on the notebook page: one h1 right of the red margin rule,
+ * Inner-page opening: one h1,
  * one sentence, a real photo if there is one. No photo means no picture:
  * never a drawing or a crest in its place. A stock photo (one with a srcset,
  * from samplePhotos.ts) is marked "Sample photo". BaseLayout puts the breadcrumbs above it.
@@ -51,7 +51,6 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
   .hero {
     position: relative;
     background: var(--paper);
-    border-bottom: 1px solid var(--rule);
     padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
   }
   .hero-grid {
@@ -64,8 +63,7 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
   }
   h1 {
     font-size: var(--fs-3xl);
-    font-weight: 500;
-    max-width: 18ch;
+    max-width: 16ch;
     margin-bottom: 1rem;
   }
   .hero-lede {
@@ -83,9 +81,9 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
   }
   .hero-photo {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: var(--r);
+    border-radius: var(--r-lg);
   }
   .hero-frame--wide .hero-photo {
     aspect-ratio: 3 / 2;
@@ -97,7 +95,7 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
   }
   @media (min-width: 900px) {
     .has-photo {
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.1fr 0.9fr;
     }
     .has-photo:has(.hero-frame--wide) {
       grid-template-columns: 1fr 1fr;

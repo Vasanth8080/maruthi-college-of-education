@@ -21,11 +21,11 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
-  /* The blackboard: chalk on slate, the one dark band on a page. */
+  /* The royal-blue band that closes an inner page. */
   .cta-band {
-    background: var(--board);
-    color: var(--lc-text);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    background: var(--royal);
+    color: var(--on-royal-2);
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
   }
   .inner {
     display: grid;
@@ -38,10 +38,9 @@ const { headline, text, primary, secondary } = Astro.props;
     }
   }
   h2 {
-    color: var(--chalk);
+    color: #fff;
     font-size: var(--fs-2xl);
-    font-weight: 400;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
   }
   p {
     margin: 0;

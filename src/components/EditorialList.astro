@@ -30,9 +30,9 @@ const fmt = (d: string) =>
         const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
         const d = item.eventDate ?? item.publishedAt;
         return (
-          <li class="has-margin">
-            <time class="margin-note idx-date" datetime={d}>{fmt(d)}</time>
+          <li>
             <div class="idx-text">
+              <time class="idx-date" datetime={d}>{fmt(d)}</time>
               <h3><a href={`/news/${item.slug}/`}>{item.title}</a></h3>
               <p>{item.summary}</p>
             </div>
@@ -75,20 +75,19 @@ const fmt = (d: string) =>
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1.5px solid var(--ink);
+    border-top: 1px solid var(--rule-2);
   }
   .index li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 9rem;
+    grid-template-columns: minmax(0, 1fr) 10rem;
     gap: 1.5rem;
     align-items: center;
-    padding-block: 1.1rem;
+    padding-block: 1.4rem;
     border-bottom: 1px solid var(--rule);
   }
   .index h3 {
-    margin: 0 0 0.25rem;
+    margin: 0.2rem 0 0.35rem;
     font-size: var(--fs-xl);
-    font-weight: 400;
   }
   .index h3 a {
     color: var(--ink);
@@ -109,14 +108,12 @@ const fmt = (d: string) =>
     width: 9rem;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    border-radius: var(--r);
+    border-radius: var(--r-sm);
   }
   .idx-date {
-    font-family: var(--f-sans);
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--fs-xs);
-    color: var(--ink-3);
-    line-height: 1.4;
+    color: var(--sky-ink);
   }
   @media (max-width: 640px) {
     .index li {

@@ -1,5 +1,5 @@
 ---
-/** Closing band: the blackboard, with a photo of the college beside it. */
+/** Closing band: a full-width photo of the college under royal blue. */
 import { admissionContact, institutionFromPath } from '../data/site';
 interface Props {
   title: string;
@@ -16,56 +16,56 @@ const phone = admissionContact(institutionFromPath(enquireHref));
 ---
 
 <section class="visit on-dark" aria-labelledby="visit-h">
-  <div class="container visit-stage">
-    <div>
-      <h2 id="visit-h">{title}</h2>
-      <p>{text}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
-        <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-        <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
-      </div>
+  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />
+  <div class="container visit-copy">
+    <h2 id="visit-h">{title}</h2>
+    <p>{text}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
+      <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
+      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
     </div>
-    <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />
   </div>
 </section>
 
 <style>
+  /* A full-width photograph of the college, with the closing words on royal blue over it. */
   .visit {
-    background: var(--board);
-    color: var(--chalk);
-    padding-block: clamp(3rem, 2rem + 5vw, 6rem);
+    position: relative;
+    isolation: isolate;
+    background: var(--royal-deep);
+    color: var(--on-royal-2);
+    padding-block: clamp(5rem, 3rem + 10vw, 11rem);
+    overflow: hidden;
   }
-  .visit-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-    align-items: center;
+  img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .visit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(17 26 85 / 0.94) 0%, rgb(17 26 85 / 0.82) 42%, rgb(17 26 85 / 0.25) 100%);
+  }
+  .visit-copy > * {
+    max-width: 34rem;
   }
   h2 {
-    color: var(--chalk);
-    font-weight: 400;
-    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
-    line-height: 1.08;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
     margin: 0 0 1rem;
   }
   p {
-    color: var(--chalk-2);
-    margin: 0 0 1.75rem;
-    max-width: 32rem;
+    margin: 0 0 2rem;
   }
-  img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--r);
-  }
-  @media (max-width: 860px) {
-    .visit-stage {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    img {
-      aspect-ratio: 16 / 10;
+  @media (max-width: 760px) {
+    .visit::before {
+      background: rgb(17 26 85 / 0.86);
     }
   }
   @media (max-width: 560px) {
