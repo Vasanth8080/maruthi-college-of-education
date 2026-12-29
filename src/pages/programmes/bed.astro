@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import MarksChecker from '../../components/MarksChecker.astro';
 import { educationProgrammes, educationRecognition, educationRecognitionSource } from '../../data/programmes';
 import { admissions } from '../../data/admissions';
 import { v } from '../../lib/verify';
@@ -58,18 +59,11 @@ const recognition = educationRecognition.bed;
   </Section>
 
   <Section id="eligibility" title="Am I eligible?" intro={`Standard undergraduate route: eligible degree and minimum marks below. Separate postgraduate and B.E./B.Tech rules apply. Rules for ${bedGuide.year}.`}>
-    <div class="marks">
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Community</th><th scope="col">Standard undergraduate marks</th></tr></thead>
-          <tbody>{bedGuide.marks.map((m) => <tr><th scope="row">{m.community}</th><td>{m.min}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <div class="prose">
-        <h3>How to count your marks</h3>
-        <p>For the standard undergraduate route, count Part III major and allied subjects excluding language papers. A relevant postgraduate degree with 50% or B.E./B.Tech with 55% may qualify under separate conditions; see Special cases below.</p>
-        <p>Marks are not rounded up: 44.9% does not count as 45%.</p>
-      </div>
+    <MarksChecker />
+    <div class="prose count">
+      <h3>How to count your marks</h3>
+      <p>For the standard undergraduate route, count Part III major and allied subjects excluding language papers. A relevant postgraduate degree with 50% or B.E./B.Tech with 55% may qualify under separate conditions; see Special cases below.</p>
+      <p>Marks are not rounded up: 44.9% does not count as 45%.</p>
     </div>
   </Section>
 
@@ -107,17 +101,14 @@ const recognition = educationRecognition.bed;
 
 <style>
   .fine { font-size: var(--fs-xs); color: var(--ink-3); max-width: 48rem; margin: 2rem 0 0; }
-  .marks { display: grid; gap: 1.5rem 3rem; align-items: start; }
-  .marks h3 { margin-top: 0; }
+  .count { margin-top: 2.5rem; }
   tbody th { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--ink); background: none; }
   tbody tr:last-child th { border-bottom: 0; }
-  .marks td { font-weight: 650; font-variant-numeric: tabular-nums; }
   .ask { margin: 1.25rem 0 0; }
   .cases { display: grid; gap: 1.5rem 3rem; margin: 0; }
   .cases dt { font-size: var(--fs-base, 1rem); text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 650; }
   .cases dd { margin: 0.25rem 0 0; font-weight: 400; color: var(--ink-2); }
   @media (min-width: 760px) {
-    .marks { grid-template-columns: 1fr 1fr; }
     .cases { grid-template-columns: 1fr 1fr; }
   }
 </style>
