@@ -13,11 +13,6 @@ export const contacts = {
   admissions: {
     'college-of-education': { ...mobileContact },
   } satisfies Record<InstitutionId, PhoneContact>,
-  landlines: [
-    { label: 'College Office', display: '04282-230880', tel: '+914282230880' },
-    { label: 'Administrative Office', display: '04282-230400', tel: '+914282230400' },
-  ],
-  fax: '04282-230580',
 };
 
 export const admissionContact = (_institution?: InstitutionId): PhoneContact => contacts.general;
@@ -48,11 +43,8 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
-  phones: [
-    { label: 'Admissions & Mobile', display: mobileContact.display, tel: mobileContact.tel },
-    { label: 'College Office', display: '04282-230880', tel: '+914282230880' },
-    { label: 'Administrative Office', display: '04282-230400', tel: '+914282230400' },
-  ],
+  /** Mobile only: the Trust asked for no landline numbers on the websites (29 Dec 2026). */
+  phones: [{ label: 'Admissions phone', display: mobileContact.display, tel: mobileContact.tel }],
   primaryPhone: mobileContact,
   whatsapp: mobileContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
@@ -180,8 +172,8 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     heading: 'Maruthi Group',
     links: [
       { label: 'Maruthi Institutions (Group Site)', href: groupSite.url },
-      { label: 'Hostel Facilities', href: `${groupSite.url}/hostel/` },
-      { label: 'Campus Transport', href: `${groupSite.url}/transport/` },
+      { label: 'Hostel & Campus Life', href: `${groupSite.url}/campus-life/` },
+      { label: 'Other Maruthi Institutions', href: `${groupSite.url}/institutions/` },
       { label: 'Contact Office', href: '/contact/' },
     ],
   },

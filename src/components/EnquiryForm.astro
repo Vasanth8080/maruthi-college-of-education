@@ -72,7 +72,7 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
     <button class="btn btn--secondary back" type="button" data-back hidden>Back</button>
     <button class="btn btn--primary next" type="button" data-next hidden>Next</button>
     <button class="btn btn--primary send" type="submit" disabled>Continue to WhatsApp</button>
-    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. Prefer to call? <a href={`tel:${phone.tel}`}>{phone.display}</a> or <a href="tel:+914282230880">04282-230880</a></p>
+    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. Prefer to call? <a href={`tel:${phone.tel}`}>{phone.display}</a></p>
   </div>
   <div class="sent full" role="status" tabindex="-1" hidden>
     <p><strong>Not sent yet.</strong> Press Send in WhatsApp to finish. If WhatsApp did not open, use one of these.</p>
@@ -81,7 +81,7 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
       <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
     </div>
   </div>
-  <noscript><p class="full">This form needs JavaScript. Please call {phone.display} / 04282-230880 or <a href={`https://wa.me/${phone.whatsapp}`}>message us on WhatsApp</a>.</p></noscript>
+  <noscript><p class="full">This form needs JavaScript. Please call {phone.display} or <a href={`https://wa.me/${phone.whatsapp}`}>message us on WhatsApp</a>.</p></noscript>
 </form>
 
 <style>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found on the Maruthi College of Education website." noindex>
+  <PageHero title="We couldn’t find that page" lede="It may have moved when the college website was rebuilt. These pages are the most asked for." />
+  <Section tight>
+    <div class="grid grid-3">
+      <article class="card card--link"><h3><a class="stretched" href="/programmes/bed/">B.Ed programme</a></h3><p>Eligibility, subjects and seats.</p></article>
+      <article class="card card--link"><h3><a class="stretched" href="/admissions/">Admissions</a></h3><p>Documents, steps and the enquiry form.</p></article>
+      <article class="card card--link"><h3><a class="stretched" href="/mandatory-disclosures/">Mandatory disclosures</a></h3><p>NCTE, TNTEU and published documents.</p></article>
+    </div>
+  </Section>
+</BaseLayout>

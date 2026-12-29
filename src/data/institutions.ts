@@ -24,7 +24,7 @@ export const institutions: Institution[] = [
       source: 'maruthicollegeedu.org/profiles.html (Principal since 12.01.2017)',
     },
     headTitle: 'Principal',
-    phones: [admissionContact('college-of-education').display, '04282-230880'],
+    phones: [admissionContact('college-of-education').display],
     email: site.email,
     website: { label: 'maruthiinstitutions.org', href: 'https://maruthiinstitutions.org/' },
   },

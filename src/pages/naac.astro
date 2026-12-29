@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import NeedNotes from '../components/NeedNotes.astro';
+import { publishedDocuments, recognitionSummary, visionAndMission } from '../data/disclosures';
+import { photos } from '../data/media';
+
+const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals & Affiliation');
+---
+
+<BaseLayout
+  title="NAAC & Quality"
+  description="NAAC accreditation history, Quality Policy, vision and mission, and TNTEU affiliation records of Maruthi College of Education."
+  crumbs={[{ label: 'NAAC & Quality' }]}
+>
+  <PageHero
+    title="Accreditation and *quality*"
+    lede={`The National Assessment and Accreditation Council (NAAC) accredited Maruthi College of Education with ‘B’ Grade in ${recognitionSummary.naacYear}. The college works to a published Quality Policy and to the norms of NCTE and TNTEU.`}
+    primary={{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/' }}
+    image={photos.eduBuilding.src}
+    imageAlt={photos.eduBuilding.alt}
+  />
+
+  <Section tight title="Accreditation record">
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Accrediting body</th><td>National Assessment and Accreditation Council (NAAC), Bengaluru</td></tr>
+          <tr><th scope="row">Grade awarded</th><td>‘B’ Grade</td></tr>
+          <tr><th scope="row">Academic year</th><td>{recognitionSummary.naacYear}</td></tr>
+          <tr><th scope="row">Recognition</th><td>NCTE ({recognitionSummary.bedCode} for B.Ed)</td></tr>
+          <tr><th scope="row">Affiliation</th><td>{recognitionSummary.affiliation}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <NeedNotes ids={['naac-status']} />
+  </Section>
+
+  <Section variant="alt" title="Quality Policy">
+    <div class="prose"><p>{visionAndMission.qualityPolicy}</p></div>
+  </Section>
+
+  <Section title="Vision and mission">
+    <div class="grid grid-2">
+      <article class="card"><h3>Vision</h3><p>{visionAndMission.vision}</p></article>
+      <article class="card">
+        <h3>Mission</h3>
+        <ul class="checklist">{visionAndMission.mission.map((m) => <li>{m.text}</li>)}</ul>
+      </article>
+    </div>
+  </Section>
+
+  <Section variant="alt" title="Approval and affiliation records">
+    <ul class="doc-list">
+      {affiliation.map((d) => <li><a href={d.href}>{d.title}</a> <span>{d.period} · {d.format}</span></li>)}
+    </ul>
+    <p style="margin-top:1rem"><a class="link-arrow" href="/mandatory-disclosures/#documents">All published documents</a></p>
+  </Section>
+
+  <CtaBand
+    headline="Questions about recognition?"
+    text="The college office can share the current NCTE, TNTEU and NAAC documents."
+    primary={{ label: 'Contact the office', href: '/contact/' }}
+    secondary={{ label: 'Admissions', href: '/admissions/' }}
+  />
+</BaseLayout>
+
+<style>
+  table th[scope='row'] {
+    text-align: left;
+    width: 32%;
+  }
+  .doc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .doc-list span {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    margin-left: 0.5rem;
+  }
+</style>

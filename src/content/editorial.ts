@@ -31,7 +31,7 @@ export const people: PersonRecord[] = [
     role: 'Chairman',
     institution: 'college-of-education',
     state: 'published',
-    verification: 'VERIFIED',
+    verification: 'PENDING',
     message: [
       'An enthusiastic agriculturist and industrialist, Thiru M. Sundaram has rendered dedicated service to the rural student community for over two decades.',
     ],
@@ -43,7 +43,7 @@ export const people: PersonRecord[] = [
     role: 'Secretary',
     institution: 'college-of-education',
     state: 'published',
-    verification: 'VERIFIED',
+    verification: 'PENDING',
     message: [
       'An industrialist with over twenty years of experience in educational administration, guiding the institution’s academic planning and development.',
     ],
@@ -55,7 +55,7 @@ export const people: PersonRecord[] = [
     role: 'Treasurer',
     institution: 'college-of-education',
     state: 'published',
-    verification: 'VERIFIED',
+    verification: 'PENDING',
     message: [
       'Committed to social cause and rural upliftment, supporting fee concessions for economically deserving students and scholarships for top performers.',
     ],

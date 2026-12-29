@@ -3,18 +3,147 @@
   "framework": "astro",
   "trailingSlash": true,
   "git": {
-    "deploymentEnabled": { "**": false, "main": true }
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "public-site-*": true
+    }
   },
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/courses.html", "destination": "/programmes/", "permanent": true },
-    { "source": "/infrastructure.html", "destination": "/facilities/", "permanent": true },
-    { "source": "/admissions.html", "destination": "/admissions/", "permanent": true },
-    { "source": "/naac.html", "destination": "/naac/", "permanent": true },
-    { "source": "/profiles.html", "destination": "/about/#leadership", "permanent": true },
-    { "source": "/documents.html", "destination": "/mandatory-disclosures/", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact/", "permanent": true },
-    { "source": "/bed/", "destination": "/programmes/bed/", "permanent": true },
-    { "source": "/med/", "destination": "/programmes/med/", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/courses.html",
+      "destination": "/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/infrastructure.html",
+      "destination": "/facilities/",
+      "permanent": true
+    },
+    {
+      "source": "/admissions.html",
+      "destination": "/admissions/",
+      "permanent": true
+    },
+    {
+      "source": "/naac.html",
+      "destination": "/naac/",
+      "permanent": true
+    },
+    {
+      "source": "/profiles.html",
+      "destination": "/about/#leadership",
+      "permanent": true
+    },
+    {
+      "source": "/documents.html",
+      "destination": "/mandatory-disclosures/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/bed/",
+      "destination": "/programmes/bed/",
+      "permanent": true
+    },
+    {
+      "source": "/med/",
+      "destination": "/programmes/med/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/B.ED%202022-2023.pdf",
+      "destination": "/documents/bed-admission-list-2022-23.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/M.Ed%202022-2023.pdf",
+      "destination": "/documents/med-admission-list-2022-23.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Jun/FeesDetails_2023-24.pdf",
+      "destination": "/documents/fees-details-2023-24.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/FDR.pdf",
+      "destination": "/documents/fixed-deposit-receipt-2023.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/Auditing%20statement%202021-22.pdf",
+      "destination": "/documents/audit-statement-2021-22.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/B.Ed%20Staff%20List.pdf",
+      "destination": "/documents/bed-staff-list-2023.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Feb/M.Ed%20Staff%20List.pdf",
+      "destination": "/documents/med-staff-list-2023.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2023/Jun/LibraryDetails_2023-24.pdf",
+      "destination": "/documents/library-details-2023-24.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/Aug22/NCTE_B.Ed_Order.pdf",
+      "destination": "/documents/ncte-bed-continuation-order-2021.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/Aug22/NCTE_M.Ed_Order.pdf",
+      "destination": "/documents/ncte-med-continuation-order-2021.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/tnteu_details_2018.pdf",
+      "destination": "/documents/tnteu-affiliation-details-2018.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MEd_Affiliation_Letter_2019.pdf",
+      "destination": "/documents/tnteu-med-affiliation-2019.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/images/Aug22/M.Ed%20Syllabus%20%28Semester%20Pattern%29.pdf",
+      "destination": "/documents/med-syllabus-semester-pattern.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.html",
+      "destination": "/student-life/",
+      "permanent": true
+    },
+    {
+      "source": "/news.html",
+      "destination": "/news/",
+      "permanent": true
+    },
+    {
+      "source": "/principal.html",
+      "destination": "/about/#leadership",
+      "permanent": true
+    }
   ]
 }

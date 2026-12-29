@@ -12,13 +12,13 @@ export const educationRecognition: Record<string, {
     order: '1 Nov 2023',
     reference: 'APS04476',
     initialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656 (Dated 24/10/2006)',
-    continuationPdf: 'https://maruthicollegeedu.org/images/Aug22/NCTE_B.Ed_Order.pdf',
+    continuationPdf: '/documents/ncte-bed-continuation-order-2021.pdf',
   },
   med: {
     intake: 50,
     order: '29 Nov 2021',
     reference: 'SRCAPP3552',
-    continuationPdf: 'https://maruthicollegeedu.org/images/Aug22/NCTE_M.Ed_Order.pdf',
+    continuationPdf: '/documents/ncte-med-continuation-order-2021.pdf',
   },
 };
 

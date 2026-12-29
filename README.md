@@ -23,3 +23,13 @@ npm run build
 - `/naac/` — NAAC 'B' Grade accreditation, Quality Policy, and TNTEU affiliation records
 - `/mandatory-disclosures/` — NCTE recognition details, published statutory documents, land & instructional facilities, and statutory committees
 - `/facilities/`, `/student-life/`, `/news/`, `/contact/` — Laboratories, library, campus life, news archive, and contact details
+- `/faculty/` (noindex until the current list arrives), `/privacy/`, `/terms/`, `404`
+
+## How content works
+
+- Facts carry a verification status (`src/data/types.ts`). Production shows only VERIFIED; previews also show PENDING items with a badge.
+- `src/data/needs.ts` lists what the college office still owes. Pages show these as "Pending" notes on previews only.
+- Teaching Practice, Academics, Careers, Facilities, Student Life and Faculty are data pages in `src/data/pages/education.ts`, rendered by `src/pages/[...slug].astro`.
+- Statutory PDFs live in `public/documents/` (copied from the old site on 29 Dec 2026); `vercel.json` redirects the old PDF addresses to them.
+- Mobile number only on the site; no landlines.
+- Branches named `public-site-*` get Vercel preview deployments.

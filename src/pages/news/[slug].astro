@@ -1,0 +1,145 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import { site } from '../../data/site';
+import { getPublishedEditorial } from '../../content/repository';
+
+export const getStaticPaths = (() =>
+  getPublishedEditorial().map((item) => ({ params: { slug: item.slug }, props: { item } }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props;
+const eventDate = item.eventDate ?? item.publishedAt;
+const formatted = new Date(eventDate).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
+const more = getPublishedEditorial().length > 1;
+/** Old-site links become this site after the domain moves, so show them as plain text. */
+const external = (url?: string) => (url && !url.includes('maruthicollegeedu.org') ? url : undefined);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: item.title,
+  description: item.summary,
+  datePublished: item.publishedAt,
+  dateModified: item.updatedAt,
+  ...(hero ? { image: [new URL(hero.src, Astro.site ?? site.url).href] } : {}),
+  publisher: { '@type': 'EducationalOrganization', name: site.name },
+};
+---
+
+<BaseLayout
+  title={item.title}
+  description={item.summary}
+  jsonLd={jsonLd}
+  crumbs={[{ label: 'News & Events', href: '/news/' }, { label: item.title }]}
+>
+  <PageHero
+    title={item.title}
+    lede={item.summary}
+  />
+
+  <Section variant="alt">
+    <article class="article prose">
+      <p class="meta">
+        <time datetime={eventDate}>{formatted}</time>
+        {item.venue && <> · {item.venue}</>}
+      </p>
+
+      {hero && (
+        <figure class="lead">
+          <img src={hero.src} alt={hero.alt} fetchpriority="high" sizes="(min-width: 900px) 768px, 100vw" />
+          {hero.caption && <figcaption>{hero.caption}</figcaption>}
+        </figure>
+      )}
+
+      {item.body.map((paragraph) => <p>{paragraph}</p>)}
+
+      {item.images && item.images.length > 1 && (
+        <div class="gallery">
+          {item.images.filter((image) => image !== hero).map((image) => (
+            <figure>
+              <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {item.sources.length > 0 && (
+        <aside class="sources">
+          <h2>Source</h2>
+          <ul>
+            {item.sources.map((source) => (
+              <li>
+                {external(source.url) ? <a href={external(source.url)} target="_blank" rel="noopener">{source.label}</a> : source.label.replace('maruthicollegeedu.org', 'earlier college website')}
+                {source.publication && <> · {source.publication}</>}
+                {source.publishedDate && <> · {source.publishedDate}</>}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </article>
+  </Section>
+
+  {more && (
+  <Section title="More from the college">
+    <EditorialList exclude={item.slug} limit={3} showInstitution={false} />
+    <p class="links">
+      <a class="link-arrow" href="/news/">All news and events</a>
+      <a class="link-arrow" href="/student-life/">Student life</a>
+    </p>
+  </Section>
+  )}
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 48rem;
+  }
+  .meta {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .lead {
+    margin: 1rem 0 1.5rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1.75rem 0 0;
+  }
+  .gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    margin-top: 2rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figure img {
+    width: 100%;
+    border-radius: var(--r);
+  }
+  figcaption {
+    margin-top: 0.45rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+  }
+  .sources {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .sources h2 {
+    font-size: var(--fs-lg);
+  }
+</style>

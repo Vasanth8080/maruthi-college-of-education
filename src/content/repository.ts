@@ -1,6 +1,7 @@
 import { editorialItems as localEditorialItems, people } from './editorial';
 import type { EditorialItem, PersonRecord } from './types';
 import type { InstitutionId } from '../data/types';
+import { isPublishable } from '../lib/verify';
 
 const publishedModules = import.meta.glob('./published/*.json', {
   eager: true,
@@ -44,7 +45,7 @@ export function getCurrentPeople(options: {
 } = {}): PersonRecord[] {
   const { institution, roles } = options;
   return people
-    .filter((person) => person.state === 'published' && person.verification === 'VERIFIED')
+    .filter((person) => person.state === 'published' && isPublishable(person.verification))
     .filter((person) => !person.activeTo)
     .filter((person) => !institution || person.institution === institution)
     .filter((person) => !roles?.length || roles.includes(person.role));

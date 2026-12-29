@@ -8,15 +8,14 @@ import type { Block } from './pages/types';
  * count, room capacity, supervision arrangements, fees or available vacancies.
  */
 export const hostel = {
-  href: '/campus-life/#hostel',
+  href: 'https://maruthiinstitutions.org/campus-life/#hostel',
   source: 'Trust confirmation, 25 December 2026',
   separate: 'Boys and girls have separate hostel accommodation.',
   school: 'School pupils have hostel arrangements separate from students of the colleges and institute.',
   college: 'Students at the Polytechnic, College of Education and Institute of Hotel Management have hostel arrangements separate from school pupils.',
 } as const;
 
-export const hostelFor = (institution: InstitutionId) =>
-  institution === 'school' ? 'Hostel arrangements are provided for school pupils.' : 'Hostel arrangements are provided for students of this institution.';
+export const hostelFor = (_institution: InstitutionId) => 'Hostel arrangements are provided for College of Education students, separate from school pupils.';
 
 export const hostelFacilityBlock = (institution: InstitutionId): Block => ({
   kind: 'prose',

@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import NeedNotes from '../components/NeedNotes.astro';
+import { photos } from '../data/media';
+import { groupSite, site, whatsappUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Maruthi College of Education, NH 79, Manivizhundhan South, Thalaivasal, Attur, Salem: phone, WhatsApp, email and directions."
+  crumbs={[{ label: 'Contact' }]}
+>
+  <PageHero
+    title="*Visit*, call or message the college"
+    lede="The college is on the Maruthi campus on NH 79 near Attur. Call or message to arrange a visit and bring your mark sheets."
+    image={photos.campusAerialWide.src}
+    imageAlt={photos.campusAerialWide.alt}
+    imageFrame="wide"
+  />
+  <Section tight srTitle="Ways to reach us">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Visit</h3>
+        <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
+        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
+        <p><a class="link-arrow" href={site.address.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <figure class="entrance-landmark">
+          <img src={photos.entrance.src} alt={photos.entrance.alt} loading="lazy" decoding="async" width="1600" height="1067" />
+          <figcaption>Campus entrance from NH 79</figcaption>
+        </figure>
+      </div>
+      <div class="card">
+        <h3>Call</h3>
+        <ul class="plain">
+          {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+        </ul>
+        <p class="muted">{site.officeHours}</p>
+        <NeedNotes ids={['office-hours', 'edu-contacts']} />
+      </div>
+      <div class="card">
+        <h3>Message</h3>
+        <ul class="plain">
+          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp the college</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></li>
+        </ul>
+        <h3 class="follow">Follow Maruthi</h3>
+        <ul class="plain">
+          {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+        <h3 class="follow">Other Maruthi institutions</h3>
+        <ul class="plain">
+          <li><a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <Section tight>
+    <div class="map">
+      <iframe
+        title="Map showing Maruthi College of Education, Manivizhundhan South, Attur"
+        src={site.address.mapEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </Section>
+  <Section variant="alt" title="Asking about admission?" intro="The admissions page has eligibility, documents and the enquiry form.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+      <a class="btn btn--secondary" href="/programmes/bed/#eligibility">B.Ed eligibility guide</a>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  address {
+    font-style: normal;
+    color: var(--ink-2);
+    margin-bottom: 1rem;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+  .plain span {
+    display: inline-block;
+    min-width: 6rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .follow {
+    margin-top: 1.25rem;
+    font-size: var(--fs-base);
+  }
+  /* Landmark crop and frame: retain the actual sign, gate and road context. */
+  .entrance-landmark {
+    margin: 1rem 0 0;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--paper-2);
+  }
+  .entrance-landmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+    object-position: 50% 70%;
+    border-radius: calc(var(--r) - 4px);
+  }
+  .entrance-landmark figcaption {
+    padding: 0.45rem 0.5rem 0.3rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+  }
+  .map {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    height: clamp(280px, 38vw, 440px);
+    background: var(--paper-2);
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .muted {
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+</style>

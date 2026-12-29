@@ -1,6 +1,6 @@
 /**
  * Statutory disclosures, NCTE/TNTEU/NAAC records, Vision/Mission/Quality Policy,
- * published mandatory documents (hosted on maruthicollegeedu.org), and Trust/Governing Body
+ * published mandatory documents (copied from maruthicollegeedu.org into public/documents/ on 29 Dec 2026), and Trust/Governing Body
  * details for Maruthi College of Education.
  */
 
@@ -55,98 +55,84 @@ export const publishedDocuments: StatutoryDocument[] = [
     category: 'Admissions',
     period: '2022–23',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/B.ED%202022-2023.pdf',
+    href: '/documents/bed-admission-list-2022-23.pdf',
   },
   {
     title: 'M.Ed Admission List 2022–23',
     category: 'Admissions',
     period: '2022–23',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/M.Ed%202022-2023.pdf',
+    href: '/documents/med-admission-list-2022-23.pdf',
   },
   {
     title: 'Fees Details 2023–24',
     category: 'Finance & Fees',
     period: '2023–24',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Jun/FeesDetails_2023-24.pdf',
+    href: '/documents/fees-details-2023-24.pdf',
   },
   {
     title: 'Fixed Deposit Receipt (FDR) — B.Ed & M.Ed',
     category: 'Finance & Fees',
     period: '2023',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/FDR.pdf',
+    href: '/documents/fixed-deposit-receipt-2023.pdf',
   },
   {
     title: 'Audit Statement 2021–22',
     category: 'Finance & Fees',
     period: '2021–22',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/Auditing%20statement%202021-22.pdf',
+    href: '/documents/audit-statement-2021-22.pdf',
   },
   {
     title: 'B.Ed Staff List',
     category: 'Staff & Library',
     period: '2023',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/B.Ed%20Staff%20List.pdf',
+    href: '/documents/bed-staff-list-2023.pdf',
   },
   {
     title: 'M.Ed Staff List',
     category: 'Staff & Library',
     period: '2023',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/M.Ed%20Staff%20List.pdf',
+    href: '/documents/med-staff-list-2023.pdf',
   },
   {
     title: 'Library Details 2023–24',
     category: 'Staff & Library',
     period: '2023–24',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Jun/LibraryDetails_2023-24.pdf',
-  },
-  {
-    title: 'Fire Safety No Objection Certificate (Fire NOC)',
-    category: 'Safety & Publications',
-    period: '2023',
-    format: 'JPG',
-    href: 'https://maruthicollegeedu.org/2023/Feb/Fire%20NOC.jpg',
-  },
-  {
-    title: 'Maruthi Institutions Magazine 2021–22',
-    category: 'Safety & Publications',
-    period: '2021–22',
-    format: 'PDF',
-    href: 'https://maruthicollegeedu.org/2023/Feb/Magazine%202021-2022.pdf',
+    href: '/documents/library-details-2023-24.pdf',
   },
   {
     title: 'NCTE B.Ed Continuation Order (29 Nov 2021)',
     category: 'Approvals & Affiliation',
     period: '2021',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/images/Aug22/NCTE_B.Ed_Order.pdf',
+    href: '/documents/ncte-bed-continuation-order-2021.pdf',
   },
   {
     title: 'NCTE M.Ed Continuation Order (29 Nov 2021)',
     category: 'Approvals & Affiliation',
     period: '2021',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/images/Aug22/NCTE_M.Ed_Order.pdf',
+    href: '/documents/ncte-med-continuation-order-2021.pdf',
   },
   {
     title: 'TNTEU Affiliation Details (2018)',
     category: 'Approvals & Affiliation',
     period: '2018',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/tnteu_details_2018.pdf',
+    href: '/documents/tnteu-affiliation-details-2018.pdf',
   },
   {
     title: 'TNTEU M.Ed Affiliation Order (2019)',
     category: 'Approvals & Affiliation',
     period: '2019',
     format: 'PDF',
-    href: 'https://maruthicollegeedu.org/MEd_Affiliation_Letter_2019.pdf',
+    href: '/documents/tnteu-med-affiliation-2019.pdf',
   },
 ];
 
@@ -156,7 +142,7 @@ export const landAndBuildingRows = [
   { item: 'Classrooms & Lecture Halls', detail: 'Well-ventilated lecture halls with seating and natural light for B.Ed and M.Ed cohorts' },
   { item: 'Multipurpose & Seminar Halls', detail: 'Dedicated multipurpose hall and seminar hall for workshops, micro-teaching, and academic events' },
   { item: 'Staff & Administrative Rooms', detail: 'Principal’s office, administrative office, ladies’ staff room, gents’ staff room, and notice boards' },
-  { item: 'Safety & Fire Compliance', detail: 'Fire Safety No Objection Certificate (Fire NOC) published in mandatory documents' },
+  { item: 'Safety & Fire Compliance', detail: 'Fire Safety No Objection Certificate: a current certificate is being obtained from the college office' },
 ];
 
 export const instructionalFacilityRows = [
@@ -176,19 +162,19 @@ export const statutoryCommittees = [
     name: 'Anti-Ragging Committee & Squad',
     purpose:
       'Maintains a ragging-free campus in accordance with UGC / NCTE / Tamil Nadu Prohibition of Ragging regulations. Monitors common areas, buses, and hostels.',
-    contact: 'Principal’s Office · 04282-230880 · maruthi.coe@gmail.com',
+    contact: 'Principal’s Office · +91 97511 33133 · maruthi.coe@gmail.com',
   },
   {
     name: 'Student Grievance Redressal Cell',
     purpose:
       'Receives and resolves academic, administrative, or campus-life concerns from student-teachers. Physical complaint boxes are maintained on campus alongside direct office access.',
-    contact: 'Principal & Grievance Cell · 04282-230880 · admin@maruthicollegeedu.org',
+    contact: 'Principal & Grievance Cell · +91 97511 33133 · admin@maruthicollegeedu.org',
   },
   {
     name: 'Internal Complaints Committee (ICC)',
     purpose:
       'Constituted under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 to ensure a safe, respectful environment for women students and staff.',
-    contact: 'College Office · 04282-230880 · maruthi.coe@gmail.com',
+    contact: 'College Office · +91 97511 33133 · maruthi.coe@gmail.com',
   },
 ];
 

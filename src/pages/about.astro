@@ -6,7 +6,9 @@ import PeopleBlock from '../components/PeopleBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photos } from '../data/media';
 import { groupSite } from '../data/site';
+import NeedNotes from '../components/NeedNotes.astro';
 import { governingBody, recognitionSummary, visionAndMission } from '../data/disclosures';
+import { showPending } from '../lib/verify';
 
 const trustTimeline = [
   { year: '1996', institution: 'Maruthi Polytechnic College', detail: 'First institution started by Maruthi Educational Trust.' },
@@ -19,7 +21,7 @@ const trustTimeline = [
 
 <BaseLayout
   title="About the College"
-  description="Established in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE, affiliated to TNTEU Chennai, and accredited with NAAC B Grade."
+  description="Established in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE and affiliated to TNTEU Chennai. Accredited by NAAC with B Grade in 2013–14."
   crumbs={[{ label: 'About' }]}
 >
   <PageHero
@@ -37,7 +39,7 @@ const trustTimeline = [
       <div><dt>Established</dt><dd>{recognitionSummary.established}</dd></div>
       <div><dt>NCTE Recognition</dt><dd>{recognitionSummary.ncteInitialOrder}</dd></div>
       <div><dt>University</dt><dd>TNTEU, Chennai</dd></div>
-      <div><dt>NAAC Accreditation</dt><dd>{recognitionSummary.naacGrade} ({recognitionSummary.naacYear})</dd></div>
+      <div><dt>NAAC (accredited {recognitionSummary.naacYear})</dt><dd>{recognitionSummary.naacGrade}</dd></div>
     </dl>
   </Section>
 
@@ -76,9 +78,12 @@ const trustTimeline = [
 
   <Section id="leadership" title="Management &amp; Principal">
     <PeopleBlock institution="college-of-education" />
+    <NeedNotes ids={['edu-principal', 'trust-leadership']} />
   </Section>
 
+  {showPending && (
   <Section variant="alt" title="Trust Governing Body">
+    <p class="notice"><span class="pending">Pending</span> Preview only until the Trust confirms the current office-bearers.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -96,6 +101,7 @@ const trustTimeline = [
       </table>
     </div>
   </Section>
+  )}
 
   <Section title="Maruthi Educational Trust (Founded 1996)">
     <div class="table-wrap">

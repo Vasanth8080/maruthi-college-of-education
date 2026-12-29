@@ -25,7 +25,7 @@ if (typeof limit === 'number') people = people.slice(0, limit);
             </figure>
           )}
           <div>
-            <p class="role">{person.role}</p>
+            <p class="role">{person.role}{person.verification === 'PENDING' && <span class="pending"> Pending: Trust to confirm</span>}</p>
             <h3>{person.name}</h3>
             {person.qualification && <p class="qualification">{person.qualification}</p>}
             {person.message?.map((paragraph) => <p>{paragraph}</p>)}
