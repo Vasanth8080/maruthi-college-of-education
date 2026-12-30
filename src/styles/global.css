@@ -22,6 +22,7 @@
   --sky: #22a9df;          /* the saree's sky blue: highlights and graphics only */
   --sky-soft: #d7f0fb;
   --sky-ink: #0b6a93;      /* sky blue dark enough for text on white */
+  --sky-mark: #1689bb;     /* sky blue for marks that carry meaning (3:1 on white) */
   --on-royal: #ffffff;
   --on-royal-2: #c9d3f5;
   --error: #b3261e;
@@ -30,7 +31,7 @@
   /* Names the shared components already use, mapped onto this palette. */
   --line: var(--rule);
   --line-2: var(--rule-2);
-  --line-input: #7a8496;
+  --line-input: #7a8496;   /* 3.8:1, the edge of a form field */
   --focus: var(--royal);
   --navy: var(--royal-deep);
   --navy-2: var(--royal);
@@ -431,9 +432,8 @@ p {
   vertical-align: middle;
 }
 .notice {
-  border-left: 3px solid var(--sky);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  background: var(--paper-2);
+  border-radius: var(--r-sm);
+  background: var(--sky-soft);
   padding: 0.85rem 1.1rem;
   font-size: var(--fs-sm);
   color: var(--ink-2);
@@ -572,8 +572,7 @@ em.acc {
   margin: 0 0 1rem;
 }
 .facts-row > div {
-  border-left: 3px solid var(--sky);
-  padding: 0.1rem 0 0.1rem 0.9rem;
+  padding: 0;
 }
 .facts-row dt {
   font-size: var(--fs-xs);

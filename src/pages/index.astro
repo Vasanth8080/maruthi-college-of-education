@@ -71,7 +71,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
     </div>
     <div class="container hero-copy">
-      <p class="kicker">Maruthi College of Education, Attur</p>
       <h1 id="hero-h">Become the teacher students remember</h1>
       <p class="hero-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step. Recognised by NCTE and affiliated to TNTEU, Chennai.</p>
       <div class="btn-row">
@@ -155,9 +154,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
       </div>
       <div>
-        <p class="kicker">Ennum Ezhuthum, 2024</p>
-        <h2 id="ennum-h">Our student-teachers tested reading in village schools</h2>
-        <p>For the State’s Ennum Ezhuthum programme, B.Ed students checked young children’s reading and number skills in local government schools.</p>
+        <h2 id="ennum-h">Student-teachers testing reading in village schools</h2>
+        <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
         <p>Later that year they assessed pupils across Salem district for the National Achievement Survey: a close look at how learning is measured, and at what children in different classrooms need.</p>
         <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
       </div>
@@ -419,8 +417,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     border: 1px solid var(--rule);
   }
   .weeks span.on {
-    background: var(--sky);
-    border-color: var(--sky);
+    background: var(--sky-mark);
+    border-color: var(--sky-mark);
   }
   .weeks small {
     grid-column: 1 / -1;
@@ -442,7 +440,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   @keyframes fill {
     from { background: var(--paper-2); border-color: var(--rule); transform: scale(0.7); }
-    to { background: var(--sky); border-color: var(--sky); transform: scale(1); }
+    to { background: var(--sky-mark); border-color: var(--sky-mark); transform: scale(1); }
   }
   @media (max-width: 960px) {
     .path {
@@ -615,14 +613,11 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2rem 2.5rem;
   }
   .recog li {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--r);
-    padding: 1.5rem;
+    padding: 0.25rem 0;
   }
   .recog-who {
     margin: 0 0 0.5rem;
@@ -631,7 +626,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   .recog-ref {
     margin: 0 0 0.75rem;
-    font: 650 1.75rem/1 var(--f-display);
+    font: 650 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)/1 var(--f-display);
     letter-spacing: -0.02em;
     color: var(--royal);
   }
