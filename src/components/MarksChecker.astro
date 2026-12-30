@@ -227,8 +227,12 @@ const rows = bedGuide.marks.map((m) => ({ community: m.community, min: Number.pa
   .mc-table {
     box-shadow: none;
   }
+  .mc-table :is(th, td) {
+    padding: 0.65rem 0.8rem;
+  }
   td {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 </style>
