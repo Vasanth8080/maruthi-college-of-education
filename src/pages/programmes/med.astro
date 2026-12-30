@@ -19,7 +19,7 @@ const recognition = educationRecognition.med;
   crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
 >
   <PageHero
-    title="Should I *continue* with M.Ed?"
+    title="Should I continue with M.Ed?"
     lede="A two-year postgraduate programme for B.Ed holders who want to move into teacher education, curriculum or school leadership roles."
     primary={{ label: 'Check eligibility', href: '#eligibility' }}
     secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
@@ -33,7 +33,7 @@ const recognition = educationRecognition.med;
     <dl class="facts-row">
       <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
       <div><dt>For</dt><dd>B.Ed holders</dd></div>
-      <div><dt>Sanctioned intake</dt><dd>{recognition.intake} seats · {recognition.reference}</dd></div>
+      <div><dt>Sanctioned intake</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
       <div><dt>Affiliation</dt><dd>TNTEU, Chennai</dd></div>
     </dl>
     <p class="fine">

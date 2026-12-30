@@ -1,16 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstHero from '../components/InstHero.astro';
-import AdmissionBanner from '../components/AdmissionBanner.astro';
-import NavyPoints from '../components/NavyPoints.astro';
-import Section from '../components/Section.astro';
-import FramedPhoto from '../components/FramedPhoto.astro';
 import Faq from '../components/Faq.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
 import EditorialList from '../components/EditorialList.astro';
 import VisitBand from '../components/VisitBand.astro';
-import { institutionById } from '../data/institutions';
-import { educationProgrammes } from '../data/programmes';
+import MarksChecker from '../components/MarksChecker.astro';
+import { educationProgrammes, educationRecognition } from '../data/programmes';
 import { bedGuide } from '../data/bedGuide';
 import { photos } from '../data/media';
 import { marketingEducationFaqs, faqJsonLd } from '../data/collegeFaqs';
@@ -18,40 +13,45 @@ import { recognitionSummary } from '../data/disclosures';
 import { v } from '../lib/verify';
 import { site, whatsappUrl } from '../data/site';
 
-const inst = institutionById('college-of-education');
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi College of Education. When can I come?');
-const marksUrl = whatsappUrl('Hello, my degree is ___ and my Part III marks are ___%. Can I join the B.Ed at Maruthi College of Education?');
-
-const facts = [
-  { label: 'Programmes', value: 'B.Ed (100 seats) · M.Ed (50 seats)' },
-  { label: 'Recognised by', value: `NCTE (${recognitionSummary.bedCode})` },
-  { label: 'Affiliated to', value: 'TNTEU, Chennai' },
-  { label: 'Established', value: '2007, Maruthi Educational Trust' },
-];
 
 const extra: Record<string, { forWhom: string; leads: string }> = {
   bed: {
     forWhom: 'You have a degree and want to bring your subject to life in a classroom.',
-    leads: 'Build classroom skills and prepare for teaching opportunities, including applicable eligibility tests.',
+    leads: 'Classroom skills, and a route to teaching posts and the eligibility tests that go with them.',
   },
   med: {
-    forWhom: 'You want to deepen your understanding of education, research and professional practice.',
-    leads: 'Explore further study, teacher education, curriculum and education leadership with the relevant qualifications and experience.',
+    forWhom: 'You hold a B.Ed and want to study education itself: curriculum, research and how teachers are trained.',
+    leads: 'Further study, teacher education, curriculum work and school leadership, with the right experience.',
   },
 };
 
-const practice = [
-  { title: 'Learn the skills', text: 'Plan a lesson, explain, question, and use the board well.' },
-  { title: 'Practise with classmates', text: 'Short lessons with feedback before you face a real class.' },
-  { title: 'First year: about 4 weeks', text: 'In a school, watching classes and learning how it runs.' },
-  { title: 'Second year: about 16 weeks', text: 'Teaching regular lessons in your subject, with guidance.' },
+const facts = [
+  { n: '2007', label: 'Training teachers since' },
+  { n: '100', label: 'B.Ed seats a year' },
+  { n: '50', label: 'M.Ed seats a year' },
+  { n: '20+', label: 'Weeks teaching in schools' },
+];
+
+const path = [
+  { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
+  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practise lessons on your classmates. Then about 4 weeks in a school, watching classes.', weeks: 4 },
+  { title: 'B.Ed, second year', text: 'About 16 weeks in a school, teaching your own lessons with a mentor beside you.', weeks: 16 },
+  { title: 'Your own classroom', text: 'Ready for the TNTET or CTET and for teaching posts, or for the M.Ed.' },
 ];
 
 const spaces = [
-  { photo: photos.eduLanguageLab, title: 'Language lab', text: '20-seat headset stations for listening and speaking.' },
-  { photo: photos.eduBiologyLab, title: 'Science labs', text: 'Physical Science & Biology labs to practise school experiments.' },
-  { photo: photos.eduPsychologyLab, title: 'Psychology lab', text: 'Experiments and tests on how children learn and behave.' },
-  { photo: photos.eduLibrary, title: 'Library', text: '8,053 books, 30 journals (2023–24), and a 50-seat reading room.' },
+  { photo: photos.eduLanguageLab, title: 'Language lab', text: '20 headset stations for listening and speaking practice.' },
+  { photo: photos.eduBiologyLab, title: 'Science labs', text: 'Physical science and biology labs for the experiments you will run in school.' },
+  { photo: photos.eduPsychologyLab, title: 'Psychology lab', text: 'Tests and experiments on how children learn.' },
+  { photo: photos.eduLibrary, title: 'Library', text: '8,053 books, 30 journals (2023–24) and a 50-seat reading room.' },
+];
+
+const register = [
+  { what: 'B.Ed', who: 'B.Ed, recognised by NCTE', ref: educationRecognition.bed.reference, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf },
+  { what: 'M.Ed', who: 'M.Ed, recognised by NCTE', ref: educationRecognition.med.reference, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf },
+  { what: 'Both', who: 'Affiliated to', ref: 'TNTEU', detail: 'Tamil Nadu Teachers Education University, Chennai', href: '/mandatory-disclosures/' },
+  { what: 'College', who: 'Accredited by NAAC', ref: `${recognitionSummary.naacGrade}`, detail: `Awarded in ${recognitionSummary.naacYear}`, href: '/naac/' },
 ];
 
 const faqs = marketingEducationFaqs.flatMap((f) => {
@@ -63,226 +63,589 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with 20 weeks school teaching practice and M.Ed near Attur, Salem."
+  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with at least 20 weeks of teaching practice in schools, and M.Ed, near Attur, Salem."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
-  <InstHero
-    logo={inst.logo}
-    logoAlt={`${inst.officialName} logo`}
-    kicker="NCTE Recognised · Affiliated to TNTEU, Chennai · Est. 2007"
-    title="Become the teacher students *remember*"
-    lede="Turn your subject knowledge into the confidence to teach. Our two-year B.Ed includes at least 20 weeks in real schools; M.Ed opens the next stage of professional education."
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
-    secondary={{ label: 'Check the marks you need', href: '#marks' }}
-    image={photos.eduStudentTeachers.src}
-    imageAlt={photos.eduStudentTeachers.alt}
-    imagePos="50% 25%"
-    imagePosNarrow="45% 25%"
-    facts={facts}
-  />
+  <section class="hero on-dark" aria-labelledby="hero-h">
+    <div class="hero-photo">
+      <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
+    </div>
+    <div class="container hero-copy">
+      <h1 id="hero-h">Become the teacher students remember</h1>
+      <p class="hero-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step. Recognised by NCTE and affiliated to TNTEU, Chennai.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
+        <a class="hero-link" href="/admissions/#enquire">Admission enquiry</a>
+      </div>
+    </div>
+  </section>
 
-  <AdmissionBanner institution="college-of-education" />
-
-  <Section id="programmes" title="Which programme is *for you*?">
-    <ul class="progs">
-      {educationProgrammes.map((p) => (
-        <li class="card card--link">
-          <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
-          <p>{extra[p.id].forWhom}</p>
-          <dl>
-            {v(p.duration) && <div><dt>Length</dt><dd>{v(p.duration)}</dd></div>}
-            {v(p.intake) && <div><dt>Sanctioned intake</dt><dd>{v(p.intake)} seats</dd></div>}
-          </dl>
-          <p class="leads">{extra[p.id].leads}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section id="marks" variant="alt">
-    <div class="split split--mid">
-      <div>
-        <h2>The marks you need for B.Ed</h2>
-        <p>For the standard undergraduate route, count Part III major and allied subjects, excluding language papers. Relevant PG qualifications (50%) and B.E./B.Tech (55%) have separate rules; check subject eligibility and current seats.</p>
-        <div class="btn-row">
-          <a class="btn btn--secondary" href={marksUrl} target="_blank" rel="noopener">Discuss your eligibility</a>
+  <div class="container">
+    <dl class="facts">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.n}</dd>
         </div>
-        <p><a class="link-arrow" href="/programmes/bed/#subjects">Which subject can I teach with my degree?</a> · <a href="/programmes/bed/#eligibility">Full B.Ed eligibility and special cases</a></p>
-      </div>
-      <div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Community</th><th scope="col">Standard undergraduate marks</th></tr></thead>
-            <tbody>{bedGuide.marks.map((m) => <tr><th scope="row">{m.community}</th><td>{m.min}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <p class="src">Tamil Nadu Government rules for {bedGuide.year}. <a href="/programmes/bed/#eligibility">Full eligibility and source</a></p>
-      </div>
-    </div>
-  </Section>
-
-  <Section title="What you learn in B.Ed and M.Ed" intro="B.Ed builds teaching and assessment skills; M.Ed develops deeper study of education, curriculum and research.">
-    <div class="grid grid-3">
-      <article class="card"><h3>Become a confident communicator</h3><p>Develop the way you explain ideas, ask questions, organise a lesson and engage a classroom.</p></article>
-      <article class="card"><h3>Understand how children learn</h3><p>Explore educational psychology, learning differences and assessment, then connect theory to classroom practice.</p></article>
-      <article class="card"><h3>Grow beyond the classroom</h3><p>M.Ed offers deeper study of curriculum, educational research and professional practice for those who want to develop further.</p><p><a class="link-arrow" href="/programmes/med/">Explore M.Ed</a></p></article>
-    </div>
-  </Section>
-
-  <NavyPoints
-    id="practice-h"
-    title="B.Ed teaching practice: at least 20 weeks in schools"
-    link={{ label: 'How teaching practice works', href: '/teaching-practice/' }}
-    points={practice}
-  />
-
-  <Section>
-    <div class="split split--mid split--flip">
-      <div>
-        <h2>B.Ed students in local schools: 2024 assessments</h2>
-        <p>In 2024 our B.Ed students checked young children’s reading and number skills in local government schools, for the State’s Ennum Ezhuthum programme.</p>
-        <p>Later that year they assessed students in schools around Salem district for the National Achievement Survey. For a future teacher, this is an opportunity to see how learning is measured beyond a textbook, and to understand the needs of children in different classrooms.</p>
-        <p><a class="link-arrow" href="/news/coe-ennum-ezhuthum-2024/">Read about the Ennum Ezhuthum work</a></p>
-      </div>
-      <FramedPhoto photo={photos.eduEnnum} ratio="16 / 10" />
-    </div>
-  </Section>
-
-  <Section variant="alt" title="Where you will study">
-    <ul class="photo-cards">
-      {spaces.map((s) => (
-        <li>
-          <FramedPhoto photo={s.photo} sizes="(min-width: 900px) 24vw, 50vw" />
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
       ))}
-    </ul>
-    <p class="more"><a class="link-arrow" href="/facilities/">All facilities and laboratories</a></p>
-  </Section>
+    </dl>
+  </div>
 
-  <Section title="Statutory recognition & quality" intro="Established in 2007 by Maruthi Educational Trust to serve rural student-teachers with merit-based admissions and fee concessions for deserving students.">
-    <div class="grid grid-3">
-      <article class="card">
-        <h3>NCTE &amp; TNTEU</h3>
-        <p>Recognised by NCTE (Order No. {recognitionSummary.ncteInitialOrder}, dated {recognitionSummary.ncteInitialDate}) and affiliated to Tamil Nadu Teachers Education University, Chennai.</p>
-        <p><a class="link-arrow" href="/mandatory-disclosures/">Mandatory disclosures</a></p>
-      </article>
-      <article class="card">
-        <h3>NAAC &amp; quality</h3>
-        <p>The college was accredited with ‘B’ Grade by the National Assessment and Accreditation Council (NAAC) in 2013–14, and works to a published Quality Policy.</p>
-        <p><a class="link-arrow" href="/naac/">NAAC &amp; quality assurance</a></p>
-      </article>
-      <article class="card">
-        <h3>Scholarships &amp; concessions</h3>
-        <p>Maruthi Educational Trust extends tuition fee concessions to economically deserving students, awards scholarships for talent, and honours toppers.</p>
-        <p><a class="link-arrow" href="/admissions/">Admissions &amp; support</a></p>
-      </article>
+  <section class="section" id="practice" aria-labelledby="path-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="path-h">From your degree to your own classroom</h2>
+        <p>The B.Ed takes two years. You spend more of the second year in schools than in college.</p>
+      </div>
+      <ol class="path" data-path>
+        {path.map((step, i) => (
+          <li>
+            <span class="path-n" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            {step.weeks && (
+              <div class="weeks" role="img" aria-label={`${step.weeks} weeks in a school`}>
+                {Array.from({ length: 16 }, (_, w) => <span class:list={{ on: w < step.weeks! }} style={`--w:${w}`} />)}
+                <small>{step.weeks} weeks in a school</small>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a href="/teaching-practice/">How teaching practice works</a></p>
     </div>
-  </Section>
+  </section>
 
-  <Section id="faq" variant="alt">
-    <div class="faq-lead">
+  <section class="section marks-band on-dark" id="marks" aria-labelledby="marks-h">
+    <div class="container marks-grid">
+      <div class="marks-copy">
+        <h2 id="marks-h">Do your marks meet the B.Ed minimum?</h2>
+        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}.</p>
+        <p class="small">Marks are not rounded up, so 44.9% does not count as 45%. <a href="/programmes/bed/#eligibility">Full eligibility and special cases</a></p>
+      </div>
+      <MarksChecker />
+    </div>
+  </section>
+
+  <section class="section" id="programmes" aria-labelledby="prog-h">
+    <div class="container">
+      <div class="section-head"><h2 id="prog-h">Two programmes, both two years</h2></div>
+      <ul class="progs">
+        {educationProgrammes.map((p) => (
+          <li>
+            <div class="photo prog-photo">
+              <img src={p.id === 'bed' ? photos.eduTeaching.src : '/images/news/coe/refresher-2024-groups.webp'} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="prog-body">
+              <p class="seats">{v(p.intake)} seats a year</p>
+              <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
+              <p>{extra[p.id].forWhom}</p>
+              <p class="leads">{extra[p.id].leads}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="ennum-h">
+    <div class="container story">
+      <div class="photo story-photo">
+        <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
+      </div>
       <div>
-        <h2>Questions graduates ask</h2>
+        <h2 id="ennum-h">Student-teachers testing reading in village schools</h2>
+        <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
+        <p>Later that year they assessed pupils across Salem district for the National Achievement Survey: a close look at how learning is measured, and at what children in different classrooms need.</p>
+        <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="spaces-h">
+    <div class="container">
+      <div class="section-head"><h2 id="spaces-h">Where you will study</h2></div>
+      <ul class="spaces">
+        {spaces.map((s) => (
+          <li>
+            <div class="photo"><img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" /></div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/facilities/">All facilities and laboratories</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="rec-h">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="rec-h">Recognised and affiliated</h2>
+        <p>Founded in 2007 by Maruthi Educational Trust for student-teachers from rural Salem, with fee concessions for students who need them.</p>
+      </div>
+      <ul class="recog">
+        {register.map((r) => (
+          <li>
+            <p class="recog-who">{r.who}</p>
+            <p class="recog-ref">{r.ref}</p>
+            <a href={r.href}>{r.detail}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="container faq-lead">
+      <div>
+        <h2 id="faq-h">Questions graduates ask</h2>
         <Faq items={faqs} name="edu-faq" openFirst />
       </div>
-      <div>
-        <h2>Who leads the college</h2>
+      <aside aria-labelledby="lead-h">
+        <h2 id="lead-h">Who leads the college</h2>
         <PeopleBlock institution="college-of-education" roles={['Principal']} limit={1} />
-        <p style="margin-top:1rem"><a class="link-arrow" href="/about/#leadership">Management &amp; leadership</a></p>
-      </div>
+        <p class="more"><a href="/about/#leadership">Management and leadership</a></p>
+      </aside>
     </div>
-  </Section>
+  </section>
 
-  <Section title="News & campus events">
-    <EditorialList institution="college-of-education" limit={3} showInstitution={false} />
-    <p class="more"><a class="link-arrow" href="/news/">All news &amp; events</a></p>
-  </Section>
+  <section class="section section--alt" aria-labelledby="news-h">
+    <div class="container">
+      <div class="section-head"><h2 id="news-h">News and events</h2></div>
+      <EditorialList institution="college-of-education" limit={4} showInstitution={false} layout="index" />
+      <p class="more"><a href="/news/">All news and events</a></p>
+    </div>
+  </section>
 
   <VisitBand
-    title="Come and meet the faculty."
-    text={`Bring your mark sheets and we will check them with you. ${site.officeHours}`}
+    title="Come and meet the faculty"
+    text={`Bring your mark sheets and we will go through them with you. ${site.officeHours}`}
     enquireHref="/admissions/#enquire"
     visitHref={visitUrl}
     photo={photos.eduConvocation}
+    pos="50% 30%"
   />
 </BaseLayout>
 
+<script>
+  // The week boxes fill once, in order, when the path scrolls into view.
+  const path = document.querySelector<HTMLElement>('[data-path]');
+  if (path && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    path.classList.add('is-waiting');
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        path.classList.replace('is-waiting', 'is-filling');
+        io.disconnect();
+      }
+    }, { threshold: 0.35 });
+    io.observe(path);
+  }
+</script>
+
 <style>
+  /* Hero: the photo of the student-teachers fills the right of the screen; the words sit on royal blue. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--royal-deep);
+    color: var(--on-royal-2);
+    overflow: hidden;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 38%;
+    z-index: -1;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 30%;
+  }
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--royal-deep) 0%, rgb(17 26 85 / 0.55) 30%, rgb(17 26 85 / 0) 60%);
+  }
+  .hero-copy {
+    padding-block: clamp(4rem, 2rem + 9vw, 9.5rem) clamp(6rem, 4rem + 8vw, 11rem);
+  }
+  .hero-copy > * {
+    max-width: 36rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 11ch;
+    margin: 0 0 1.5rem;
+  }
+  .hero-lede {
+    font-size: var(--fs-lg);
+    line-height: 1.6;
+    margin: 0 0 2.25rem;
+    max-width: 32rem;
+  }
+  .btn--lg {
+    min-height: 56px;
+    padding-inline: 1.9rem;
+    font-size: var(--fs-base);
+  }
+  .hero-link {
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 0.5rem;
+  }
+  .hero-link:hover {
+    color: var(--sky);
+  }
+  @media (max-width: 860px) {
+    .hero-photo {
+      position: relative;
+      inset: auto;
+      height: min(70vw, 26rem);
+    }
+    .hero-photo::after {
+      background: linear-gradient(0deg, var(--royal-deep) 0%, rgb(17 26 85 / 0) 45%);
+    }
+    .hero-copy {
+      padding-block: 0.5rem 6rem;
+      margin-top: -2.5rem;
+    }
+  }
+
+  /* Four numbers on a white card that overlaps the hero. */
+  .facts {
+    position: relative;
+    z-index: 2;
+    margin: -3.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--rule);
+  }
+  .facts > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem) clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  }
+  .facts > div + div {
+    border-left: 1px solid var(--rule);
+  }
+  .facts dd {
+    margin: 0;
+    font: 650 clamp(2rem, 1.4rem + 2.2vw, 3.25rem) / 1 var(--f-display);
+    letter-spacing: -0.04em;
+    color: var(--royal);
+  }
+  .facts dt {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  @media (max-width: 700px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+    .facts > div:nth-child(3) {
+      border-left: 0;
+    }
+    .facts > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* The path: four steps joined by a line, the school weeks shown as boxes. */
+  .path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    position: relative;
+  }
+  .path::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    left: 1.375rem;
+    right: 1.375rem;
+    height: 2px;
+    background: var(--rule);
+  }
+  .path li {
+    position: relative;
+  }
+  .path-n {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--royal);
+    color: #fff;
+    font: 650 1.1rem/1 var(--f-display);
+    box-shadow: 0 0 0 6px var(--paper);
+    margin-bottom: 1.25rem;
+  }
+  .path h3 {
+    font-size: var(--fs-xl);
+    margin: 0 0 0.5rem;
+  }
+  .path p {
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 18rem;
+  }
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-top: 1.25rem;
+    max-width: 12rem;
+  }
+  .weeks span {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .weeks span.on {
+    background: var(--sky-mark);
+    border-color: var(--sky-mark);
+  }
+  .weeks small {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--sky-ink);
+  }
+  .is-waiting .weeks span.on {
+    background: var(--paper-2);
+    border-color: var(--rule);
+  }
+  .is-filling .weeks span.on {
+    animation: fill 220ms var(--ease) both;
+    animation-delay: calc(var(--w) * 55ms + 200ms);
+  }
+  .is-filling li:nth-child(3) .weeks span.on {
+    animation-delay: calc(var(--w) * 55ms + 520ms);
+  }
+  @keyframes fill {
+    from { background: var(--paper-2); border-color: var(--rule); transform: scale(0.7); }
+    to { background: var(--sky-mark); border-color: var(--sky-mark); transform: scale(1); }
+  }
+  @media (max-width: 960px) {
+    .path {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .path::before {
+      top: 1.375rem;
+      bottom: 1.375rem;
+      left: 1.375rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    .path li {
+      padding-left: 4.25rem;
+    }
+    .path-n {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .path p {
+      max-width: 34rem;
+    }
+  }
+
+  .more {
+    margin: 2rem 0 0;
+    font-weight: 600;
+  }
+
+  /* The marks checker on royal blue: the one action on the page. */
+  .marks-band {
+    background: var(--royal);
+    color: var(--on-royal-2);
+  }
+  .marks-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .marks-copy h2 {
+    font-size: var(--fs-2xl);
+  }
+  .marks-copy p {
+    max-width: 30rem;
+  }
+  .marks-copy .small {
+    font-size: var(--fs-sm);
+  }
+  .marks-copy a {
+    color: #fff;
+  }
+  @media (min-width: 1100px) {
+    .marks-grid {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    }
+  }
+
   .progs {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1rem;
+    gap: 1.5rem;
   }
   .progs li {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    position: relative;
+    display: grid;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+  .progs li:hover {
+    border-color: var(--rule-2);
+    box-shadow: var(--shadow);
+  }
+  .prog-photo {
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .prog-body {
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  }
+  .seats {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+    color: var(--sky-ink);
   }
   .progs h3 {
-    margin: 0 0 0.5rem;
-    font: 600 1.5rem/1.2 var(--f-serif);
+    font-size: var(--fs-xl);
+    margin: 0 0 0.75rem;
   }
   .progs h3 a {
-    color: var(--navy-ink);
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .progs li:hover h3 a {
+    color: var(--royal);
   }
   .progs p {
-    margin: 0;
-  }
-  .progs dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-    margin: 1.25rem 0;
-  }
-  .progs dt {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--ink-3);
-  }
-  .progs dd {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 650;
-    color: var(--ink);
+    margin: 0 0 0.6rem;
   }
   .progs .leads {
-    margin-top: auto;
-    color: var(--accent);
-    font-weight: 600;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+    margin: 0;
   }
-  .src {
-    margin: 0.75rem 0 0;
-    font-size: var(--fs-xs);
+  @media (min-width: 760px) {
+    .progs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .story {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .story-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .story h2 {
+    font-size: var(--fs-2xl);
+  }
+  .story p {
+    color: var(--ink-2);
+    max-width: 34rem;
+  }
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+  }
+
+  .spaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+  .spaces .photo {
+    aspect-ratio: 4 / 5;
+  }
+  .spaces h3 {
+    margin: 1rem 0 0.25rem;
+    font-size: var(--fs-lg);
+  }
+  .spaces p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 960px) {
+    .spaces {
+      grid-template-columns: 1fr 1fr;
+    }
+    .spaces .photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .recog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2rem 2.5rem;
+  }
+  .recog li {
+    padding: 0.25rem 0;
+  }
+  .recog-who {
+    margin: 0 0 0.5rem;
+    font-size: var(--fs-sm);
     color: var(--ink-3);
   }
-  td {
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
+  .recog-ref {
+    margin: 0 0 0.75rem;
+    font: 650 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)/1 var(--f-display);
+    letter-spacing: -0.02em;
+    color: var(--royal);
   }
+  .recog a {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
   .faq-lead {
     display: grid;
     gap: 3rem clamp(2rem, 5vw, 4rem);
   }
   .faq-lead h2 {
     margin-bottom: 1.5rem;
+    font-size: var(--fs-2xl);
   }
   @media (min-width: 1000px) {
     .faq-lead {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    }
-  }
-  .more {
-    margin: 1.25rem 0 0;
-  }
-  @media (min-width: 760px) {
-    .progs {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

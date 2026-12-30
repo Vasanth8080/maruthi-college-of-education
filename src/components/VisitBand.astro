@@ -1,5 +1,5 @@
 ---
-/** Closing band of an institution page: come and see it, with the enquiry in gold. */
+/** Closing band: a full-width photo of the college under royal blue. */
 import { admissionContact, institutionFromPath } from '../data/site';
 interface Props {
   title: string;
@@ -15,58 +15,57 @@ const { title, text, enquireHref, visitHref, photo, pos = '50% 50%' } = Astro.pr
 const phone = admissionContact(institutionFromPath(enquireHref));
 ---
 
-<section class="container visit" aria-labelledby="visit-h">
-  <div class="visit-stage on-dark">
-    <div>
-      <h2 id="visit-h">{title}</h2>
-      <p>{text}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
-        <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-        <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Admissions: {phone.display}</a>
-      </div>
+<section class="visit on-dark" aria-labelledby="visit-h">
+  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />
+  <div class="container visit-copy">
+    <h2 id="visit-h">{title}</h2>
+    <p>{text}</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
+      <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
+      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
     </div>
-    <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />
   </div>
 </section>
 
 <style>
+  /* A full-width photograph of the college, with the closing words on royal blue over it. */
   .visit {
-    padding-block: clamp(3rem, 6vw, 5rem);
-  }
-  .visit-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 2rem;
-    align-items: center;
-    padding: clamp(1.75rem, 4.5vw, 3.5rem);
-    border-radius: var(--r-lg);
-    background: radial-gradient(120% 120% at 0% 100%, var(--lc-ink-2) 0%, var(--lc-ink) 55%, var(--lc-ink-3) 100%);
-    color: #fff;
-  }
-  h2 {
-    color: #fff;
-    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-    line-height: 1.1;
-    margin: 0 0 0.9rem;
-  }
-  p {
-    color: var(--lc-text);
-    margin: 0 0 1.5rem;
-    max-width: 32rem;
+    position: relative;
+    isolation: isolate;
+    background: var(--royal-deep);
+    color: var(--on-royal-2);
+    padding-block: clamp(5rem, 3rem + 10vw, 11rem);
+    overflow: hidden;
   }
   img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--r);
   }
-  @media (max-width: 860px) {
-    .visit-stage {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    img {
-      aspect-ratio: 16 / 10;
+  .visit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(17 26 85 / 0.94) 0%, rgb(17 26 85 / 0.82) 42%, rgb(17 26 85 / 0.25) 100%);
+  }
+  .visit-copy > * {
+    max-width: 34rem;
+  }
+  h2 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    margin: 0 0 1rem;
+  }
+  p {
+    margin: 0 0 2rem;
+  }
+  @media (max-width: 760px) {
+    .visit::before {
+      background: rgb(17 26 85 / 0.86);
     }
   }
   @media (max-width: 560px) {

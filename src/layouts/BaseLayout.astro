@@ -6,7 +6,6 @@ import BottomBar from '../components/BottomBar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site } from '../data/site';
 import { ogImage, ogImageAlt } from '../data/media';
-import PaletteSwitcher from '../components/PaletteSwitcher.astro';
 
 interface Props {
   title: string;
@@ -35,11 +34,6 @@ const {
 const fullTitle =
   seoTitle ?? (title === site.name || title === 'Home' ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
 
-const gated = process.env.VERCEL_ENV === 'production';
-const paletteBoot =
-  "(function(){try{var G=" +
-  (gated ? 'true' : 'false') +
-  ",ls=localStorage,u=new URLSearchParams(location.search),ok=['forest','matcha','lagoon','olive','slate','navy'];var t=u.get('try');if(t==='1')ls.setItem('maruthi-try','1');if(t==='0'){ls.removeItem('maruthi-try');ls.removeItem('maruthi-palette');}if(G&&ls.getItem('maruthi-try')!=='1')return;document.documentElement.classList.add('pal-on');var q=u.get('palette');if(q&&ok.indexOf(q)>-1)ls.setItem('maruthi-palette',q);var p=ls.getItem('maruthi-palette');if(p&&p!=='forest'&&ok.indexOf(p)>-1)document.documentElement.setAttribute('data-palette',p);}catch(e){}})();";
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
@@ -48,13 +42,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <script is:inline set:html={paletteBoot} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#123123" />
+    <meta name="theme-color" content="#fbfbf8" />
     <link rel="icon" href="/images/logos/education-200.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/logos/education-200.png" />
     <meta property="og:type" content="website" />
@@ -80,7 +73,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
       <slot />
     </main>
     <Footer />
-    <PaletteSwitcher />
     <BottomBar eligibilityHref={eligibilityHref} admissionsHref="/admissions/" />
     <script>
       const io = new IntersectionObserver(

@@ -36,7 +36,7 @@ export const educationProgrammes: Programme[] = [
     entryLevel: "Bachelor's or Master's degree",
     intake: { value: 100, status: 'VERIFIED', source: 'NCTE order No. F.SRO/NCTE/B.Ed/2006-2007/8656 & APS04476' },
     approvalStatus: {
-      value: 'NCTE Recognised (APS04476) · Affiliated to TNTEU, Chennai',
+      value: 'NCTE Recognised (APS04476), affiliated to TNTEU, Chennai',
       status: 'VERIFIED',
       source: 'maruthicollegeedu.org & NCTE order listing',
     },
@@ -53,7 +53,7 @@ export const educationProgrammes: Programme[] = [
     entryLevel: 'B.Ed (or equivalent)',
     intake: { value: 50, status: 'VERIFIED', source: 'NCTE order SRCAPP3552 (29 Nov 2021)' },
     approvalStatus: {
-      value: 'NCTE Recognised (SRCAPP3552) · Affiliated to TNTEU, Chennai',
+      value: 'NCTE Recognised (SRCAPP3552), affiliated to TNTEU, Chennai',
       status: 'VERIFIED',
       source: 'maruthicollegeedu.org & NCTE order listing',
     },

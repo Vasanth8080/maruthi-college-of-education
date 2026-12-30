@@ -52,9 +52,9 @@ const grouped = categories
       </table>
     </div>
     <p class="fine">
-      <a href={educationRecognition.bed.continuationPdf}>B.Ed continuation order (PDF)</a> ·
-      <a href={educationRecognition.med.continuationPdf}>M.Ed continuation order (PDF)</a> ·
-      <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE Southern Regional Committee list, Tamil Nadu</a>
+      Sources: the <a href={educationRecognition.bed.continuationPdf}>B.Ed continuation order (PDF)</a>, the
+      <a href={educationRecognition.med.continuationPdf}>M.Ed continuation order (PDF)</a> and the
+      <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE Southern Regional Committee list for Tamil Nadu</a>.
     </p>
     <NeedNotes ids={['edu-ncte-med']} />
   </Section>
@@ -68,7 +68,7 @@ const grouped = categories
             {g.docs.map((d) => (
               <li>
                 <a href={d.href}>{d.title}</a>
-                <span>{d.period} · {d.format}</span>
+                <span>{d.period}, {d.format}</span>
               </li>
             ))}
           </ul>

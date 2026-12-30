@@ -16,7 +16,7 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
   crumbs={[{ label: 'NAAC & Quality' }]}
 >
   <PageHero
-    title="Accreditation and *quality*"
+    title="Accreditation and quality"
     lede={`The National Assessment and Accreditation Council (NAAC) accredited Maruthi College of Education with ‘B’ Grade in ${recognitionSummary.naacYear}. The college works to a published Quality Policy and to the norms of NCTE and TNTEU.`}
     primary={{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/' }}
     image={photos.eduBuilding.src}
@@ -54,7 +54,7 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
 
   <Section variant="alt" title="Approval and affiliation records">
     <ul class="doc-list">
-      {affiliation.map((d) => <li><a href={d.href}>{d.title}</a> <span>{d.period} · {d.format}</span></li>)}
+      {affiliation.map((d) => <li><a href={d.href}>{d.title}</a> <span>{d.period}, {d.format}</span></li>)}
     </ul>
     <p style="margin-top:1rem"><a class="link-arrow" href="/mandatory-disclosures/#documents">All published documents</a></p>
   </Section>

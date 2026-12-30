@@ -11,7 +11,7 @@ export const recognitionSummary = {
   ncteInitialDate: '24/10/2006',
   bedCode: 'APS04476',
   bedIntake: '100 seats',
-  bedContinuation: '29 Nov 2021 · 1 Nov 2023',
+  bedContinuation: '29 Nov 2021 and 1 Nov 2023',
   medCode: 'SRCAPP3552',
   medIntake: '50 seats',
   medContinuation: '29 Nov 2021',
@@ -162,19 +162,19 @@ export const statutoryCommittees = [
     name: 'Anti-Ragging Committee & Squad',
     purpose:
       'Maintains a ragging-free campus in accordance with UGC / NCTE / Tamil Nadu Prohibition of Ragging regulations. Monitors common areas, buses, and hostels.',
-    contact: 'Principal’s Office · +91 97511 33133 · maruthi.coe@gmail.com',
+    contact: 'Principal’s Office, +91 97511 33133, maruthi.coe@gmail.com',
   },
   {
     name: 'Student Grievance Redressal Cell',
     purpose:
       'Receives and resolves academic, administrative, or campus-life concerns from student-teachers. Physical complaint boxes are maintained on campus alongside direct office access.',
-    contact: 'Principal & Grievance Cell · +91 97511 33133 · admin@maruthicollegeedu.org',
+    contact: 'Principal & Grievance Cell, +91 97511 33133, admin@maruthicollegeedu.org',
   },
   {
     name: 'Internal Complaints Committee (ICC)',
     purpose:
       'Constituted under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 to ensure a safe, respectful environment for women students and staff.',
-    contact: 'College Office · +91 97511 33133 · maruthi.coe@gmail.com',
+    contact: 'College Office, +91 97511 33133, maruthi.coe@gmail.com',
   },
 ];
 
