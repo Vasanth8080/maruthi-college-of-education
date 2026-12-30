@@ -35,7 +35,7 @@ const fullTitle =
   seoTitle ?? (title === site.name || title === 'Home' ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
 import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 ---
 
