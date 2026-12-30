@@ -840,9 +840,9 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     flex-direction: column;
     padding: 1.75rem 1.5rem 1.5rem;
     border: 2px solid var(--royal);
+    border-top: 8px solid var(--sky);
     border-radius: var(--r-lg);
     background: var(--surface);
-    box-shadow: inset 0 6px 0 var(--sky);
   }
   .seal-auth {
     margin: 0.25rem 0 0.35rem;
@@ -880,7 +880,18 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     overflow: hidden;
     background: var(--royal-deep);
     color: var(--on-royal-2);
-    padding-block: calc(clamp(5rem, 3rem + 8vw, 9rem) + 22px) clamp(5rem, 3rem + 8vw, 9rem);
+    padding-block: calc(clamp(5rem, 3rem + 8vw, 9rem) + 22px);
+  }
+  .closing::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
   }
   .closing-photo {
     position: absolute;
