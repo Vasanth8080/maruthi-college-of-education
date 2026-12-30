@@ -48,10 +48,10 @@ const spaces = [
 ];
 
 const register = [
-  { what: 'B.Ed', who: 'NCTE recognition', ref: educationRecognition.bed.reference, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf },
-  { what: 'M.Ed', who: 'NCTE recognition', ref: educationRecognition.med.reference, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf },
-  { what: 'Both', who: 'Affiliation', ref: 'TNTEU', detail: 'Tamil Nadu Teachers Education University, Chennai', href: '/mandatory-disclosures/' },
-  { what: 'College', who: 'NAAC accreditation', ref: `${recognitionSummary.naacGrade}`, detail: `Awarded in ${recognitionSummary.naacYear}`, href: '/naac/' },
+  { what: 'B.Ed', who: 'B.Ed, recognised by NCTE', ref: educationRecognition.bed.reference, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf },
+  { what: 'M.Ed', who: 'M.Ed, recognised by NCTE', ref: educationRecognition.med.reference, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf },
+  { what: 'Both', who: 'Affiliated to', ref: 'TNTEU', detail: 'Tamil Nadu Teachers Education University, Chennai', href: '/mandatory-disclosures/' },
+  { what: 'College', who: 'Accredited by NAAC', ref: `${recognitionSummary.naacGrade}`, detail: `Awarded in ${recognitionSummary.naacYear}`, href: '/naac/' },
 ];
 
 const faqs = marketingEducationFaqs.flatMap((f) => {
@@ -134,7 +134,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         {educationProgrammes.map((p) => (
           <li>
             <div class="photo prog-photo">
-              <img src={p.id === 'bed' ? photos.eduTeaching.src : photos.eduSeminarHall.src} alt="" loading="lazy" decoding="async" />
+              <img src={p.id === 'bed' ? photos.eduTeaching.src : '/images/news/coe/refresher-2024-groups.webp'} alt="" loading="lazy" decoding="async" />
             </div>
             <div class="prog-body">
               <p class="seats">{v(p.intake)} seats a year</p>
@@ -187,7 +187,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <ul class="recog">
         {register.map((r) => (
           <li>
-            <p class="recog-who">{r.who}, {r.what}</p>
+            <p class="recog-who">{r.who}</p>
             <p class="recog-ref">{r.ref}</p>
             <a href={r.href}>{r.detail}</a>
           </li>
