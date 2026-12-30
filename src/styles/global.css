@@ -1,4 +1,4 @@
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
 @import '@fontsource-variable/lexend';
 
 /*
@@ -464,6 +464,7 @@ p {
 
 /* Tables */
 .table-wrap {
+  overflow: hidden;
   overflow-x: auto;
   border: 1px solid var(--rule);
   border-radius: var(--r);
@@ -490,7 +491,7 @@ th {
 thead th {
   background: var(--paper-2);
 }
-tr:last-child td {
+tr:last-child :is(th, td) {
   border-bottom: 0;
 }
 
@@ -712,4 +713,17 @@ em.acc {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Web Interface Guidelines: no double-tap zoom delay on controls, and a
+   tap highlight in the site's own colour rather than the browser's grey. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(31 47 143 / 0.12);
 }

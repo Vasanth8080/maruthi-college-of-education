@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
 import EditorialList from '../components/EditorialList.astro';
-import VisitBand from '../components/VisitBand.astro';
 import MarksChecker from '../components/MarksChecker.astro';
 import { educationProgrammes, educationRecognition } from '../data/programmes';
 import { bedGuide } from '../data/bedGuide';
@@ -11,8 +10,9 @@ import { photos } from '../data/media';
 import { marketingEducationFaqs, faqJsonLd } from '../data/collegeFaqs';
 import { recognitionSummary } from '../data/disclosures';
 import { v } from '../lib/verify';
-import { site, whatsappUrl } from '../data/site';
+import { whatsappUrl, admissionContact } from '../data/site';
 
+const phone = admissionContact('college-of-education');
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi College of Education. When can I come?');
 
 const extra: Record<string, { forWhom: string; leads: string }> = {
@@ -26,12 +26,6 @@ const extra: Record<string, { forWhom: string; leads: string }> = {
   },
 };
 
-const facts = [
-  { n: '2007', label: 'Training teachers since' },
-  { n: '100', label: 'B.Ed seats a year' },
-  { n: '50', label: 'M.Ed seats a year' },
-  { n: '20+', label: 'Weeks teaching in schools' },
-];
 
 const path = [
   { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
@@ -48,10 +42,10 @@ const spaces = [
 ];
 
 const register = [
-  { what: 'B.Ed', who: 'B.Ed, recognised by NCTE', ref: educationRecognition.bed.reference, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf },
-  { what: 'M.Ed', who: 'M.Ed, recognised by NCTE', ref: educationRecognition.med.reference, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf },
-  { what: 'Both', who: 'Affiliated to', ref: 'TNTEU', detail: 'Tamil Nadu Teachers Education University, Chennai', href: '/mandatory-disclosures/' },
-  { what: 'College', who: 'Accredited by NAAC', ref: `${recognitionSummary.naacGrade}`, detail: `Awarded in ${recognitionSummary.naacYear}`, href: '/naac/' },
+  { auth: 'NCTE', what: 'B.Ed recognised', code: `Code ${educationRecognition.bed.reference}`, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf, link: 'View the order' },
+  { auth: 'NCTE', what: 'M.Ed recognised', code: `Code ${educationRecognition.med.reference}`, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf, link: 'View the order' },
+  { auth: 'TNTEU', what: 'Affiliated university', code: 'Tamil Nadu Teachers Education University, Chennai', detail: '', href: '/mandatory-disclosures/', link: 'Disclosures' },
+  { auth: 'NAAC', what: `${recognitionSummary.naacGrade}`, code: `Awarded in ${recognitionSummary.naacYear}`, detail: '', href: '/naac/', link: 'NAAC details' },
 ];
 
 const faqs = marketingEducationFaqs.flatMap((f) => {
@@ -66,30 +60,32 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with at least 20 weeks of teaching practice in schools, and M.Ed, near Attur, Salem."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
-  <section class="hero on-dark" aria-labelledby="hero-h">
-    <div class="hero-photo">
-      <img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} fetchpriority="high" decoding="async" />
-    </div>
-    <div class="container hero-copy">
-      <h1 id="hero-h">Become the teacher students remember</h1>
-      <p class="hero-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step. Recognised by NCTE and affiliated to TNTEU, Chennai.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
-        <a class="hero-link" href="/admissions/#enquire">Admission enquiry</a>
+  <section class="cover" aria-labelledby="hero-h">
+    <div class="cover-panel on-dark">
+      <h1 id="hero-h" class="cover-title"><span>Ready</span> <span>to teach</span></h1>
+      <img
+        class="cover-people"
+        src="/images/education/student-teachers-cut-1048.webp"
+        srcset="/images/education/student-teachers-cut-560.webp 560w, /images/education/student-teachers-cut-900.webp 900w, /images/education/student-teachers-cut-1048.webp 1048w"
+        sizes="(max-width: 760px) 92vw, 46vw"
+        width="1048"
+        height="1008"
+        alt="Three student-teachers of the college in the royal and sky-blue uniform saree, giving a thumbs up"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="cover-copy">
+        <p class="cover-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step.</p>
+        <div class="cover-actions">
+          <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
+          <a class="cover-link" href="/admissions/#enquire">Admission enquiry</a>
+        </div>
       </div>
+      <p class="cover-tag"><strong>100 B.Ed and 50 M.Ed seats</strong> Recognised by NCTE, affiliated to TNTEU, Chennai. Near Attur, Salem, since 2007.</p>
+      <div class="cover-border" aria-hidden="true"></div>
     </div>
   </section>
 
-  <div class="container">
-    <dl class="facts">
-      {facts.map((f) => (
-        <div>
-          <dt>{f.label}</dt>
-          <dd>{f.n}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
 
   <section class="section" id="practice" aria-labelledby="path-h">
     <div class="container">
@@ -112,7 +108,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
           </li>
         ))}
       </ol>
-      <p class="more"><a href="/teaching-practice/">How teaching practice works</a></p>
+      <p class="more"><a class="btn btn--secondary" href="/teaching-practice/">How teaching practice works</a></p>
     </div>
   </section>
 
@@ -129,18 +125,20 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 
   <section class="section" id="programmes" aria-labelledby="prog-h">
     <div class="container">
-      <div class="section-head"><h2 id="prog-h">Two programmes, both two years</h2></div>
+      <div class="section-head">
+        <h2 id="prog-h">Two programmes, both two years</h2>
+        <p>The Trust offers fee concessions for students who need them.</p>
+      </div>
       <ul class="progs">
         {educationProgrammes.map((p) => (
-          <li>
-            <div class="photo prog-photo">
-              <img src={p.id === 'bed' ? photos.eduTeaching.src : '/images/news/coe/refresher-2024-groups.webp'} alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="prog-body">
-              <p class="seats">{v(p.intake)} seats a year</p>
-              <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
-              <p>{extra[p.id].forWhom}</p>
-              <p class="leads">{extra[p.id].leads}</p>
+          <li class:list={['prog', `prog--${p.id}`, { 'on-dark': p.id === 'bed' }]}>
+            <p class="prog-seats"><span>{v(p.intake)}</span> seats a year</p>
+            <h3>{p.officialName}</h3>
+            <p class="prog-for">{extra[p.id].forWhom}</p>
+            <p class="prog-leads">{extra[p.id].leads}</p>
+            <div class="prog-actions">
+              <a class="btn btn--primary" href={p.url}>{p.id === 'bed' ? 'B.Ed details' : 'M.Ed details'}</a>
+              <a class="prog-link" href={p.id === 'bed' ? '#marks' : '/programmes/med/#eligibility'}>Check eligibility</a>
             </div>
           </li>
         ))}
@@ -148,7 +146,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="ennum-h">
+  <section class="section section--alt saree-top" aria-labelledby="ennum-h">
     <div class="container story">
       <div class="photo story-photo">
         <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
@@ -178,18 +176,17 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="rec-h">
+  <section class="section" aria-labelledby="rec-h">
     <div class="container">
-      <div class="section-head">
-        <h2 id="rec-h">Recognised and affiliated</h2>
-        <p>Founded in 2007 by Maruthi Educational Trust for student-teachers from rural Salem, with fee concessions for students who need them.</p>
-      </div>
-      <ul class="recog">
+      <div class="section-head"><h2 id="rec-h">Recognised and affiliated</h2></div>
+      <ul class="seals">
         {register.map((r) => (
           <li>
-            <p class="recog-who">{r.who}</p>
-            <p class="recog-ref">{r.ref}</p>
-            <a href={r.href}>{r.detail}</a>
+            <p class="seal-auth" translate="no">{r.auth}</p>
+            <p class="seal-what">{r.what}</p>
+            <p class="seal-code" translate="no">{r.code}</p>
+            {r.detail && <p class="seal-detail">{r.detail}</p>}
+            <a href={r.href}>{r.link}</a>
           </li>
         ))}
       </ul>
@@ -213,19 +210,26 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   <section class="section section--alt" aria-labelledby="news-h">
     <div class="container">
       <div class="section-head"><h2 id="news-h">News and events</h2></div>
-      <EditorialList institution="college-of-education" limit={4} showInstitution={false} layout="index" />
+      <EditorialList institution="college-of-education" limit={3} showInstitution={false} layout="index" />
       <p class="more"><a href="/news/">All news and events</a></p>
     </div>
   </section>
 
-  <VisitBand
-    title="Come and meet the faculty"
-    text={`Bring your mark sheets and we will go through them with you. ${site.officeHours}`}
-    enquireHref="/admissions/#enquire"
-    visitHref={visitUrl}
-    photo={photos.eduConvocation}
-    pos="50% 30%"
-  />
+  <section class="closing on-dark saree-top" aria-labelledby="close-h">
+    <div class="closing-photo" aria-hidden="true">
+      <img src={photos.eduConvocation.src} alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="container closing-copy">
+      <h2 id="close-h" class="closing-title">Your turn to teach</h2>
+      <p>Bring your mark sheets and we will go through them with you. Call the office to fix a time to visit.</p>
+      <div class="closing-actions">
+        <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
+        <a class="closing-link" href="/admissions/#enquire">Admission enquiry</a>
+        <a class="closing-link" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+        <a class="closing-link" href={visitUrl}>WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
@@ -244,118 +248,180 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 </script>
 
 <style>
-  /* Hero: the photo of the student-teachers fills the right of the screen; the words sit on royal blue. */
-  .hero {
+  /* Cover: the college's uniform is the page. Huge condensed type sits behind a cut-out photo of
+     three student-teachers, on a royal panel that ends in the saree's sky-blue border. */
+  .cover {
+    padding: clamp(0.5rem, 0.2rem + 1vw, 1rem) clamp(0.5rem, 0.2rem + 1vw, 1rem) 0;
+  }
+  .cover-panel {
     position: relative;
     isolation: isolate;
-    background: var(--royal-deep);
-    color: var(--on-royal-2);
     overflow: hidden;
+    border-radius: clamp(18px, 1rem + 1vw, 32px);
+    min-height: clamp(36rem, 30rem + 22vw, 52rem);
+    background:
+      radial-gradient(60% 55% at 50% 92%, rgb(34 169 223 / 0.55), rgb(34 169 223 / 0) 70%),
+      radial-gradient(90% 70% at 50% 110%, #2b49c4, rgb(43 73 196 / 0) 70%),
+      linear-gradient(180deg, var(--royal-deep) 0%, var(--royal) 100%);
+    color: var(--on-royal-2);
   }
-  .hero-photo {
-    position: absolute;
-    inset: 0 0 0 38%;
-    z-index: -1;
-  }
-  .hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 45% 30%;
-  }
-  .hero-photo::after {
+  /* A faint grain so the blue reads as cloth, not a flat fill. */
+  .cover-panel::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, var(--royal-deep) 0%, rgb(17 26 85 / 0.55) 30%, rgb(17 26 85 / 0) 60%);
+    z-index: -1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
   }
-  .hero-copy {
-    padding-block: clamp(4rem, 2rem + 9vw, 9.5rem) clamp(6rem, 4rem + 8vw, 11rem);
+  .cover-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: clamp(1.25rem, 0.5rem + 2.5vw, 2.75rem) clamp(1rem, 0.4rem + 2vw, 2.5rem) 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.22em;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    text-transform: uppercase;
+    font-size: clamp(4.4rem, -0.2rem + 13.6vw, 15.5rem);
+    line-height: 0.82;
+    letter-spacing: -0.035em;
+    color: #fff;
+    text-align: center;
+    max-width: none;
+    text-wrap: nowrap;
   }
-  .hero-copy > * {
-    max-width: 36rem;
+  .cover-title span {
+    white-space: nowrap;
   }
-  .hero h1 {
-    font-size: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-    max-width: 11ch;
+  .cover-people {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    height: 87%;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+    filter: drop-shadow(0 30px 40px rgb(10 16 60 / 0.45));
+  }
+  .cover-copy {
+    position: absolute;
+    z-index: 3;
+    left: clamp(1rem, 0.4rem + 2vw, 2.5rem);
+    bottom: clamp(2.75rem, 2rem + 3vw, 5rem);
+    max-width: min(19rem, 24vw);
+  }
+  .cover-lede {
     margin: 0 0 1.5rem;
-  }
-  .hero-lede {
+    color: #fff;
     font-size: var(--fs-lg);
-    line-height: 1.6;
-    margin: 0 0 2.25rem;
-    max-width: 32rem;
+    line-height: 1.5;
+  }
+  .cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
   }
   .btn--lg {
     min-height: 56px;
     padding-inline: 1.9rem;
     font-size: var(--fs-base);
   }
-  .hero-link {
+  .cover-link {
     color: #fff;
     font-weight: 600;
-    padding: 0.75rem 0.5rem;
+    padding: 0.75rem 0.25rem;
   }
-  .hero-link:hover {
-    color: var(--sky);
+  .cover-link:hover {
+    color: var(--sky-soft);
   }
-  @media (max-width: 860px) {
-    .hero-photo {
-      position: relative;
-      inset: auto;
-      height: min(70vw, 26rem);
-    }
-    .hero-photo::after {
-      background: linear-gradient(0deg, var(--royal-deep) 0%, rgb(17 26 85 / 0) 45%);
-    }
-    .hero-copy {
-      padding-block: 0.5rem 6rem;
-      margin-top: -2.5rem;
-    }
-  }
-
-  /* Four numbers on a white card that overlaps the hero. */
-  .facts {
-    position: relative;
-    z-index: 2;
-    margin: -3.5rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: var(--surface);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--rule);
-  }
-  .facts > div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.25rem;
-    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem) clamp(1rem, 0.6rem + 1.5vw, 2rem);
-  }
-  .facts > div + div {
-    border-left: 1px solid var(--rule);
-  }
-  .facts dd {
+  .cover-tag {
+    position: absolute;
+    z-index: 3;
+    right: clamp(1rem, 0.4rem + 2vw, 2.5rem);
+    bottom: clamp(2.75rem, 2rem + 3vw, 5rem);
+    max-width: 15rem;
     margin: 0;
-    font: 650 clamp(2rem, 1.4rem + 2.2vw, 3.25rem) / 1 var(--f-display);
-    letter-spacing: -0.04em;
-    color: var(--royal);
-  }
-  .facts dt {
+    padding: 1.1rem 1.2rem 1rem;
+    border-radius: 16px;
+    background: var(--royal-deep);
+    box-shadow: inset 0 5px 0 var(--sky), 0 18px 40px rgb(10 16 60 / 0.35);
+    color: var(--on-royal-2);
     font-size: var(--fs-sm);
-    color: var(--ink-3);
+    line-height: 1.45;
   }
-  @media (max-width: 700px) {
-    .facts {
-      grid-template-columns: 1fr 1fr;
+  .cover-tag strong {
+    display: block;
+    margin: 0.2rem 0 0.35rem;
+    color: #fff;
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-size: 1.35rem;
+    line-height: 1.05;
+  }
+  /* The sky-blue border woven along the edge of the uniform saree. */
+  .cover-border {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
+  }
+  @media (max-width: 980px) {
+    .cover-panel {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
-    .facts > div:nth-child(3) {
-      border-left: 0;
+    .cover-title {
+      flex-direction: column;
+      align-items: center;
+      font-size: clamp(5rem, 1rem + 19vw, 11rem);
+      line-height: 0.8;
     }
-    .facts > div:nth-child(n + 3) {
-      border-top: 1px solid var(--rule);
+    .cover-people {
+      position: relative;
+      left: auto;
+      translate: none;
+      align-self: center;
+      height: auto;
+      width: min(94%, 34rem);
+      margin-top: -0.4em;
+      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+      mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+      font-size: clamp(5rem, 1rem + 19vw, 11rem);
+    }
+    .cover-copy,
+    .cover-tag {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      max-width: none;
+    }
+    .cover-copy {
+      margin-top: -2rem;
+      padding: 0 clamp(1rem, 0.4rem + 2vw, 2.5rem);
+      z-index: 3;
+    }
+    .cover-tag {
+      margin: 1.5rem clamp(1rem, 0.4rem + 2vw, 2.5rem) 3.75rem;
+      align-self: flex-start;
     }
   }
 
@@ -433,10 +499,10 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   .is-filling .weeks span.on {
     animation: fill 220ms var(--ease) both;
-    animation-delay: calc(var(--w) * 55ms + 200ms);
+    animation-delay: calc(var(--w) * 28ms + 120ms);
   }
   .is-filling li:nth-child(3) .weeks span.on {
-    animation-delay: calc(var(--w) * 55ms + 520ms);
+    animation-delay: calc(var(--w) * 28ms + 300ms);
   }
   @keyframes fill {
     from { background: var(--paper-2); border-color: var(--rule); transform: scale(0.7); }
@@ -501,63 +567,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     }
   }
 
-  .progs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem;
-  }
-  .progs li {
-    position: relative;
-    display: grid;
-    border: 1px solid var(--rule);
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    background: var(--surface);
-    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
-  }
-  .progs li:hover {
-    border-color: var(--rule-2);
-    box-shadow: var(--shadow);
-  }
-  .prog-photo {
-    border-radius: 0;
-    aspect-ratio: 16 / 9;
-  }
-  .prog-body {
-    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
-  }
-  .seats {
-    margin: 0 0 0.5rem;
-    font-weight: 600;
-    color: var(--sky-ink);
-  }
-  .progs h3 {
-    font-size: var(--fs-xl);
-    margin: 0 0 0.75rem;
-  }
-  .progs h3 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .progs li:hover h3 a {
-    color: var(--royal);
-  }
-  .progs p {
-    margin: 0 0 0.6rem;
-  }
-  .progs .leads {
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-    margin: 0;
-  }
-  @media (min-width: 760px) {
-    .progs {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
   .story {
     display: grid;
     gap: 2rem clamp(2rem, 5vw, 5rem);
@@ -608,33 +617,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     }
   }
 
-  .recog {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 2rem 2.5rem;
-  }
-  .recog li {
-    padding: 0.25rem 0;
-  }
-  .recog-who {
-    margin: 0 0 0.5rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-  .recog-ref {
-    margin: 0 0 0.75rem;
-    font: 650 clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem)/1 var(--f-display);
-    letter-spacing: -0.02em;
-    color: var(--royal);
-  }
-  .recog a {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-
   .faq-lead {
     display: grid;
     gap: 3rem clamp(2rem, 5vw, 4rem);
@@ -647,5 +629,326 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     .faq-lead {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     }
+  }
+  /* The cover's condensed type carries through every heading on the page. */
+  h2,
+  .marks-copy h2,
+  .story h2,
+  .faq-lead h2 {
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  .story h2,
+  .faq-lead h2 {
+    font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem);
+  }
+
+  /* Big outlined step numbers, sitting on the line that joins them. */
+  .path::before {
+    top: clamp(2.1rem, 1.4rem + 2vw, 3.3rem);
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--rule-2);
+  }
+  .path-n {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
+    padding-right: 0.15em;
+    margin-bottom: 0.75rem;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(4.5rem, 2.8rem + 4.6vw, 8rem);
+    line-height: 0.82;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--royal);
+  }
+  .path li:last-child .path-n {
+    color: var(--royal);
+  }
+  .weeks {
+    max-width: 15rem;
+    gap: 5px;
+  }
+  @media (max-width: 960px) {
+    .path::before {
+      display: none;
+    }
+  }
+
+  /* The saree's border also edges the marks band. */
+  .marks-band {
+    position: relative;
+  }
+  .marks-band::before,
+  .marks-band::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
+  }
+  .marks-band::before {
+    top: 0;
+    transform: scaleY(-1);
+  }
+  .marks-band::after {
+    bottom: 0;
+  }
+  /* The saree border as the divider wherever a new chapter of the page starts. */
+  .saree-top {
+    position: relative;
+  }
+  .saree-top::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    transform: scaleY(-1);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
+  }
+  .saree-top {
+    padding-top: calc(clamp(3rem, 2rem + 4vw, 6rem) + 22px);
+  }
+
+  /* Programmes: two bold blocks in the two colours of the uniform. */
+  .progs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .prog {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    border-radius: var(--r-lg);
+    background: var(--sky);
+    color: var(--ink);
+  }
+  .prog--bed {
+    background:
+      radial-gradient(70% 80% at 100% 0%, rgb(34 169 223 / 0.35), rgb(34 169 223 / 0) 70%),
+      var(--royal);
+    color: var(--on-royal-2);
+  }
+  .prog-seats {
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  .prog-seats span {
+    display: block;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(5rem, 3.4rem + 5vw, 8.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    color: var(--royal-deep);
+  }
+  .prog--bed .prog-seats span {
+    color: #fff;
+  }
+  .prog h3 {
+    margin: 0 0 1rem;
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
+    line-height: 1;
+    color: inherit;
+  }
+  .prog--bed h3 {
+    color: #fff;
+  }
+  .prog-for {
+    margin: 0 0 0.6rem;
+    font-size: var(--fs-lg);
+    max-width: 30rem;
+  }
+  .prog-leads {
+    margin: 0 0 1.75rem;
+    font-size: var(--fs-sm);
+    max-width: 30rem;
+    opacity: 0.85;
+  }
+  .prog-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+  .prog--med .btn--primary {
+    --_bg: var(--royal-deep);
+    --_bd: var(--royal-deep);
+  }
+  .prog-link {
+    font-weight: 600;
+    color: inherit;
+    padding: 0.75rem 0.25rem;
+  }
+  .prog--bed .prog-link {
+    color: #fff;
+  }
+  @media (min-width: 760px) {
+    .progs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* One shared grade so phone photos sit together. */
+  .spaces img,
+  .story-photo img {
+    filter: saturate(0.85) contrast(1.06) brightness(1.02);
+  }
+
+  /* Recognition as four seals: the authority big, its code small. */
+  .seals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+  .seals li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem 1.5rem;
+    border: 2px solid var(--royal);
+    border-top: 8px solid var(--sky);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .seal-auth {
+    margin: 0.25rem 0 0.35rem;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(3rem, 2.2rem + 2.4vw, 4.5rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--royal);
+  }
+  .seal-what {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .seal-code,
+  .seal-detail {
+    margin: 0 0 0.25rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  .seals a {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+
+  /* Closing: the cover's voice again, over a royal duotone of convocation day. */
+  .closing {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--royal-deep);
+    color: var(--on-royal-2);
+    padding-block: calc(clamp(5rem, 3rem + 8vw, 9rem) + 22px);
+  }
+  .closing::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
+  }
+  .closing-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--royal);
+  }
+  .closing-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    filter: grayscale(1) contrast(1.1) blur(3px);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+  .closing-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--royal-deep) 10%, rgb(17 26 85 / 0.55) 60%, rgb(17 26 85 / 0.2));
+  }
+  .closing-title {
+    margin: 0 0 1.25rem;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    text-transform: uppercase;
+    font-size: clamp(3.75rem, 1.2rem + 9vw, 10rem);
+    line-height: 0.84;
+    letter-spacing: -0.03em;
+    color: #fff;
+    max-width: 9ch;
+  }
+  .closing p {
+    max-width: 30rem;
+    font-size: var(--fs-lg);
+    color: #fff;
+    margin: 0 0 2rem;
+  }
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+  .closing-link {
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 0;
+  }
+  .closing-link:hover,
+  .prog-link:hover {
+    color: var(--sky-soft);
+  }
+  .prog--med .prog-link:hover {
+    color: var(--royal-deep);
   }
 </style>

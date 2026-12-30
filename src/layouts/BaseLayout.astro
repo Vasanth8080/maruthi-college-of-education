@@ -35,6 +35,8 @@ const fullTitle =
   seoTitle ?? (title === site.name || title === 'Home' ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 ---
 
 <!doctype html>
@@ -47,7 +49,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#fbfbf8" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/images/logos/education-200.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/logos/education-200.png" />
     <meta property="og:type" content="website" />
