@@ -757,4 +757,83 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     }
   }
+  /* The cover's condensed type carries through every heading on the page. */
+  h2,
+  .marks-copy h2,
+  .story h2,
+  .faq-lead h2 {
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  .story h2,
+  .faq-lead h2 {
+    font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem);
+  }
+
+  /* Big outlined step numbers, sitting on the line that joins them. */
+  .path::before {
+    top: clamp(2.1rem, 1.4rem + 2vw, 3.3rem);
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--rule-2);
+  }
+  .path-n {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
+    padding-right: 0.15em;
+    margin-bottom: 0.75rem;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(4.5rem, 2.8rem + 4.6vw, 8rem);
+    line-height: 0.82;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--royal);
+  }
+  .path li:last-child .path-n {
+    color: var(--royal);
+  }
+  .weeks {
+    max-width: 15rem;
+    gap: 5px;
+  }
+  @media (max-width: 960px) {
+    .path::before {
+      display: none;
+    }
+  }
+
+  /* The saree's border also edges the marks band. */
+  .marks-band {
+    position: relative;
+  }
+  .marks-band::before,
+  .marks-band::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      var(--sky);
+  }
+  .marks-band::before {
+    top: 0;
+    transform: scaleY(-1);
+  }
+  .marks-band::after {
+    bottom: 0;
+  }
 </style>
