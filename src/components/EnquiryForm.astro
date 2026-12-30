@@ -44,11 +44,11 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
       <div class="quick">
         {quals.map((q) => <button type="button" class="chip" data-fill={q}>{q}</button>)}
       </div>
-      <input id="enq-qual" name="qualification" placeholder="e.g. B.Sc. Mathematics (68%), B.Ed." />
+      <input id="enq-qual" name="qualification" autocomplete="off" placeholder="e.g. B.Sc. Mathematics (68%)…" />
     </div>
     <div class="field">
       <label for="enq-msg">Your question <span class="opt">(optional)</span></label>
-      <textarea id="enq-msg" name="message" rows="3" placeholder="Ask about subject eligibility, fees, hostel or college bus routes"></textarea>
+      <textarea id="enq-msg" name="message" rows="3" autocomplete="off" placeholder="Ask about subject eligibility, fees, hostel or college bus routes…"></textarea>
     </div>
   </div>
 
@@ -133,9 +133,9 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
   input:focus,
   select:focus,
   textarea:focus {
-    outline: none;
+    outline: 3px solid var(--sky-mark);
+    outline-offset: 2px;
     border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgb(var(--frame-rgb) / 0.18);
     background: var(--surface);
   }
   [aria-invalid='true'] {

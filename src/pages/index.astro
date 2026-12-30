@@ -188,7 +188,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         {register.map((r) => (
           <li>
             <p class="recog-who">{r.who}</p>
-            <p class="recog-ref">{r.ref}</p>
+            <p class="recog-ref" translate="no">{r.ref}</p>
             <a href={r.href}>{r.detail}</a>
           </li>
         ))}
@@ -339,6 +339,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   .facts dd {
     margin: 0;
+    font-variant-numeric: tabular-nums;
     font: 650 clamp(2rem, 1.4rem + 2.2vw, 3.25rem) / 1 var(--f-display);
     letter-spacing: -0.04em;
     color: var(--royal);

@@ -713,3 +713,16 @@ em.acc {
   height: 100%;
   object-fit: cover;
 }
+
+/* Web Interface Guidelines: no double-tap zoom delay on controls, and a
+   tap highlight in the site's own colour rather than the browser's grey. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(31 47 143 / 0.12);
+}
