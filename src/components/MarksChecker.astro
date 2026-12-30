@@ -73,7 +73,7 @@ const rows = bedGuide.marks.map((m) => ({ community: m.community, min: Number.pa
         return;
       }
       if (v >= r.min) {
-        out.innerHTML = `<p class="yes">${tick}<span><strong>${fmt(v)}% meets the ${r.min}% minimum for ${r.community}.</strong> Next, check that your degree subject is one you can teach. <a href="/programmes/bed/#subjects">Subjects and degrees</a></span></p>`;
+        out.innerHTML = `<p class="yes">${tick}<span><strong>${fmt(v)}% meets the ${r.min}% minimum for ${r.community}.</strong> Next, check that your degree subject is one you can teach. <a href="/programmes/bed/#subjects">Subjects and degrees</a></span></p><p class="next"><a class="btn btn--primary" href="/admissions/#enquire">Send an admission enquiry</a></p>`;
       } else {
         const gap = Math.round((r.min - v) * 100) / 100;
         out.innerHTML = `<p class="no">${ring}<span><strong>${fmt(v)}% is ${gap} points below the ${r.min}% minimum for ${r.community}.</strong> Marks are not rounded up. A relevant master’s degree or a B.E./B.Tech has its own rules, so ask us about those routes. <a href="/admissions/#enquire">Ask the admissions office</a></span></p>`;
@@ -229,6 +229,18 @@ const rows = bedGuide.marks.map((m) => ({ community: m.community, min: Number.pa
   }
   .mc-table :is(th, td) {
     padding: 0.65rem 0.8rem;
+  }
+  .mc-table th[scope='row'] {
+    width: 70%;
+  }
+  .mc-answer :global(.next) {
+    margin: 1rem 0 0;
+    display: block;
+  }
+  .mc-answer :global(.next a) {
+    display: inline-flex;
+    color: #fff;
+    text-decoration: none;
   }
   td {
     font-weight: 600;

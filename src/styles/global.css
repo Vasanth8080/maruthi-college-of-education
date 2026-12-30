@@ -464,6 +464,7 @@ p {
 
 /* Tables */
 .table-wrap {
+  overflow: hidden;
   overflow-x: auto;
   border: 1px solid var(--rule);
   border-radius: var(--r);
@@ -490,7 +491,7 @@ th {
 thead th {
   background: var(--paper-2);
 }
-tr:last-child td {
+tr:last-child :is(th, td) {
   border-bottom: 0;
 }
 
