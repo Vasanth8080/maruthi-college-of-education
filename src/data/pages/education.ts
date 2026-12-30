@@ -20,7 +20,7 @@ export const educationPages: PageContent[] = [
   {
     path: '/teaching-practice/',
     title: 'Teaching Practice',
-    description: 'How student-teachers learn to teach in the two-year B.Ed at Maruthi College of Education: lesson planning, practice teaching and a school internship of at least 20 weeks.',
+    description: 'How student-teachers learn to teach in the two-year B.Ed at Maruthi College of Education: lesson planning, practice teaching and at least 20 weeks in schools.',
     heading: 'Learning to teach, in real classrooms',
     lede: 'The two-year B.Ed includes a school internship of at least 20 weeks. You plan lessons, teach real students and improve with feedback from your teachers.',
     photo: photos.eduNas,
@@ -214,7 +214,7 @@ export const educationPages: PageContent[] = [
   {
     path: '/facilities/',
     title: 'Facilities',
-    description: 'Labs and learning spaces at Maruthi College of Education: computer and language labs, science and psychology labs, ICT resource centre, library, seminar hall and sports courts.',
+    description: 'Labs and learning spaces at Maruthi College of Education: language, science and psychology labs, ICT centre, library, seminar hall and sports courts.',
     heading: 'Spaces for learning to teach',
     lede: 'Student-teachers practise speaking, planning and teaching in the college’s classrooms and labs, including computer and language labs where 20 students work at a time.',
     photo: photos.eduLibrary,
@@ -291,7 +291,7 @@ export const educationPages: PageContent[] = [
   {
     path: '/faculty/',
     title: 'Faculty',
-    description: 'Faculty of Maruthi College of Education.',
+    description: 'The teachers of the B.Ed and M.Ed at Maruthi College of Education near Attur, Salem, and how to get the current faculty list.',
     heading: 'Who will teach you',
     lede: 'Ask the college office for the current faculty list with qualifications, or meet the teachers when you visit.',
     photo: photos.eduSeminarHall,
