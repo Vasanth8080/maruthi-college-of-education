@@ -31,8 +31,16 @@ const {
   crumbsInHero = false,
 } = Astro.props;
 
+// Keep titles near 60 characters so search results show them whole:
+// long titles (mostly news) drop the college name, which Google shows anyway.
+const withName = `${title} | ${site.name}`;
 const fullTitle =
-  seoTitle ?? (title === site.name || title === 'Home' ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
+  seoTitle ??
+  (title === site.name || title === 'Home'
+    ? `${site.name} — Attur, Salem`
+    : withName.length <= 62
+      ? withName
+      : title);
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
@@ -52,8 +60,9 @@ import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/images/logos/education-200.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/images/logos/education-200.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/images/logos/education-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
