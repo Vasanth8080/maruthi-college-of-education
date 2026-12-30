@@ -67,7 +67,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
   <section class="cover" aria-labelledby="hero-h">
-    <div class="cover-panel">
+    <div class="cover-panel on-dark">
       <h1 id="hero-h" class="cover-title"><span>Ready</span> <span>to teach</span></h1>
       <img
         class="cover-people"
@@ -314,7 +314,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     left: 50%;
     bottom: 0;
     translate: -50% 0;
-    height: 80%;
+    height: 87%;
     width: auto;
     max-width: none;
     pointer-events: none;
@@ -401,6 +401,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       height: auto;
       width: min(94%, 34rem);
       margin-top: -0.55em;
+      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+      mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
       font-size: clamp(5rem, 1rem + 19vw, 11rem);
     }
     .cover-copy,
@@ -415,14 +417,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       margin-top: -2rem;
       padding: 0 clamp(1rem, 0.4rem + 2vw, 2.5rem);
       z-index: 3;
-    }
-    .cover-copy::before {
-      content: '';
-      position: absolute;
-      inset: -4rem 0 auto;
-      height: 5rem;
-      background: linear-gradient(0deg, #233aa8, rgb(35 58 168 / 0));
-      z-index: -1;
     }
     .cover-tag {
       margin: 1.5rem clamp(1rem, 0.4rem + 2vw, 2.5rem) 3.75rem;
