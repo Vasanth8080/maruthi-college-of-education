@@ -25,7 +25,7 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
       {
         programmes.map((p) => (
           <label class="inst">
-            <input type="radio" name="programme" value={p.name} required />
+            <input type="radio" name="programme" value={p.name} data-programme-id={p.id} required />
             <span class="inst-card">
               <span class="inst-name">{p.name}</span>
               <span class="inst-note">{p.note}</span>
@@ -442,6 +442,13 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
       window.open(url, '_blank', 'noopener');
     });
 
+    // A programme-specific link can preselect the visitor’s course, while allowing them to change it.
+    const requested = new URLSearchParams(window.location.search).get('programme');
+    const selected = [...form.querySelectorAll<HTMLInputElement>('input[name=programme]')].find(r => r.dataset.programmeId === requested);
+    if (selected) {
+      selected.checked = true;
+      selected.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     show(step, false);
   });
 </script>

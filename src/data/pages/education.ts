@@ -10,6 +10,7 @@
  */
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
+import { site } from '../site';
 import { photos } from '../media';
 
 const inst = 'college-of-education' as const;
@@ -71,6 +72,21 @@ export const educationPages: PageContent[] = [
         ],
         photo: photos.eduEnnum,
         link: { label: 'Read about the Ennum Ezhuthum work', href: '/news/coe-ennum-ezhuthum-2024/' },
+      },
+      {
+        kind: 'split',
+        id: 'classroom-activities',
+        title: 'Learning to teach with an abacus',
+        paras: ['On 14 February 2025, B.Ed and M.Ed students took part in a one-day abacus training programme in the college seminar hall. The abacus offers a way for young children to see and move numbers as they learn.'],
+        photo: photos.eduAbacus,
+        link: { label: 'Read about the February 2025 programme', href: '/news/coe-abacus-training-2025/' },
+      },
+      {
+        kind: 'split',
+        title: 'Learning through activities',
+        paras: ['On 24 February 2024, B.Ed and M.Ed students worked in groups in the college seminar hall, including making models from old newspapers. These documented sessions show how students explored activity-based learning.'],
+        photo: photos.eduActivityModels,
+        link: { label: 'Read about the February 2024 activities', href: '/news/coe-brain-based-activities-2024/' },
       },
       {
         kind: 'cards',
@@ -194,6 +210,13 @@ export const educationPages: PageContent[] = [
         needs: ['edu-outcomes'],
       },
       {
+        kind: 'split',
+        title: 'Graduates at the 2026 convocation',
+        paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. This is a record of degree awards, not a report of employment or recruitment outcomes.'],
+        photo: photos.eduConvocation,
+        link: { label: 'Read the dated convocation story', href: '/news/coe-ninth-convocation-2026/' },
+      },
+      {
         kind: 'prose',
         title: 'About the Teacher Eligibility Test',
         paras: [
@@ -235,7 +258,7 @@ export const educationPages: PageContent[] = [
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
           { title: 'Sports', text: 'Courts for volleyball, football, basketball, kabaddi, handball and ball badminton.' },
-          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages.' },
+          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. Call the transport office on '+site.transportPhone.display+' to check routes and timings.' },
         ],
         needs: ['edu-facilities'],
       },
