@@ -52,15 +52,18 @@ const fees = publishedDocuments.find((d) => d.category === 'Finance & Fees' && d
         {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
       </ol>
       <div class="card">
-        <h3>Documents to bring</h3>
+        <h3>Documents to bring for office verification</h3>
+        <p class="body">Keep these ready for the formal admission process. Do not send identity documents or certificates through a general WhatsApp enquiry.</p>
         <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
         <h3 class="sub-h">Fees</h3>
-        <p class="body">Ask the office for the current B.Ed and M.Ed fees in writing when you call or visit.{fees && <> The last fee sheet published by the college is for {fees.period}: <a href={fees.href}>{fees.title} ({fees.format})</a>.</>}</p>
+        <p class="body">Ask the office for the current B.Ed or M.Ed fee breakdown in writing when you call or visit, including university or examination charges and any applicable hostel or transport charges.{fees && <> The last fee sheet published by the college is for {fees.period}: <a href={fees.href}>{fees.title} ({fees.format})</a>.</>}</p>
         <NeedNotes ids={['edu-fees']} />
         <h3 class="sub-h">Scholarships and concessions</h3>
-        <p class="body">Maruthi Educational Trust gives tuition fee concessions to students who need them, scholarships for talented students and cash awards for toppers. If fees are a worry, tell the office; concessions are considered case by case.</p>
+        <p class="body">If fees are a concern, tell the admissions office. Maruthi Educational Trust considers fee concessions case by case. Ask about available financial support, its eligibility criteria and required documents.</p>
         <h3 class="sub-h">Hostel</h3>
-        <p class="body">{hostelFor('college-of-education')} {hostel.separate} <a href={hostel.href}>Hostel arrangements on the Maruthi Institutions site</a>.</p>
+        <p class="body">{hostelFor('college-of-education')} {hostel.separate} <a href={hostel.href}>Hostel arrangements on the Maruthi Institutions site</a>. Ask the office for current room availability and fees.</p>
+        <h3 class="sub-h">College bus</h3>
+        <p class="body">Call transport on <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a> to check your route and timings. Ask the admissions office for the current transport fee.</p>
       </div>
     </div>
   </Section>

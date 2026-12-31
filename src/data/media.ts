@@ -33,6 +33,8 @@ export const photos = {
   eduTeaching: p('education/teaching.webp', 'Student-teacher conducting a classroom session'),
 
   eduEnnum: p('news/coe/ennum-2024-certificates.webp', 'Student-teachers with their Ennum Ezhuthum certificates, September 2024'),
+  eduAbacus: p('news/coe/abacus-2025-demo.webp', 'A trainer demonstrating an abacus in the seminar hall, February 2025'),
+  eduActivityModels: p('news/coe/refresher-2024-paper.webp', 'Student-teachers with models they made from newspaper, February 2024'),
   eduNas: p('news/coe/nas-2024-training.webp', 'Student-teachers at survey training given by DIET faculty, November 2024'),
   eduPongal: p('news/coe/pongal-2024-courtyard.webp', 'Student-teachers and staff celebrating Pongal in the college courtyard'),
   eduTour: p('news/coe/ooty-2024.webp', 'Student-teachers on an educational tour to Ooty, April 2024'),
