@@ -51,7 +51,7 @@ const phone = admissionContact(institutionFromPath(enquireHref));
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, rgb(17 26 85 / 0.94) 0%, rgb(17 26 85 / 0.82) 42%, rgb(17 26 85 / 0.25) 100%);
+    background: linear-gradient(90deg, rgb(var(--frame-rgb) / 0.94) 0%, rgb(var(--frame-rgb) / 0.82) 42%, rgb(var(--frame-rgb) / 0.25) 100%);
   }
   .visit-copy > * {
     max-width: 34rem;
@@ -65,7 +65,7 @@ const phone = admissionContact(institutionFromPath(enquireHref));
   }
   @media (max-width: 760px) {
     .visit::before {
-      background: rgb(17 26 85 / 0.86);
+      background: rgb(var(--frame-rgb) / 0.86);
     }
   }
   @media (max-width: 560px) {
