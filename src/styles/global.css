@@ -1,30 +1,26 @@
 @import '@fontsource-variable/bricolage-grotesque/wdth.css';
 @import '@fontsource-variable/lexend';
 
-/*
- * Maruthi College of Education: "the uniform".
- * Student-teachers here wear a sky-blue and royal-blue saree. The site is built
- * from those two blues, white, and real photographs of the college used large.
- * Royal blue carries the bands and the main action; sky blue is only a highlight.
- */
+/* Prospectus direction: warm paper, ink navy and muted brass details.
+ * The existing component tokens remain intact so inner pages share the system. */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f2f6fb;      /* a cool, sky-tinted section */
+  --paper: #fdfbf7;
+  --paper-2: #f1eee6;      /* a cool, sky-tinted section */
   --surface: #ffffff;
-  --ink: #0e1638;          /* indigo-black, for text */
-  --ink-2: #3a4466;
-  --ink-3: #566080;        /* >=5:1 on white */
-  --rule: #dce3ef;
-  --rule-2: #b9c5da;
-  --royal: #1f2f8f;        /* the saree's royal blue: buttons, links, bands */
-  --royal-2: #17236f;
-  --royal-deep: #111a55;   /* closing band and footer */
-  --sky: #22a9df;          /* the saree's sky blue: highlights and graphics only */
-  --sky-soft: #d7f0fb;
-  --sky-ink: #0b6a93;      /* sky blue dark enough for text on white */
-  --sky-mark: #1689bb;     /* sky blue for marks that carry meaning (3:1 on white) */
+  --ink: #172b40;          /* indigo-black, for text */
+  --ink-2: #415365;
+  --ink-3: #546171;        /* >=5:1 on white */
+  --rule: #dedbd3;
+  --rule-2: #c7c3b9;
+  --royal: #2c4663;        /* the saree's royal blue: buttons, links, bands */
+  --royal-2: #1b344d;
+  --royal-deep: #172b40;   /* closing band and footer */
+  --sky: #d3b675;          /* the saree's sky blue: highlights and graphics only */
+  --sky-soft: #f3e8d1;
+  --sky-ink: #765423;      /* sky blue dark enough for text on white */
+  --sky-mark: #92703c;     /* sky blue for marks that carry meaning (3:1 on white) */
   --on-royal: #ffffff;
-  --on-royal-2: #c9d3f5;
+  --on-royal-2: #e0e5ea;
   --error: #b3261e;
   --ok: #1d7a4a;
 
@@ -65,7 +61,7 @@
 
   /* Type: Bricolage Grotesque for headlines, Lexend (drawn from research on
      reading fluency) for everything people read. */
-  --f-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --f-display: Georgia, 'Times New Roman', serif;
   --f-serif: var(--f-display);
   --f-sans: 'Lexend Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-hand: var(--f-sans);
@@ -79,9 +75,9 @@
 
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
   --max: 76rem;
-  --r-sm: 8px;
-  --r: 14px;
-  --r-lg: 22px;
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 10px;
   --shadow: 0 1px 2px rgb(14 22 56 / 0.06), 0 12px 32px -16px rgb(14 22 56 / 0.18);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
@@ -138,7 +134,7 @@ h2,
 h3,
 h4 {
   font-family: var(--f-display);
-  font-weight: 650;
+  font-weight: 500;
   font-optical-sizing: auto;
   line-height: 1.04;
   letter-spacing: -0.03em;
