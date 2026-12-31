@@ -172,7 +172,7 @@ export const statutoryCommittees = [
  * order the Trust office listed them. Same list as the group site's
  * /about/leadership/ page.
  */
-export const governingBodySource = 'List sent by the Trust office on 30 December 2026';
+export const governingBodySource = 'Trust governing body, as of 30 December 2026';
 export const governingBody = [
   { name: 'Thiru M. Sundaram', designation: 'Chairman' },
   { name: 'Thiru I. Selvam', designation: 'Secretary' },

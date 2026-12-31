@@ -15,7 +15,7 @@ export const people: PersonRecord[] = [
     photo: {
       src: '/images/education/principal-shanmugaboopathi.webp',
       alt: 'Portrait of Dr. P. S. Shanmugaboopathi',
-      caption: 'Archival portrait from the college’s earlier website',
+      caption: 'Archival portrait',
       credit: 'https://maruthicollegeedu.org/images/principal_photo_new.jpg',
     },
     message: [

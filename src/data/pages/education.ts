@@ -35,7 +35,7 @@ export const educationPages: PageContent[] = [
         "kind": "cards",
         "title": "From knowing a subject to teaching it",
         "cols": 3,
-        "intro": "An illustration of the professional skills a student-teacher develops.",
+        "intro": "Skills you develop as a student-teacher.",
         "items": [
           {
             "title": "Plan a lesson",
@@ -212,9 +212,9 @@ export const educationPages: PageContent[] = [
       {
         kind: 'split',
         title: 'Graduates at the 2026 convocation',
-        paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. This is a record of degree awards, not a report of employment or recruitment outcomes.'],
+        paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. '],
         photo: photos.eduConvocation,
-        link: { label: 'Read the dated convocation story', href: '/news/coe-ninth-convocation-2026/' },
+        link: { label: 'Read about the convocation', href: '/news/coe-ninth-convocation-2026/' },
       },
       {
         kind: 'prose',
@@ -278,7 +278,7 @@ export const educationPages: PageContent[] = [
           { photo: photos.eduBuilding, caption: 'The college building' },
         ],
       },
-      { kind: 'prose', title: 'Come and see', paras: ['Arrange a visit with the office to see the classrooms, labs and library. The photos and facts on this page come from the college’s earlier website.'] },
+      { kind: 'prose', title: 'Come and see', paras: ['Arrange a visit with the office to see the classrooms, labs and library. '] },
       hostelFacilityBlock('college-of-education'),
     ],
   },
@@ -287,7 +287,7 @@ export const educationPages: PageContent[] = [
     path: '/student-life/',
     title: 'Student Life',
     description: 'Student life at Maruthi College of Education: a calm campus near Attur, college buses and events across the Maruthi campus.',
-    heading: 'Two years on a calm campus near home',
+    heading: 'Campus life near Attur',
     lede: 'The college shares the Maruthi campus on NH 79 with the school, polytechnic and hotel management institute. It is away from city traffic, and college buses come from the towns and villages around.',
     photo: photos.eduPongal,
     photoFrame: 'wide',
