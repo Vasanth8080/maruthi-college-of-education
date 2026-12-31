@@ -17,7 +17,25 @@
   --sky: #cfdfb9;          /* soft action accent */
   --sky-soft: #e1e9d8;
   --sky-ink: #43624d;      /* accent text on white */
-  --sky-mark: #5b795e;     /* accent marks */
+  --sky-mark: var(--focus-ring); /* meaningful control and focus marks */
+  /* Semantic roles: keep decorative rules light; interactive boundaries and
+     focus rings have their own higher-contrast tokens. The subdued aqua-green
+     is reserved for interaction, not a replacement for the botanical brand. */
+  --control-border: #768176;
+  --focus-ring: #347064;
+  --focus-on-dark: #d7eee5;
+  --interactive-bg: #eef2eb;
+  --selected-bg: #e5efe6;
+  --action-accent: #dce9ce;
+  --action-accent-hover: #cfe9df;
+  --on-accent: #243e33;
+  --photo-ink: #20392e;
+  --photo-ink-rgb: 32 57 46;
+  --on-photo: #f4f7ef;
+  --on-photo-muted: #eaf0e6;
+  --below-ink: #825226;
+  --below-bg: #faf0df;
+  --ok-bg: #e9f3ed;
   --on-royal: #ffffff;
   --on-royal-2: #e4ece6;
   --error: #b3261e;
@@ -26,8 +44,8 @@
   /* Names the shared components already use, mapped onto this palette. */
   --line: var(--rule);
   --line-2: var(--rule-2);
-  --line-input: #7a8496;   /* 3.8:1, the edge of a form field */
-  --focus: var(--royal);
+  --line-input: var(--control-border); /* 4.06:1 on white */
+  --focus: var(--focus-ring);
   --navy: var(--royal-deep);
   --navy-2: var(--royal);
   --navy-ink: var(--ink);
@@ -90,6 +108,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
 }
+@media (max-width: 899px) { html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); } }
 /* Institution pages also keep their section bar docked under the header. */
 html:has(.inst-nav) {
   scroll-padding-top: calc(var(--header-h) + 3rem + 1rem);
@@ -157,7 +176,7 @@ p {
   text-wrap: pretty;
 }
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -165,7 +184,7 @@ p {
 /* Dark surfaces need a light focus ring. */
 .on-dark,
 .section--navy {
-  --focus: #ffffff;
+  --focus: var(--focus-on-dark);
 }
 
 .skip-link {
@@ -276,7 +295,7 @@ p {
   }
 }
 
-/* Buttons: gold is the one main action, normally Admission Enquiry. Everything else is outlined. */
+/* Buttons: botanical green is the primary action; secondary actions are outlined. */
 .btn {
   --_bg: var(--navy);
   --_fg: #fff;
@@ -333,7 +352,7 @@ p {
 .btn--secondary {
   --_bg: transparent;
   --_fg: var(--royal);
-  --_bd: var(--rule-2);
+  --_bd: var(--control-border);
 }
 .btn--secondary:hover {
   --_bg: var(--paper-2);
@@ -343,7 +362,7 @@ p {
 .section--navy .btn--secondary,
 .on-dark .btn--secondary {
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.35);
+  --_bd: rgba(255, 255, 255, 0.64);
 }
 .section--navy .btn--secondary:hover,
 .on-dark .btn--secondary:hover {
@@ -422,7 +441,7 @@ p {
   border-radius: 4px;
   background: var(--pending-bg);
   color: var(--pending-ink);
-  border: 1px dashed #d9a93c;
+  border: 1px dashed var(--pending-ink);
   vertical-align: middle;
 }
 .notice {
@@ -453,7 +472,7 @@ p {
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 50%;
-  background: var(--sky-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231f2f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/75% no-repeat;
+  background: var(--sky-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2329483e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/75% no-repeat;
 }
 
 /* Tables */
@@ -720,5 +739,5 @@ textarea,
 label,
 summary {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgb(31 47 143 / 0.12);
+  -webkit-tap-highlight-color: rgb(var(--shade-rgb) / 0.12);
 }

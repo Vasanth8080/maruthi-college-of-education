@@ -123,7 +123,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     transition: border-color 200ms var(--ease);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) {
-    --focus: var(--lc-gold);
+    --focus: var(--focus-on-dark);
   }
   .site-header.scrolled {
     border-bottom-color: var(--line);
@@ -147,7 +147,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo) {
     color: #fff;
-    text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
+    text-shadow: 0 1px 8px rgb(var(--shade-rgb) / 0.65);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
     color: var(--lc-text);
@@ -190,8 +190,10 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   .nav-link:hover,
   .nav-link:focus-visible,
   .nav-item.open .nav-link {
-    background: var(--paper-2);
-    color: var(--navy-ink);
+    background: var(--interactive-bg);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .nav-link.active {
     color: var(--navy);
@@ -228,6 +230,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     transition-delay: 0s;
   }
   .mega-inner {
+    --focus: var(--focus-ring);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r);
@@ -261,9 +264,11 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     font-size: 0.925rem;
     font-weight: 500;
   }
-  .mega a:not(.mega-overview):hover {
-    background: var(--paper);
-    color: var(--navy);
+  .mega a:not(.mega-overview):is(:hover,:focus-visible) {
+    background: var(--interactive-bg);
+    color: var(--ink);
+    text-decoration:underline;
+    text-underline-offset:3px;
   }
   .mega-overview {
     grid-column: 1 / -1;
@@ -287,7 +292,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    border: 1px solid var(--line-2);
+    border: 1px solid var(--control-border);
     background: var(--surface);
     display: grid;
     place-items: center;
@@ -389,6 +394,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     color: var(--ink);
     text-decoration: none;
   }
+  .drawer details a:is(:hover,:focus-visible), .drawer-top:is(:hover,:focus-visible), .drawer summary:is(:hover,:focus-visible) { background:var(--interactive-bg); text-decoration:underline; text-underline-offset:3px; }
   .drawer .drawer-all {
     color: var(--navy);
     font-weight: 600;

@@ -189,8 +189,12 @@ const rows = bedGuide.marks.map((m) => ({ community: m.community, min: Number.pa
   .mc-answer :global(.mark circle) {
     fill: var(--ok);
   }
+  .mc-answer:has(:global(.yes)) { background:var(--ok-bg); }
+  .mc-answer:has(:global(.no)) { background:var(--below-bg); }
+  .mc-answer :global(.yes strong) { color:var(--ok); }
+  .mc-answer :global(.no strong) { color:var(--below-ink); }
   .mc-answer :global(.mark--no circle) {
-    fill: var(--royal);
+    fill: var(--below-ink);
   }
   .mc-answer :global(.mark path) {
     fill: none;

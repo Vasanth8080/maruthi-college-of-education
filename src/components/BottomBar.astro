@@ -68,13 +68,18 @@ const message = `Hello, I would like to enquire about ${programme} admissions at
     width: 22px;
     height: 22px;
   }
-  .bottom-bar a:active {
-    background: var(--paper);
+  .bottom-bar a:is(:hover,:active) {
+    background: var(--interactive-bg);
+    color: var(--ink);
+    text-decoration: underline;
   }
+  .bottom-bar a:focus-visible { outline:3px solid var(--focus-ring); outline-offset:-4px; }
   .bottom-bar .primary {
     background: var(--royal);
-    color: #fff;
+    color: var(--on-royal);
   }
+  .bottom-bar .primary:is(:hover,:active) { background:var(--royal-2); color:var(--on-royal); }
+  .bottom-bar .primary:focus-visible { outline-color:var(--focus-on-dark); }
   @media (min-width: 900px) {
     .bottom-bar {
       display: none;

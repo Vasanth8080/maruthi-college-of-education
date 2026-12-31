@@ -69,6 +69,10 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
   }
   .faq summary:hover {
     color: var(--royal);
+    background: var(--interactive-bg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: var(--r);
   }
   .faq summary:focus-visible {
     outline: 2px solid var(--focus);
