@@ -156,16 +156,32 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     </div>
   </section>
 
-  <section class="section section--alt saree-top" aria-labelledby="ennum-h">
-    <div class="container story">
-      <div class="photo story-photo">
-        <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
+  <section class="section section--alt saree-top" aria-labelledby="ennum-h" id="school-experience">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="ennum-h">Learning beyond the classroom</h2>
       </div>
-      <div>
-        <h2 id="ennum-h">Student-teachers testing reading in village schools</h2>
-        <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
-        <p>In November 2024, DIET faculty trained them for the national school survey, PARAKH Rashtriya Sarvekshan, held on 4 December 2024 for Classes 3, 6 and 9. It was a close look at how learning is measured.</p>
-        <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
+      <div class="evidence-bento">
+        <article class="evidence-tile evidence-feature">
+          <img class="evidence-image" src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" width="975" height="549" />
+          <div class="evidence-copy">
+            <p class="kicker">Ennum Ezhuthum · July–September 2024</p>
+            <h3>Student-teachers testing reading in village schools</h3>
+            <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
+            <p class="evidence-caption">Certificates awarded at the college, 12 September 2024.</p>
+            <a class="link-arrow" href="/news/coe-ennum-ezhuthum-2024/">Read the Ennum Ezhuthum story</a>
+          </div>
+        </article>
+        <figure class="evidence-tile evidence-photo">
+          <img class="evidence-image" src={photos.eduNas.src} alt={photos.eduNas.alt} loading="lazy" decoding="async" width="624" height="362" />
+          <figcaption>DIET faculty training, November 2024</figcaption>
+        </figure>
+        <article class="evidence-tile evidence-note on-dark">
+          <p class="kicker">National school survey · November 2024</p>
+          <h3>Understanding how learning is measured</h3>
+          <p>DIET faculty trained our student-teachers for PARAKH Rashtriya Sarvekshan, held on 4 December 2024 for Classes 3, 6 and 9. It was a close look at how learning is measured.</p>
+          <a class="link-arrow" href="/news/coe-national-achievement-survey-2024/">Read about the survey training</a>
+        </article>
       </div>
     </div>
   </section>
@@ -630,24 +646,76 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     }
   }
 
-  .story {
+  /* Editorial evidence: one lead story and two supporting tiles.
+     Source order matches the reading order at every viewport. */
+  .evidence-bento {
     display: grid;
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
+    gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    grid-template-columns: minmax(0, 1fr);
   }
-  .story-photo {
-    aspect-ratio: 4 / 3;
+  .evidence-tile {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
   }
-  .story h2 {
+  .evidence-feature {
+    display: flex;
+    flex-direction: column;
+  }
+  .evidence-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(0.85) contrast(1.06) brightness(1.02);
+  }
+  .evidence-copy,
+  .evidence-note {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .evidence-copy h3,
+  .evidence-note h3 {
+    font: 720 var(--fs-xl)/1.15 var(--f-display);
+    margin: 0 0 0.75rem;
+  }
+  .evidence-copy h3 {
     font-size: var(--fs-2xl);
   }
-  .story p {
-    color: var(--ink-2);
-    max-width: 34rem;
+  .evidence-copy p:not(.kicker),
+  .evidence-note p:not(.kicker) {
+    margin: 0 0 1rem;
   }
-  @media (min-width: 900px) {
-    .story {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  .evidence-copy .evidence-caption,
+  .evidence-photo figcaption {
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+  }
+  .evidence-photo figcaption {
+    margin: 0;
+    padding: 0.65rem 1rem;
+  }
+  .evidence-note {
+    background: var(--royal-deep);
+    border-color: var(--royal-deep);
+    display: flex;
+    flex-direction: column;
+  }
+  .evidence-note p:not(.kicker) {
+    color: var(--on-royal);
+  }
+  .evidence-note .link-arrow {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  @media (min-width: 760px) {
+    .evidence-bento {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .evidence-feature {
+      grid-row: span 2;
     }
   }
 
@@ -696,7 +764,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   /* The cover's condensed type carries through every heading on the page. */
   h2,
   .marks-copy h2,
-  .story h2,
   .faq-lead h2 {
     font-family: var(--f-display);
     font-weight: 760;
@@ -706,7 +773,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     line-height: 0.94;
     letter-spacing: -0.025em;
   }
-  .story h2,
   .faq-lead h2 {
     font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem);
   }
@@ -883,8 +949,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
 
   /* One shared grade so phone photos sit together. */
-  .spaces img,
-  .story-photo img {
+  .spaces img {
     filter: saturate(0.85) contrast(1.06) brightness(1.02);
   }
 
