@@ -60,1030 +60,214 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   description="Maruthi College of Education near Attur, Salem: NCTE recognised, TNTEU affiliated. Two-year B.Ed with 20 weeks in schools, and a two-year M.Ed."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
-  <section class="cover" aria-labelledby="hero-h">
-    <div class="cover-panel on-dark">
-      <h1 id="hero-h" class="cover-title"><span>Ready</span> <span>to teach</span></h1>
-      <img
-        class="cover-people"
-        src="/images/education/student-teachers-cut-1048.webp"
-        srcset="/images/education/student-teachers-cut-560.webp 560w, /images/education/student-teachers-cut-900.webp 900w, /images/education/student-teachers-cut-1048.webp 1048w"
-        sizes="(max-width: 760px) 92vw, 46vw"
-        width="1048"
-        height="1008"
-        alt="Three student-teachers of the college in the royal and sky-blue uniform saree, giving a thumbs up"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="cover-copy">
-        <div class="cover-lede">
-          <p><strong>Two-year B.Ed for graduates</strong><br />20 weeks in schools: 4 weeks watching classes, 16 weeks teaching with supervision.</p>
-          <p><strong>Two-year M.Ed for B.Ed holders</strong></p>
-        </div>
-        <div class="cover-actions">
-          <a class="btn btn--primary btn--lg" href="#marks">Check your B.Ed marks</a>
-          <div class="cover-secondary">
-            <a class="cover-link" href="/programmes/med/">Explore M.Ed</a>
-            <a class="cover-link" href="/admissions/#enquire">Admission enquiry</a>
+  <div class="prospectus">
+    <section class="intro" aria-labelledby="hero-h">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">Maruthi College of Education · Est. 2007</p>
+          <h1 id="hero-h">Ready to<br class="wide-only" /> teach.</h1>
+          <p class="intro-lead">Two-year B.Ed for graduates.<br />Two-year M.Ed for B.Ed holders.</p>
+          <p class="intro-detail">Build your teaching practice through 20 weeks in schools, or deepen your understanding of education through postgraduate study.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#programmes">Explore programmes</a>
+            <a class="btn btn--secondary" href="/admissions/#enquire">Admission enquiry</a>
           </div>
+          <a class="quiet-link" href="#marks">Check your B.Ed marks</a>
+        </div>
+        <figure class="intro-photo">
+          <img src={photos.eduTeaching.src} alt={photos.eduTeaching.alt} width="1600" height="1068" fetchpriority="high" decoding="async" />
+          <figcaption><span>Classroom practice at Maruthi</span><span>College of Education · Attur, Salem</span></figcaption>
+        </figure>
+      </div>
+      <div class="container intro-register">
+        <p><strong>NCTE recognised</strong> Tamil Nadu Teachers Education University affiliation</p>
+        <p><strong>2021 sanctioned intake</strong> B.Ed 100 · M.Ed 50</p>
+        <p><strong>Admission enquiries</strong> <a href={`tel:${phone.tel}`}>{phone.display}</a></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="programmes" aria-labelledby="prog-h">
+      <div class="container">
+        <div class="chapter-heading"><p class="eyebrow">01 / Programmes</p><h2 id="prog-h">Choose your path in education.</h2><p>Two distinct degrees. Both two years. The Trust considers fee concessions case by case.</p></div>
+        <div class="programme-list">
+          {educationProgrammes.map(p => (
+            <article class:list={['programme',p.id==='med'?'med':'bed']}>
+              <div class="programme-mark">{p.shortName}<span>2 years</span></div>
+              <div>
+                <h3>{p.officialName}</h3><p>{extra[p.id].forWhom}</p><p>{extra[p.id].leads}</p>
+                <p class="small">2021 sanctioned intake: {v(p.intake)} seats</p>
+                <div class="actions"><a class="btn btn--primary" href={p.url}>{p.id==='bed'?'Explore B.Ed':'Explore M.Ed'}</a><a class="quiet-link" href={p.id==='bed'?'#marks':'/programmes/med/#eligibility'}>{p.id==='bed'?'Check your marks':'M.Ed eligibility'}</a></div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-      <div class="cover-tag">
-        <strong>NCTE recognised, TNTEU affiliated</strong>
-        <p>2021 sanctioned intake: 100 B.Ed, 50 M.Ed. Near Attur, Salem, since 2007.</p>
-        <a class="cover-phone" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+    </section>
+
+    <section class="chapter calm" id="marks" aria-labelledby="marks-h">
+      <div class="container split marks-grid">
+        <div><p class="eyebrow">02 / Admissions</p><h2 id="marks-h">Can I apply for B.Ed?</h2><p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}.</p><p>This checks marks only: the office confirms full eligibility when you apply. Marks are not rounded up, so 44.9% does not count as 45%.</p><a class="quiet-link" href="/programmes/bed/#eligibility">Full eligibility and special cases</a></div>
+        <MarksChecker />
       </div>
-      <div class="cover-border" aria-hidden="true"></div>
-    </div>
-  </section>
+    </section>
 
-
-  <section class="section" id="practice" aria-labelledby="path-h">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="path-h">From your degree to your own classroom</h2>
-        <p>The B.Ed takes two years and includes 20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision.</p>
+    <section class="chapter" id="practice" aria-labelledby="path-h">
+      <div class="container">
+        <div class="chapter-heading"><p class="eyebrow">03 / Teaching practice</p><h2 id="path-h">From your degree to your own classroom.</h2><p>20 weeks in schools over the two-year B.Ed: four weeks observing classes, then sixteen weeks teaching with supervision.</p></div>
+        <div class="split practice-grid">
+          <figure class="documentary"><img src={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} loading="lazy" decoding="async" width="1600" height="1068"/><figcaption>Student-teachers of Maruthi College of Education</figcaption><div class="practice-facts"><div><strong>4</strong><span>weeks observing</span></div><div><strong>16</strong><span>weeks supervised teaching</span></div></div></figure>
+          <div><ol class="path">
+            {path.map((step,i)=>(<li><span class="step-number">{String(i+1).padStart(2,'0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>))}
+          </ol><a class="btn btn--secondary" href="/teaching-practice/">How teaching practice works</a></div>
+        </div>
       </div>
-      <ol class="path" data-path>
-        {path.map((step, i) => (
-          <li>
-            <span class="path-n" aria-hidden="true">{i + 1}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-            {step.weeks && (
-              <div class="weeks" role="img" aria-label={`${step.weeks} weeks in a school`}>
-                {Array.from({ length: 16 }, (_, w) => <span class:list={{ on: w < step.weeks! }} style={`--w:${w}`} />)}
-                <small>{step.weeks} weeks in a school</small>
-              </div>
-            )}
-          </li>
-        ))}
-      </ol>
-      <p class="more"><a class="btn btn--secondary" href="/teaching-practice/">How teaching practice works</a></p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section marks-band on-dark" id="marks" aria-labelledby="marks-h">
-    <div class="container marks-grid">
-      <div class="marks-copy">
-        <h2 id="marks-h">B.Ed marks check</h2>
-        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}. This checks marks only: the office confirms full eligibility when you apply.</p>
-        <p class="small">Marks are not rounded up, so 44.9% does not count as 45%. <a href="/programmes/bed/#eligibility">Full eligibility and special cases</a></p>
+    <section class="chapter calm" id="school-experience" aria-labelledby="ennum-h">
+      <div class="container">
+        <div class="chapter-heading"><p class="eyebrow">04 / In the community</p><h2 id="ennum-h">Learning beyond the classroom.</h2><p>Two documented experiences from 2024 show how student-teachers encounter education outside the syllabus.</p></div>
+        <div class="story-list">
+          <article class="story-row">
+            <figure class="documentary"><img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" width="975" height="549"/><figcaption>Certificates awarded at the college, 12 September 2024</figcaption></figure>
+            <div><p class="eyebrow">Ennum Ezhuthum · July–September 2024</p><h3>Reading and numbers in village schools</h3><p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p><a class="quiet-link" href="/news/coe-ennum-ezhuthum-2024/">Read the Ennum Ezhuthum story</a></div>
+          </article>
+          <article class="story-row">
+            <figure class="documentary"><img src={photos.eduNas.src} alt={photos.eduNas.alt} loading="lazy" decoding="async" width="624" height="362"/><figcaption>DIET faculty training, November 2024</figcaption></figure>
+            <div><p class="eyebrow">National school survey · November 2024</p><h3>Understanding how learning is measured</h3><p>DIET faculty trained our student-teachers for PARAKH Rashtriya Sarvekshan, held on 4 December 2024 for Classes 3, 6 and 9. It was a close look at how learning is measured.</p><a class="quiet-link" href="/news/coe-national-achievement-survey-2024/">Read about the survey training</a></div>
+          </article>
+        </div>
       </div>
-      <MarksChecker />
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="programmes" aria-labelledby="prog-h">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="prog-h">Two programmes, both two years</h2>
-        <p>The Trust considers fee concessions case by case.</p>
+    <section class="chapter" aria-labelledby="spaces-h">
+      <div class="container">
+        <div class="chapter-heading"><p class="eyebrow">05 / Learning spaces</p><h2 id="spaces-h">Where you will study.</h2><p>Explore the college's classrooms, laboratories and library. The facilities shown come from published college records and photographs; arrange a visit to see the current facilities.</p></div>
+        <div class="spaces-grid">
+          <article class="space-feature"><figure class="documentary"><img src={photos.eduLanguageLab.src} alt={photos.eduLanguageLab.alt} loading="lazy" decoding="async" width="1600" height="1068"/></figure><h3>{spaces[0].title}</h3><p>{spaces[0].text}</p></article>
+          <div class="space-list">{spaces.slice(1).map(s=>(<article><img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async"/><div><h3>{s.title}</h3><p>{s.text}</p></div></article>))}</div>
+        </div>
+        <a class="quiet-link" href="/facilities/">All facilities and laboratories</a>
       </div>
-      <ul class="progs">
-        {educationProgrammes.map((p) => (
-          <li class:list={['prog', `prog--${p.id}`, { 'on-dark': p.id === 'bed' }]}>
-            <p class="prog-seats"><span>{v(p.intake)}</span> seats sanctioned (2021)</p>
-            <h3>{p.officialName}</h3>
-            <p class="prog-for">{extra[p.id].forWhom}</p>
-            <p class="prog-leads">{extra[p.id].leads}</p>
-            <div class="prog-actions">
-              <a class="btn btn--primary" href={p.url}>{p.id === 'bed' ? 'B.Ed details' : 'M.Ed details'}</a>
-              <a class="prog-link" href={p.id === 'bed' ? '#marks' : '/programmes/med/#eligibility'}>{p.id === 'bed' ? 'Check your marks' : 'M.Ed eligibility'}</a>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--alt saree-top" aria-labelledby="ennum-h">
-    <div class="container story">
-      <div class="photo story-photo">
-        <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" decoding="async" />
+    <section class="chapter register-band on-dark" aria-labelledby="rec-h">
+      <div class="container">
+        <div class="chapter-heading"><p class="eyebrow">06 / Institutional records</p><h2 id="rec-h">Recognition, with the records to show it.</h2><p>Published orders show sanctioned intake, not current vacancies. Ask the college about current-session affiliation, intake and availability.</p></div>
+        <div class="records">
+          {register.map(r=>(<article><div><p class="record-label" translate="no">{r.auth}</p><h3>{r.what}</h3></div><div><p>{r.code}</p>{r.detail&&<p class="small">{r.detail}</p>}<a class="quiet-link" href={r.href}>{r.link}</a></div></article>))}
+        </div>
       </div>
-      <div>
-        <h2 id="ennum-h">Student-teachers testing reading in village schools</h2>
-        <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
-        <p>In November 2024, DIET faculty trained them for the national school survey, PARAKH Rashtriya Sarvekshan, held on 4 December 2024 for Classes 3, 6 and 9. It was a close look at how learning is measured.</p>
-        <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
+    </section>
+
+    <section class="chapter" id="faq" aria-labelledby="faq-h">
+      <div class="container split faq-grid">
+        <div><p class="eyebrow">07 / Frequently asked questions</p><h2 id="faq-h">Questions graduates ask.</h2><Faq items={faqs} name="edu-faq" openFirst /></div>
+        <aside aria-labelledby="lead-h"><p class="eyebrow">Academic leadership</p><h2 id="lead-h">Who leads the college.</h2><PeopleBlock institution="college-of-education" roles={['Principal']} limit={1}/><a class="quiet-link" href="/about/#leadership">Management and leadership</a></aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="spaces-h">
-    <div class="container">
-      <div class="section-head"><h2 id="spaces-h">Where you will study</h2></div>
-      <ul class="spaces">
-        {spaces.map((s) => (
-          <li>
-            <div class="photo"><img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" /></div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href="/facilities/">All facilities and laboratories</a></p>
-    </div>
-  </section>
+    <section class="chapter calm" aria-labelledby="news-h">
+      <div class="container"><div class="chapter-heading"><p class="eyebrow">08 / College life</p><h2 id="news-h">News and events.</h2></div><EditorialList institution="college-of-education" limit={3} showInstitution={false} layout="index"/><a class="quiet-link" href="/news/">All news and events</a></div>
+    </section>
 
-  <section class="section" aria-labelledby="rec-h">
-    <div class="container">
-      <div class="section-head"><h2 id="rec-h">Recognised and affiliated</h2><p>Published orders show sanctioned intake, not current vacancies. Ask the college about current-session affiliation, intake and availability.</p></div>
-      <ul class="seals">
-        {register.map((r) => (
-          <li>
-            <p class="seal-auth" translate="no">{r.auth}</p>
-            <p class="seal-what">{r.what}</p>
-            <p class="seal-code" translate="no">{r.code}</p>
-            {r.detail && <p class="seal-detail">{r.detail}</p>}
-            <a href={r.href}>{r.link}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="container faq-lead">
-      <div>
-        <h2 id="faq-h">Questions graduates ask</h2>
-        <Faq items={faqs} name="edu-faq" openFirst />
+    <section class="chapter final-band on-dark" aria-labelledby="close-h">
+      <div class="container split close-grid">
+        <div><p class="eyebrow">Admissions · Visit the college</p><h2 id="close-h">Your turn to teach.</h2><p>Bring your mark sheets and we will go through them with you. Call the office to fix a time to visit.</p><div class="actions"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="btn btn--secondary" href="#marks">Check B.Ed marks</a></div><div class="direct"><a href={`tel:${phone.tel}`}>Call {phone.display}</a><a href={visitUrl}>WhatsApp</a></div></div>
+        <figure class="documentary"><img src={photos.eduConvocation.src} alt={photos.eduConvocation.alt} width="1280" height="853" loading="lazy" decoding="async"/><figcaption>Ninth convocation, July 2026</figcaption></figure>
       </div>
-      <aside aria-labelledby="lead-h">
-        <h2 id="lead-h">Who leads the college</h2>
-        <PeopleBlock institution="college-of-education" roles={['Principal']} limit={1} />
-        <p class="more"><a href="/about/#leadership">Management and leadership</a></p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section--alt" aria-labelledby="news-h">
-    <div class="container">
-      <div class="section-head"><h2 id="news-h">News and events</h2></div>
-      <EditorialList institution="college-of-education" limit={3} showInstitution={false} layout="index" />
-      <p class="more"><a href="/news/">All news and events</a></p>
-    </div>
-  </section>
-
-  <section class="closing on-dark saree-top" aria-labelledby="close-h">
-    <div class="closing-photo" aria-hidden="true">
-      <img src={photos.eduConvocation.src} alt="" loading="lazy" decoding="async" />
-    </div>
-    <div class="container closing-copy">
-      <h2 id="close-h" class="closing-title">Your turn to teach</h2>
-      <p>Bring your mark sheets and we will go through them with you. Call the office to fix a time to visit.</p>
-      <div class="closing-actions">
-        <a class="btn btn--primary btn--lg" href="#marks">Check your B.Ed marks</a>
-        <a class="closing-link" href="/admissions/#enquire">Admission enquiry</a>
-        <a class="closing-link" href={`tel:${phone.tel}`}>Call {phone.display}</a>
-        <a class="closing-link" href={visitUrl}>WhatsApp</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
-<script>
-  // The week boxes fill once, in order, when the path scrolls into view.
-  const path = document.querySelector<HTMLElement>('[data-path]');
-  if (path && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    path.classList.add('is-waiting');
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        path.classList.replace('is-waiting', 'is-filling');
-        io.disconnect();
-      }
-    }, { threshold: 0.35 });
-    io.observe(path);
-  }
-</script>
-
 <style>
-  /* Cover: the college's uniform is the page. Huge condensed type sits behind a cut-out photo of
-     three student-teachers, on a royal panel that ends in the saree's sky-blue border. */
-  .cover {
-    padding: clamp(0.5rem, 0.2rem + 1vw, 1rem) clamp(0.5rem, 0.2rem + 1vw, 1rem) 0;
-  }
-  .cover-panel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: clamp(18px, 1rem + 1vw, 32px);
-    min-height: clamp(34rem, calc(100svh - 6rem), 46rem);
-    background:
-      radial-gradient(60% 55% at 50% 92%, rgb(34 169 223 / 0.55), rgb(34 169 223 / 0) 70%),
-      radial-gradient(90% 70% at 50% 110%, #2b49c4, rgb(43 73 196 / 0) 70%),
-      linear-gradient(180deg, var(--royal-deep) 0%, var(--royal) 100%);
-    color: var(--on-royal-2);
-  }
-  /* A faint grain so the blue reads as cloth, not a flat fill. */
-  .cover-panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.35;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: soft-light;
-  }
-  .cover-title {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    padding: clamp(1.25rem, 0.5rem + 2.5vw, 2.75rem) clamp(1rem, 0.4rem + 2vw, 2.5rem) 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.22em;
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
-    text-transform: uppercase;
-    font-size: clamp(4.4rem, -0.2rem + 13.6vw, 15.5rem);
-    line-height: 0.82;
-    letter-spacing: -0.035em;
-    color: #fff;
-    text-align: center;
-    max-width: none;
-    text-wrap: nowrap;
-  }
-  .cover-title span {
-    white-space: nowrap;
-  }
-  .cover-people {
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    bottom: 0;
-    translate: -50% 0;
-    height: 84%;
-    width: auto;
-    max-width: none;
-    pointer-events: none;
-    filter: drop-shadow(0 30px 40px rgb(10 16 60 / 0.45));
-  }
-  .cover-copy {
-    position: absolute;
-    z-index: 3;
-    left: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-    bottom: clamp(2.25rem, 1.75rem + 1vw, 3rem);
-    max-width: min(19rem, 24vw);
-  }
-  .cover-lede {
-    margin: 0 0 1rem;
-    color: #fff;
-    font-size: var(--fs-base);
-    line-height: 1.45;
-  }
-  .cover-lede p {
-    margin: 0;
-  }
-  .cover-lede p + p {
-    margin-top: 0.65rem;
-  }
-  .cover-lede strong {
-    font-weight: 700;
-  }
-  .cover-secondary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 0.75rem;
-  }
-  .cover-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-  }
-  .btn--lg {
-    min-height: 56px;
-    padding-inline: 1.9rem;
-    font-size: var(--fs-base);
-  }
-  .cover-link {
-    color: #fff;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.5rem 0;
-  }
-  .cover-link:hover {
-    color: var(--sky-soft);
-  }
-  .cover-tag {
-    position: absolute;
-    z-index: 3;
-    right: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-    bottom: clamp(2.25rem, 1.75rem + 1vw, 3rem);
-    max-width: 15rem;
-    margin: 0;
-    padding: 1.1rem 1.2rem 1rem;
-    border-radius: 16px;
-    background: var(--royal-deep);
-    box-shadow: inset 0 5px 0 var(--sky), 0 18px 40px rgb(10 16 60 / 0.35);
-    color: var(--on-royal-2);
-    font-size: var(--fs-sm);
-    line-height: 1.45;
-  }
-  .cover-tag strong {
-    display: block;
-    margin: 0.2rem 0 0.35rem;
-    color: #fff;
-    font-family: var(--f-display);
-    font-weight: 760;
-    font-stretch: 78%;
-    font-variation-settings: 'wdth' 78;
-    font-size: 1.35rem;
-    line-height: 1.05;
-  }
-  .cover-tag p {
-    margin: 0;
-  }
-  .cover-phone {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 0.3rem;
-    color: #fff;
-    font-weight: 650;
-  }
-  .cover-phone:hover {
-    color: var(--sky-soft);
-  }
-  /* The sky-blue border woven along the edge of the uniform saree. */
-  .cover-border {
-    position: absolute;
-    z-index: 4;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 22px;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
-      var(--sky);
-  }
-  @media (max-width: 1359px) {
-    .cover-panel {
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-    .cover-title {
-      flex-direction: column;
-      align-items: center;
-      font-size: clamp(4.2rem, 0.8rem + 15.8vw, 10.5rem);
-      line-height: 0.8;
-    }
-    .cover-people {
-      position: relative;
-      left: auto;
-      translate: none;
-      align-self: center;
-      height: auto;
-      width: min(66%, 29rem);
-      margin-top: -0.4em;
-      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
-      mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
-      font-size: clamp(4.2rem, 0.8rem + 15.8vw, 10.5rem);
-    }
-    .cover-copy,
-    .cover-tag {
-      position: relative;
-      left: auto;
-      right: auto;
-      bottom: auto;
-      max-width: none;
-    }
-    .cover-copy {
-      margin-top: -1.2rem;
-      padding: 0 clamp(1rem, 0.4rem + 2vw, 2.5rem);
-      z-index: 3;
-    }
-    .cover-tag {
-      margin: 0.65rem clamp(1rem, 0.4rem + 2vw, 2.5rem) 2.25rem;
-      padding: 0.65rem 0.8rem 0.35rem;
-      align-self: stretch;
-      font-size: var(--fs-xs);
-    }
-    .cover-tag strong {
-      font-size: 1.05rem;
-    }
-    .cover-tag .cover-phone {
-      margin-top: 0;
-    }
-    .cover-actions .btn--lg {
-      min-height: 48px;
-      padding-inline: 1.25rem;
-    }
-    .cover-actions {
-      gap: 0.25rem 0.75rem;
-    }
-    .cover-lede {
-      margin-bottom: 0.65rem;
-    }
-    .cover-lede p + p {
-      margin-top: 0.35rem;
-    }
-  }
-
-  /* The path: four steps joined by a line, the school weeks shown as boxes. */
-  .path {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
-    position: relative;
-  }
-  .path::before {
-    content: '';
-    position: absolute;
-    top: 1.375rem;
-    left: 1.375rem;
-    right: 1.375rem;
-    height: 2px;
-    background: var(--rule);
-  }
-  .path li {
-    position: relative;
-  }
-  .path-n {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    background: var(--royal);
-    color: #fff;
-    font: 650 1.1rem/1 var(--f-display);
-    box-shadow: 0 0 0 6px var(--paper);
-    margin-bottom: 1.25rem;
-  }
-  .path h3 {
-    font-size: var(--fs-xl);
-    margin: 0 0 0.5rem;
-  }
-  .path p {
-    color: var(--ink-2);
-    margin: 0;
-    max-width: 18rem;
-  }
-  .weeks {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 4px;
-    margin-top: 1.25rem;
-    max-width: 12rem;
-  }
-  .weeks span {
-    aspect-ratio: 1;
-    border-radius: 3px;
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-  }
-  .weeks span.on {
-    background: var(--sky-mark);
-    border-color: var(--sky-mark);
-  }
-  .weeks small {
-    grid-column: 1 / -1;
-    margin-top: 0.4rem;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--sky-ink);
-  }
-  .is-waiting .weeks span.on {
-    background: var(--paper-2);
-    border-color: var(--rule);
-  }
-  .is-filling .weeks span.on {
-    animation: fill 220ms var(--ease) both;
-    animation-delay: calc(var(--w) * 28ms + 120ms);
-  }
-  .is-filling li:nth-child(3) .weeks span.on {
-    animation-delay: calc(var(--w) * 28ms + 300ms);
-  }
-  @keyframes fill {
-    from { background: var(--paper-2); border-color: var(--rule); transform: scale(0.7); }
-    to { background: var(--sky-mark); border-color: var(--sky-mark); transform: scale(1); }
-  }
-  @media (max-width: 960px) {
-    .path {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-    }
-    .path::before {
-      top: 1.375rem;
-      bottom: 1.375rem;
-      left: 1.375rem;
-      right: auto;
-      width: 2px;
-      height: auto;
-    }
-    .path li {
-      padding-left: 4.25rem;
-    }
-    .path-n {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-    .path p {
-      max-width: 34rem;
-    }
-  }
-
-  .more {
-    margin: 2rem 0 0;
-    font-weight: 600;
-  }
-
-  /* The marks checker on royal blue: the one action on the page. */
-  .marks-band {
-    background: var(--royal);
-    color: var(--on-royal-2);
-  }
-  .marks-grid {
-    display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-  .marks-copy h2 {
-    font-size: var(--fs-2xl);
-  }
-  .marks-copy p {
-    max-width: 30rem;
-  }
-  .marks-copy .small {
-    font-size: var(--fs-sm);
-  }
-  .marks-copy a {
-    color: #fff;
-  }
-  @media (min-width: 1100px) {
-    .marks-grid {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-    }
-  }
-
-  .story {
-    display: grid;
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
-  }
-  .story-photo {
-    aspect-ratio: 4 / 3;
-  }
-  .story h2 {
-    font-size: var(--fs-2xl);
-  }
-  .story p {
-    color: var(--ink-2);
-    max-width: 34rem;
-  }
-  @media (min-width: 900px) {
-    .story {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    }
-  }
-
-  .spaces {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem 1.25rem;
-  }
-  .spaces .photo {
-    aspect-ratio: 4 / 5;
-  }
-  .spaces h3 {
-    margin: 1rem 0 0.25rem;
-    font-size: var(--fs-lg);
-  }
-  .spaces p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-  }
-  @media (max-width: 960px) {
-    .spaces {
-      grid-template-columns: 1fr 1fr;
-    }
-    .spaces .photo {
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  .faq-lead {
-    display: grid;
-    gap: 3rem clamp(2rem, 5vw, 4rem);
-  }
-  .faq-lead h2 {
-    margin-bottom: 1.5rem;
-    font-size: var(--fs-2xl);
-  }
-  @media (min-width: 1000px) {
-    .faq-lead {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    }
-  }
-  /* The cover's condensed type carries through every heading on the page. */
-  h2,
-  .marks-copy h2,
-  .story h2,
-  .faq-lead h2 {
-    font-family: var(--f-display);
-    font-weight: 760;
-    font-stretch: 78%;
-    font-variation-settings: 'wdth' 78;
-    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.75rem);
-    line-height: 0.94;
-    letter-spacing: -0.025em;
-  }
-  .story h2,
-  .faq-lead h2 {
-    font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem);
-  }
-
-  /* Big outlined step numbers, sitting on the line that joins them. */
-  .path::before {
-    top: clamp(2.1rem, 1.4rem + 2vw, 3.3rem);
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--rule-2);
-  }
-  .path-n {
-    display: inline-block;
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: var(--paper);
-    box-shadow: none;
-    padding-right: 0.15em;
-    margin-bottom: 0.75rem;
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
-    font-size: clamp(4.5rem, 2.8rem + 4.6vw, 8rem);
-    line-height: 0.82;
-    color: transparent;
-    -webkit-text-stroke: 2px var(--royal);
-  }
-  .path li:last-child .path-n {
-    color: var(--royal);
-  }
-  .weeks {
-    max-width: 15rem;
-    gap: 5px;
-  }
-  @media (max-width: 960px) {
-    .path::before {
-      display: none;
-    }
-  }
-
-  /* The saree's border also edges the marks band. */
-  .marks-band {
-    position: relative;
-  }
-  .marks-band::before,
-  .marks-band::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 22px;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
-      var(--sky);
-  }
-  .marks-band::before {
-    top: 0;
-    transform: scaleY(-1);
-  }
-  .marks-band::after {
-    bottom: 0;
-  }
-  /* The saree border as the divider wherever a new chapter of the page starts. */
-  .saree-top {
-    position: relative;
-  }
-  .saree-top::before {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 22px;
-    transform: scaleY(-1);
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
-      var(--sky);
-  }
-  .saree-top {
-    padding-top: calc(clamp(3rem, 2rem + 4vw, 6rem) + 22px);
-  }
-
-  /* Programmes: two bold blocks in the two colours of the uniform. */
-  .progs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1.25rem;
-  }
-  .prog {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.75rem, 1.2rem + 2vw, 3rem);
-    border-radius: var(--r-lg);
-    background: var(--sky);
-    color: var(--ink);
-  }
-  .prog--bed {
-    background:
-      radial-gradient(70% 80% at 100% 0%, rgb(34 169 223 / 0.35), rgb(34 169 223 / 0) 70%),
-      var(--royal);
-    color: var(--on-royal-2);
-  }
-  .prog-seats {
-    margin: 0 0 1rem;
-    font-weight: 600;
-  }
-  .prog-seats span {
-    display: block;
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
-    font-size: clamp(5rem, 3.4rem + 5vw, 8.5rem);
-    line-height: 0.8;
-    letter-spacing: -0.03em;
-    color: var(--royal-deep);
-  }
-  .prog--bed .prog-seats span {
-    color: #fff;
-  }
-  .prog h3 {
-    margin: 0 0 1rem;
-    font-family: var(--f-display);
-    font-weight: 760;
-    font-stretch: 78%;
-    font-variation-settings: 'wdth' 78;
-    font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
-    line-height: 1;
-    color: inherit;
-  }
-  .prog--bed h3 {
-    color: #fff;
-  }
-  .prog-for {
-    margin: 0 0 0.6rem;
-    font-size: var(--fs-lg);
-    max-width: 30rem;
-  }
-  .prog-leads {
-    margin: 0 0 1.75rem;
-    font-size: var(--fs-sm);
-    max-width: 30rem;
-    opacity: 0.85;
-  }
-  .prog-actions {
-    margin-top: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
-  }
-  .prog--med .btn--primary {
-    --_bg: var(--royal-deep);
-    --_bd: var(--royal-deep);
-  }
-  .prog-link {
-    font-weight: 600;
-    color: inherit;
-    padding: 0.75rem 0.25rem;
-  }
-  .prog--bed .prog-link {
-    color: #fff;
-  }
-  @media (min-width: 760px) {
-    .progs {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  /* One shared grade so phone photos sit together. */
-  .spaces img,
-  .story-photo img {
-    filter: saturate(0.85) contrast(1.06) brightness(1.02);
-  }
-
-  /* Recognition as four seals: the authority big, its code small. */
-  .seals {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1rem;
-  }
-  .seals li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.75rem 1.5rem 1.5rem;
-    border: 2px solid var(--royal);
-    border-top: 8px solid var(--sky);
-    border-radius: var(--r-lg);
-    background: var(--surface);
-  }
-  .seal-auth {
-    margin: 0.25rem 0 0.35rem;
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
-    font-size: clamp(3rem, 2.2rem + 2.4vw, 4.5rem);
-    line-height: 0.85;
-    letter-spacing: -0.02em;
-    color: var(--royal);
-  }
-  .seal-what {
-    margin: 0 0 0.75rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .seal-code,
-  .seal-detail {
-    margin: 0 0 0.25rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-  .seals a {
-    margin-top: auto;
-    padding-top: 1rem;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-
-  /* Closing: the cover's voice again, over a royal duotone of convocation day. */
-  .closing {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--royal-deep);
-    color: var(--on-royal-2);
-    padding-block: calc(clamp(5rem, 3rem + 8vw, 9rem) + 22px);
-  }
-  .closing::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 22px;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
-      var(--sky);
-  }
-  .closing-photo {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--royal);
-  }
-  .closing-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-    filter: grayscale(1) contrast(1.1) blur(3px);
-    mix-blend-mode: multiply;
-    opacity: 0.55;
-    transform: scale(1.04);
-  }
-  .closing-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--royal-deep) 10%, rgb(17 26 85 / 0.55) 60%, rgb(17 26 85 / 0.2));
-  }
-  .closing-title {
-    margin: 0 0 1.25rem;
-    font-weight: 800;
-    font-stretch: 75%;
-    font-variation-settings: 'wdth' 75;
-    text-transform: uppercase;
-    font-size: clamp(3.75rem, 1.2rem + 9vw, 10rem);
-    line-height: 0.84;
-    letter-spacing: -0.03em;
-    color: #fff;
-    max-width: 9ch;
-  }
-  .closing p {
-    max-width: 30rem;
-    font-size: var(--fs-lg);
-    color: #fff;
-    margin: 0 0 2rem;
-  }
-  .closing-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-  }
-  .closing-link {
-    color: #fff;
-    font-weight: 600;
-    padding: 0.75rem 0;
-  }
-  .closing-link:hover,
-  .prog-link:hover {
-    color: var(--sky-soft);
-  }
-  .prog--med .prog-link:hover {
-    color: var(--royal-deep);
-  }
-
-  /* Medium screens keep the editorial cover but give each course and
-     recognition a readable column instead of stretching a mobile stack. */
-  @media (min-width: 600px) and (max-width: 759px) {
-    .cover-title { font-size: clamp(5rem, 12vw, 6.25rem); }
-    .cover-people { width: min(56%, 22rem); }
-    .cover-copy {
-      width: min(100%, 34rem);
-      align-self: center;
-      margin-top: -0.6rem;
-    }
-    .cover-tag {
-      width: min(calc(100% - 3rem), 31rem);
-      align-self: center;
-      padding: 1rem;
-      margin: 1rem 0 2.5rem;
-    }
-    .cover-actions { gap: 0.6rem 1rem; }
-    .cover-secondary { gap: 0 1.25rem; }
-  }
-  @media (min-width: 760px) and (max-width: 1359px) {
-    .cover-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
-      column-gap: 1rem;
-      row-gap: 1rem;
-      align-items: start;
-      padding-bottom: 2.75rem;
-    }
-    .cover-title {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      align-items: baseline;
-      font-size: clamp(4.6rem, 9.1vw, 8rem);
-      column-gap: 0.18em;
-      padding-bottom: 0.25rem;
-    }
-    .cover-people {
-      grid-column: 1;
-      grid-row: 2 / 4;
-      align-self: end;
-      justify-self: center;
-      width: min(100%, clamp(28rem, 41vw, 34rem));
-      margin: 0;
-    }
-    .cover-copy {
-      grid-column: 2;
-      align-self: end;
-      margin-top: 0;
-      padding: 0 1.4rem 0 0;
-    }
-    .cover-lede { margin-bottom: 0.85rem; }
-    .cover-lede p + p { margin-top: 0.65rem; }
-    .cover-actions { gap: 0.55rem 1rem; }
-    .cover-secondary { gap: 0 1.25rem; }
-    .cover-tag {
-      grid-column: 2;
-      align-self: start;
-      margin: 0 1.4rem 0 0;
-      padding: 0.9rem 1rem 0.4rem;
-      font-size: var(--fs-sm);
-    }
-    .cover-tag strong { font-size: 1.15rem; }
-  }
-  @media (min-width: 600px) and (max-width: 1099px) {
-    .path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-    .path::before { display: none; }
-    .path li { padding-left: 0; }
-    .path-n { position: relative; font-size: clamp(4.5rem, 7.5vw, 6rem); }
-    .path p { max-width: 30ch; }
-  }
+  .prospectus { --section-gap: clamp(3rem,6vw,6rem); }
+  .prospectus h1,.prospectus h2,.prospectus h3 { text-wrap:balance; }
+  .prospectus h1 { font-size:clamp(3.5rem,7.3vw,7.1rem); font-weight:400; line-height:.98; letter-spacing:-.045em; margin:.28em 0; }
+  .prospectus h2 { font-size:clamp(2.15rem,3.8vw,3.9rem); font-weight:400; line-height:1.07; letter-spacing:-.035em; }
+  .prospectus h3 { font-size:clamp(1.3rem,1.7vw,1.75rem); font-weight:500; line-height:1.18; }
+  .prospectus p { max-width:64ch; }
+  .eyebrow { font-family:var(--f-sans); font-size:var(--fs-xs); letter-spacing:.09em; text-transform:uppercase; color:var(--sky-ink); font-weight:650; margin:0 0 1rem; }
+  .small { font-size:var(--fs-sm); color:var(--ink-2); }
+  .chapter { padding-block:var(--section-gap); }
+  .calm { background:var(--paper-2); }
+  .chapter-heading { margin-bottom:clamp(1.8rem,3.5vw,3rem); max-width:52rem; }
+  .chapter-heading p:last-child { color:var(--ink-2); }
+  .actions { display:flex; flex-wrap:wrap; gap:.75rem 1.15rem; align-items:center; }
+  .quiet-link { display:inline-block; margin-top:.5rem; text-underline-offset:4px; font-weight:600; padding:.35rem 0; }
+  .intro { background:var(--paper-2); padding-block:clamp(2.2rem,4.5vw,4.25rem) 0; }
+  .intro-grid { display:grid; gap:2rem; align-items:center; padding-bottom:clamp(2rem,4vw,3rem); }
+  .intro-copy { min-width:0; }
+  .intro-lead { font-size:clamp(1.15rem,1.7vw,1.45rem); line-height:1.5; color:var(--ink); }
+  .intro-detail { color:var(--ink-2); }
+  .intro-photo,.documentary { margin:0; min-width:0; }
+  .intro-photo img,.documentary img,.space-list img { display:block; width:100%; height:auto; filter:saturate(.8) contrast(1.015) brightness(1.01); }
+  .intro-photo img { aspect-ratio:1.3; object-fit:cover; object-position:36% 50%; }
+  .intro-photo figcaption,.documentary figcaption { color:var(--ink-2); font-size:var(--fs-xs); padding:.5rem 0; }
+  .intro-photo figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem 1rem; border-bottom:1px solid var(--rule); }
+  .intro-register { display:grid; gap:.8rem; border-top:1px solid var(--rule-2); padding-block:1.2rem; }
+  .intro-register p { font-size:var(--fs-sm); margin:0; color:var(--ink-2); }
+  .intro-register strong { display:block; color:var(--ink); }
+  .programme-list { display:grid; gap:1.25rem; }
+  .programme { min-width:0; border:1px solid var(--rule); border-top:3px solid var(--royal); padding:clamp(1.4rem,3vw,2.4rem); background:var(--surface); display:grid; gap:1.25rem; }
+  .programme.med { border-top-color:var(--sky-ink); }
+  .programme-mark { font-family:var(--f-display); font-size:clamp(3rem,4vw,4.5rem); line-height:1; color:var(--royal); }
+  .programme-mark span { display:block; font:600 var(--fs-sm)/1.5 var(--f-sans); letter-spacing:.05em; text-transform:uppercase; margin-top:.5rem; }
+  .programme .small { border-top:1px solid var(--rule); padding-top:1rem; margin-top:1rem; }
+  .split { display:grid; gap:clamp(1.8rem,4vw,4rem); align-items:start; }
+  .marks-grid { align-items:center; }
+  .path { list-style:none; padding:0; margin:0 0 1.5rem; }
+  .path li { display:grid; grid-template-columns:2.7rem 1fr; gap:1rem; padding:1rem 0; border-top:1px solid var(--rule); }
+  .path li:last-child { border-bottom:1px solid var(--rule); }
+  .path h3 { margin-bottom:.3rem; font-size:1.35rem; }
+  .path p { margin:0; color:var(--ink-2); }
+  .step-number { font:400 1.4rem/1.3 var(--f-display); color:var(--sky-ink); }
+  .practice-facts { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); margin-top:.8rem; }
+  .practice-facts div { padding:1rem 0; }
+  .practice-facts div+div { padding-left:1rem; border-left:1px solid var(--rule); }
+  .practice-facts strong { display:block; font:400 3rem/1 var(--f-display); color:var(--royal); }
+  .practice-facts span { font-size:var(--fs-sm); }
+  .story-list { display:grid; gap:1.5rem; }
+  .story-row { display:grid; align-items:center; gap:1.5rem; border-top:1px solid var(--rule-2); padding-top:1.5rem; }
+  .story-row .eyebrow { margin-bottom:.6rem; }
+  .spaces-grid { display:grid; gap:2rem; margin-bottom:1rem; }
+  .space-feature h3 { margin-top:1rem; }
+  .space-feature p { color:var(--ink-2); }
+  .space-list { display:grid; gap:1rem; }
+  .space-list article { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); gap:1rem; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--rule); }
+  .space-list img { aspect-ratio:1.4; object-fit:cover; }
+  .space-list h3 { font-size:1.25rem; margin-bottom:.4rem; }
+  .space-list p { font-size:var(--fs-sm); margin:0; color:var(--ink-2); }
+  .register-band,.final-band { background:var(--royal-deep); color:var(--on-royal); }
+  .on-dark .eyebrow { color:var(--sky); }
+  .on-dark p,.on-dark .chapter-heading p:last-child,.on-dark .small,.on-dark figcaption { color:var(--on-royal-2); }
+  .on-dark h2,.on-dark h3,.on-dark a { color:var(--on-royal); }
+  .on-dark .btn--primary { color:var(--royal-deep); }
+  .records { display:grid; gap:0 3rem; }
+  .records article { display:grid; gap:1rem; border-top:1px solid #536579; padding:1.2rem 0; }
+  .records p { margin:0 0 .4rem; }
+  .record-label { font:400 1.55rem/1 var(--f-display); color:var(--sky)!important; }
+  .records h3 { font-size:1.2rem; margin:.5rem 0; }
+  .faq-grid aside { border-top:1px solid var(--rule); padding-top:1.5rem; }
+  .faq-grid aside h2 { font-size:clamp(2rem,3vw,2.7rem); }
+  .close-grid { align-items:center; }
+  .direct { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.2rem; }
+  .wide-only { display:none; }
+  @media(min-width:760px){
+    .intro-grid { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+    .intro-register { grid-template-columns:1.2fr 1fr .85fr; gap:1.25rem; }
+    .intro-register p+p { border-left:1px solid var(--rule); padding-left:1.25rem; }
+    .programme-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .programme { grid-template-columns:1fr; }
+    .split { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .marks-grid { grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); }
+    .story-row { grid-template-columns:minmax(0,.72fr) minmax(0,1fr); gap:3rem; }
+    .spaces-grid { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+    .records { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .records article { grid-template-columns:minmax(0,.65fr) minmax(0,1fr); }
+    .faq-grid { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); }
+    .faq-grid aside { border-top:0; padding-top:0; }
+    .close-grid { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); }
+  }
+  @media(min-width:1100px){ .wide-only {display:inline;} .programme { grid-template-columns:minmax(0,.55fr) minmax(0,1fr); } }
+  @media(max-width:759px){.intro-photo img{aspect-ratio:1.5;} .intro-register{padding-top:1.1rem}.space-list article{grid-template-columns: minmax(0,.7fr) minmax(0,1fr)}.intro .actions .btn{flex-grow:1}.intro .quiet-link{margin-top:1rem}}
 </style>
