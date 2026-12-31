@@ -123,7 +123,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     transition: border-color 200ms var(--ease);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) {
-    --focus: var(--lc-gold);
+    --focus: var(--sky-soft);
   }
   .site-header.scrolled {
     border-bottom-color: var(--line);
@@ -147,7 +147,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo) {
     color: #fff;
-    text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
+    text-shadow: 0 1px 8px rgb(var(--shade-rgb) / 0.65);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
     color: var(--lc-text);
@@ -228,6 +228,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     transition-delay: 0s;
   }
   .mega-inner {
+    --focus: var(--royal);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r);
@@ -287,7 +288,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    border: 1px solid var(--line-2);
+    border: 1px solid var(--line-input);
     background: var(--surface);
     display: grid;
     place-items: center;
