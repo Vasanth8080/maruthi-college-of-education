@@ -1,30 +1,25 @@
-@import '@fontsource-variable/bricolage-grotesque/wdth.css';
-@import '@fontsource-variable/lexend';
+@import '@fontsource-variable/manrope';
 
-/*
- * Maruthi College of Education: "the uniform".
- * Student-teachers here wear a sky-blue and royal-blue saree. The site is built
- * from those two blues, white, and real photographs of the college used large.
- * Royal blue carries the bands and the main action; sky blue is only a highlight.
- */
+
+/* CoE reference-led photographic palette: botanical ink, warm paper and a lightly tinted accent. Existing component token names are retained. */
 :root {
   --paper: #ffffff;
-  --paper-2: #f2f6fb;      /* a cool, sky-tinted section */
+  --paper-2: #f5f2eb;      /* warm neutral tint */
   --surface: #ffffff;
-  --ink: #0e1638;          /* indigo-black, for text */
-  --ink-2: #3a4466;
-  --ink-3: #566080;        /* >=5:1 on white */
-  --rule: #dce3ef;
-  --rule-2: #b9c5da;
-  --royal: #1f2f8f;        /* the saree's royal blue: buttons, links, bands */
-  --royal-2: #17236f;
-  --royal-deep: #111a55;   /* closing band and footer */
-  --sky: #22a9df;          /* the saree's sky blue: highlights and graphics only */
-  --sky-soft: #d7f0fb;
-  --sky-ink: #0b6a93;      /* sky blue dark enough for text on white */
-  --sky-mark: #1689bb;     /* sky blue for marks that carry meaning (3:1 on white) */
+  --ink: #243b32;          /* botanical ink */
+  --ink-2: #43574d;
+  --ink-3: #52655a;        /* >=5:1 on white */
+  --rule: #e1e5dc;
+  --rule-2: #c2c9bd;
+  --royal: #29483e;        /* principal action and link colour */
+  --royal-2: #213a32;
+  --royal-deep: #213a33;   /* closing band and footer */
+  --sky: #cfdfb9;          /* soft action accent */
+  --sky-soft: #e1e9d8;
+  --sky-ink: #43624d;      /* accent text on white */
+  --sky-mark: #5b795e;     /* accent marks */
   --on-royal: #ffffff;
-  --on-royal-2: #c9d3f5;
+  --on-royal-2: #e4ece6;
   --error: #b3261e;
   --ok: #1d7a4a;
 
@@ -44,14 +39,14 @@
   --brand-green-on-dark: var(--sky);
   --lc-ink: var(--royal-deep);
   --lc-ink-2: var(--royal);
-  --lc-ink-3: #0c1342;
+  --lc-ink-3: #172e26;
   --lc-gold: var(--sky);
   --lc-text: var(--on-royal);
   --lc-text-2: var(--on-royal-2);
   --lc-muted: var(--on-royal-2);
-  --frame-rgb: 17 26 85;
-  --shade-rgb: 14 22 56;
-  --gold-rgb: 34 169 223;
+  --frame-rgb: 33 58 51;
+  --shade-rgb: 36 59 50;
+  --gold-rgb: 207 223 185;
   /* Old notebook names, kept so nothing breaks. */
   --board: var(--royal-deep);
   --board-2: var(--royal);
@@ -63,11 +58,10 @@
   --pending-bg: #fff4d6;
   --pending-ink: #7a5300;
 
-  /* Type: Bricolage Grotesque for headlines, Lexend (drawn from research on
-     reading fluency) for everything people read. */
-  --f-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Manrope: shared contemporary digital typography from the approved pilot. */
+  --f-display: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
   --f-serif: var(--f-display);
-  --f-sans: 'Lexend Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-hand: var(--f-sans);
   --fs-xs: 0.8125rem;
   --fs-sm: 0.90625rem;
@@ -82,7 +76,7 @@
   --r-sm: 8px;
   --r: 14px;
   --r-lg: 22px;
-  --shadow: 0 1px 2px rgb(14 22 56 / 0.06), 0 12px 32px -16px rgb(14 22 56 / 0.18);
+  --shadow: 0 1px 2px rgb(36 59 50 / 0.06), 0 12px 32px -16px rgb(36 59 50 / 0.18);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
 }
