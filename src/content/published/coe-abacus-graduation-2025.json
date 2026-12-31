@@ -1,0 +1,30 @@
+{
+  "id": "coe-abacus-graduation-2025",
+  "slug": "coe-abacus-graduation-2025",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Abacus course graduation day",
+  "summary": "Students who finished the abacus course received medals at a graduation day at the college on 29 May 2025.",
+  "body": [
+    "Students who finished the abacus course received medals at a graduation day held at Maruthi College of Education on 29 May 2025."
+  ],
+  "eventDate": "2025-05-29",
+  "publishedAt": "2025-05-29",
+  "updatedAt": "2026-12-31",
+  "images": [
+    {
+      "src": "/images/news/coe/abacus-convocation-2025.webp",
+      "alt": "Graduates in black gowns holding medals, with faculty in blue gowns and a guest, in front of the college's graduation banner",
+      "isHero": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "photo-set",
+      "label": "Photos sent by the college office, 31 December 2026"
+    }
+  ],
+  "reviewNote": "Date from the file name, matching the camera date. Location data removed."
+}

@@ -30,7 +30,7 @@ export const educationFaqs: Faq[] = [
   {
     q: 'Will I teach in a real school during the course?',
     a: ok(
-      'Yes. The two-year B.Ed includes 20 weeks in schools: 4 weeks watching classes in the first year and 16 weeks teaching with supervision in the second.',
+      'Yes. In the third semester you spend 16 weeks (at least 80 working days) in a Government or Government-aided school, teaching lessons at two class levels with a teacher supervising. Before that you practise micro-teaching and watch demonstration lessons in college.',
       'NCTE Regulations 2014',
     ),
   },

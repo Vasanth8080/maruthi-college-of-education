@@ -29,8 +29,8 @@ const extra: Record<string, { forWhom: string; leads: string }> = {
 
 const path = [
   { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
-  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practise lessons with your classmates. Then 4 weeks in a school, watching classes.', weeks: 4 },
-  { title: 'B.Ed, second year', text: '16 weeks in a school, teaching your own lessons with a teacher guiding you.', weeks: 16 },
+  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practise short lessons with your classmates. You also watch demonstration lessons.' },
+  { title: 'B.Ed, second year', text: '16 weeks in a Government or aided school in the third semester, teaching your own lessons with a teacher guiding you.', weeks: 16 },
   { title: 'Your own classroom', text: 'Explore eligible teaching posts and the tests required for them, or go on to M.Ed.' },
 ];
 
@@ -57,7 +57,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education near Attur, Salem: NCTE recognised, TNTEU affiliated. Two-year B.Ed with 20 weeks in schools, and a two-year M.Ed."
+  description="Maruthi College of Education near Attur, Salem: NCTE recognised, TNTEU affiliated. Two-year B.Ed with a 16-week school internship, and a two-year M.Ed."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
   <section class="cover" aria-labelledby="hero-h">
@@ -76,7 +76,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       />
       <div class="cover-copy">
         <div class="cover-lede">
-          <p><strong>Two-year B.Ed for graduates</strong><br />20 weeks in schools: 4 weeks watching classes, 16 weeks teaching with supervision.</p>
+          <p><strong>Two-year B.Ed for graduates</strong><br />16 weeks teaching in a school, with a teacher supervising.</p>
           <p><strong>Two-year M.Ed for B.Ed holders</strong></p>
         </div>
         <div class="cover-actions">
@@ -89,7 +89,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       </div>
       <div class="cover-tag">
         <strong>NCTE recognised, TNTEU affiliated</strong>
-        <p>2021 sanctioned intake: 100 B.Ed, 50 M.Ed. Near Attur, Salem, since 2007.</p>
+        <p>Affiliated for 2025–26 to 2027–28: 100 B.Ed and 50 M.Ed seats. Near Attur, Salem, since 2007.</p>
         <a class="cover-phone" href={`tel:${phone.tel}`}>Call {phone.display}</a>
       </div>
       <div class="cover-border" aria-hidden="true"></div>
@@ -101,7 +101,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container">
       <div class="section-head">
         <h2 id="path-h">From your degree to your own classroom</h2>
-        <p>The B.Ed takes two years and includes 20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision.</p>
+        <p>The B.Ed takes two years. In the third semester you spend 16 weeks teaching in a school, with a teacher supervising.</p>
       </div>
       <ol class="path" data-path>
         {path.map((step, i) => (

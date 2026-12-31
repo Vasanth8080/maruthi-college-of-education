@@ -29,7 +29,7 @@ export const admissions: Record<InstitutionId, AdmissionInfo> = {
       {
         route: 'M.Ed (2 Years)',
         detail:
-          'A recognised B.Ed degree (or equivalent) and the minimum marks and selection criteria in the applicable university guidelines. Confirm the current requirements with the college.',
+          'A B.Ed, B.A.B.Ed, B.Sc.B.Ed or B.El.Ed degree with at least 50% marks (theory and practicum together), and the selection criteria in the university guidelines for the year. Confirm the current requirements with the college.',
       },
     ],
     documents: [...commonDocs, 'Degree certificate / provisional certificate', 'Consolidated mark sheet of the degree'],

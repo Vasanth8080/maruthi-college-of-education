@@ -1,0 +1,30 @@
+{
+  "id": "coe-drug-awareness-2025",
+  "slug": "coe-drug-awareness-2025",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Drug abuse awareness programme and pledge",
+  "summary": "Student-teachers took a pledge against drug abuse at an awareness programme held with the Gandhi Peace Centre on 29 December 2025.",
+  "body": [
+    "Student-teachers and staff of Maruthi College of Education took a pledge against drug abuse at an awareness programme held in the college seminar hall with the Gandhi Peace Centre on 29 December 2025."
+  ],
+  "eventDate": "2025-12-29",
+  "publishedAt": "2025-12-29",
+  "updatedAt": "2026-12-31",
+  "images": [
+    {
+      "src": "/images/news/coe/anti-drug-pledge-2025.webp",
+      "alt": "Student-teachers standing with arms outstretched, taking the pledge in the seminar hall, with the programme banner behind the speakers",
+      "isHero": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "photo-set",
+      "label": "Photos sent by the college office, 31 December 2026"
+    }
+  ],
+  "reviewNote": "Date from the file name, matching the camera date. Location data removed from the photo."
+}

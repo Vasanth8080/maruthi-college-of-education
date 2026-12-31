@@ -13,12 +13,17 @@
   ],
   "eventDate": "2026-07-26",
   "publishedAt": "2026-07-26",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-31",
   "images": [
+    {
+      "src": "/images/news/coe/convocation-2026-ceremony.webp",
+      "alt": "Guests and the Principal on stage in academic robes as a graduate holds her degree certificate",
+      "isHero": true
+    },
     {
       "src": "/images/news/coe/convocation-2026-stage.webp",
       "alt": "Guests, management and faculty in academic robes at the ninth convocation",
-      "isHero": true
+      "caption": "Guests, management and faculty on stage"
     },
     {
       "src": "/images/news/coe/convocation-2026-degree.webp",
@@ -41,6 +46,10 @@
       "kind": "staff-entry",
       "label": "News page, maruthicollegeedu.org",
       "url": "https://maruthicollegeedu.org/news.html"
+    },
+    {
+      "kind": "photo-set",
+      "label": "Photo sent by the college office, 31 December 2026"
     }
   ],
   "reviewNote": "Taken from the college's own news page, checked 22 Dec 2026."

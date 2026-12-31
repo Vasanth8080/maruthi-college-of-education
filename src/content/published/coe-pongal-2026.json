@@ -1,0 +1,30 @@
+{
+  "id": "coe-pongal-2026",
+  "slug": "coe-pongal-2026",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Pongal in the college courtyard, 2026",
+  "summary": "Student-teachers and staff celebrated Pongal in the college courtyard in January 2026.",
+  "body": [
+    "Student-teachers and staff of Maruthi College of Education celebrated Pongal in the college courtyard, around the Pongal pot and kolam, before the January 2026 holidays."
+  ],
+  "eventDate": "2026-01-13",
+  "publishedAt": "2026-01-13",
+  "updatedAt": "2026-12-31",
+  "images": [
+    {
+      "src": "/images/news/coe/pongal-2026.webp",
+      "alt": "Student-teachers in sarees and staff standing around the Pongal pot and a kolam in the college courtyard",
+      "isHero": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "photo-set",
+      "label": "Photos sent by the college office, 31 December 2026"
+    }
+  ],
+  "reviewNote": "Date from the camera, 13 January 2026; the file name gives only the year."
+}

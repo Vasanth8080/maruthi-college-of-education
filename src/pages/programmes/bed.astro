@@ -9,9 +9,13 @@ import { admissions } from '../../data/admissions';
 import { v } from '../../lib/verify';
 import { photos } from '../../data/media';
 import { bedGuide } from '../../data/bedGuide';
+import { affiliation, results } from '../../data/disclosures';
 
 const p = educationProgrammes.find((x) => x.id === 'bed')!;
 const recognition = educationRecognition.bed;
+// The seven teaching subjects in the college office's B.Ed sheet (Dec 2026).
+const offered = ['Tamil', 'English', 'Mathematics', 'Physical Science', 'Biological Science', 'History', 'Computer Science'];
+const subjects = bedGuide.subjects.filter((s) => offered.includes(s.teach));
 ---
 
 <BaseLayout
@@ -39,7 +43,7 @@ const recognition = educationRecognition.bed;
     </dl>
     <p class="fine">
       Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference}, {recognition.order})</a> and{' '}
-      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation, intake and vacancies with the college office.
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. TNTEU continued the college’s affiliation for 2025–26 to 2027–28 at 100 B.Ed seats (order of {affiliation.date}). Ask the college office about vacancies.
     </p>
   </Section>
 
@@ -47,8 +51,27 @@ const recognition = educationRecognition.bed;
     <div class="grid grid-3">
       <div class="card"><h3>Understand the learner</h3><p>Explore how children think, learn and respond differently to the same lesson.</p></div>
       <div class="card"><h3>Develop your teaching craft</h3><p>Learn to plan lessons, explain ideas clearly, use teaching aids and check whether students understand.</p></div>
-      <div class="card"><h3>Practise in schools</h3><p>20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
+      <div class="card"><h3>Practise in schools</h3><p>16 weeks teaching in a Government or aided school in the third semester, with a teacher supervising.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
     </div>
+  </Section>
+
+  <Section variant="alt" title="How the two years run" intro="Four semesters of 100 working days each, under the TNTEU B.Ed regulations.">
+    <dl class="facts-row">
+      <div><dt>Attendance</dt><dd>85% in each semester</dd></div>
+      <div><dt>Credits</dt><dd>100: 75 theory, 25 practicum</dd></div>
+      <div><dt>Marks</dt><dd>2,000: 1,500 theory, 500 practicum</dd></div>
+      <div><dt>Time to finish</dt><dd>Within 5 years of joining</dd></div>
+    </dl>
+    <p class="fine">With a medical reason, the university can accept attendance down to 75% (TNTEU Syndicate decision of 20 August 2020). Source: the college office’s B.Ed information sheet, December 2026.</p>
+  </Section>
+
+  <Section title="Last batch’s results" intro={`B.Ed ${results.bed.batch} batch, university examinations.`}>
+    <dl class="facts-row results">
+      <div><dt>Passed</dt><dd>{results.bed.passed} of {results.bed.appeared} ({results.bed.percent})</dd></div>
+      <div><dt>First class with distinction</dt><dd>{results.bed.distinction}</dd></div>
+      <div><dt>First class</dt><dd>{results.bed.firstClass}</dd></div>
+    </dl>
+    <p class="fine">Source: {results.source}.</p>
   </Section>
 
   <Section variant="alt" title="Why teach?">
@@ -67,11 +90,11 @@ const recognition = educationRecognition.bed;
     </div>
   </Section>
 
-  <Section variant="alt" id="subjects" title="Which subject will you teach?" intro="Your degree decides the school subject you train in.">
+  <Section variant="alt" id="subjects" title="Which subject will you teach?" intro="Your degree decides the school subject you train in. The college offers these seven.">
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Your degree</th><th scope="col">You train to teach</th></tr></thead>
-        <tbody>{bedGuide.subjects.map((s) => <tr><td>{s.degrees}</td><th scope="row">{s.teach}</th></tr>)}</tbody>
+        <tbody>{subjects.map((s) => <tr><td>{s.degrees}</td><th scope="row">{s.teach}</th></tr>)}</tbody>
       </table>
     </div>
     <p class="ask">Subjects and seats differ from year to year. <a href="/admissions/#enquire">Ask us</a> which subjects have seats this year.</p>
@@ -102,6 +125,7 @@ const recognition = educationRecognition.bed;
 <style>
   .fine { font-size: var(--fs-xs); color: var(--ink-3); max-width: 48rem; margin: 2rem 0 0; }
   .count { margin-top: 2.5rem; }
+  .results dd { font-size: var(--fs-lg, 1.25rem); }
   tbody th { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--ink); background: none; }
   tbody tr:last-child th { border-bottom: 0; }
   .ask { margin: 1.25rem 0 0; }
