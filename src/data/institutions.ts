@@ -11,7 +11,7 @@ export const institutions: Institution[] = [
     active: true,
     proposition: 'B.Ed with school teaching practice; M.Ed with education research and professional development.',
     summary:
-      'Teacher education for graduates (B.Ed) and B.Ed holders (M.Ed). B.Ed students develop classroom practice through at least 20 weeks of school internships; M.Ed students deepen their understanding of research, curriculum and education.',
+      'Teacher education for graduates (B.Ed) and B.Ed holders (M.Ed). B.Ed students spend 20 weeks in schools, 4 watching classes and 16 teaching with supervision; M.Ed students deepen their understanding of research, curriculum and education.',
     url: '/',
     admissionsUrl: '/admissions/',
     accent: 'var(--c-edu)',

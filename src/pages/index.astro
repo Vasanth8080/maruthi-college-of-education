@@ -29,9 +29,9 @@ const extra: Record<string, { forWhom: string; leads: string }> = {
 
 const path = [
   { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
-  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practise lessons on your classmates. Then about 4 weeks in a school, watching classes.', weeks: 4 },
-  { title: 'B.Ed, second year', text: 'About 16 weeks in a school, teaching your own lessons with a mentor beside you.', weeks: 16 },
-  { title: 'Your own classroom', text: 'Ready for the TNTET or CTET and for teaching posts, or for the M.Ed.' },
+  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practice lessons with your classmates. Then 4 weeks in a school, watching classes.', weeks: 4 },
+  { title: 'B.Ed, second year', text: '16 weeks in a school, teaching your own lessons with a teacher guiding you.', weeks: 16 },
+  { title: 'Your own classroom', text: 'You can sit the TNTET or CTET, apply for teaching posts, or go on to the M.Ed.' },
 ];
 
 const spaces = [
@@ -42,10 +42,10 @@ const spaces = [
 ];
 
 const register = [
-  { auth: 'NCTE', what: 'B.Ed recognised', code: `Code ${educationRecognition.bed.reference}`, detail: `${educationRecognition.bed.intake} seats, continued ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf, link: 'View the order' },
-  { auth: 'NCTE', what: 'M.Ed recognised', code: `Code ${educationRecognition.med.reference}`, detail: `${educationRecognition.med.intake} seats, continued ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf, link: 'View the order' },
+  { auth: 'NCTE', what: 'B.Ed recognised', code: `Code ${educationRecognition.bed.reference}`, detail: `${educationRecognition.bed.intake} seats sanctioned, order of ${educationRecognition.bed.order}`, href: educationRecognition.bed.continuationPdf, link: 'View the order' },
+  { auth: 'NCTE', what: 'M.Ed recognised', code: `Code ${educationRecognition.med.reference}`, detail: `${educationRecognition.med.intake} seats sanctioned, order of ${educationRecognition.med.order}`, href: educationRecognition.med.continuationPdf, link: 'View the order' },
   { auth: 'TNTEU', what: 'Affiliated university', code: 'Tamil Nadu Teachers Education University, Chennai', detail: '', href: '/mandatory-disclosures/', link: 'Disclosures' },
-  { auth: 'NAAC', what: `${recognitionSummary.naacGrade}`, code: `Awarded in ${recognitionSummary.naacYear}`, detail: '', href: '/naac/', link: 'NAAC details' },
+  { auth: 'NAAC', what: 'B grade', code: `Awarded in ${recognitionSummary.naacYear}`, detail: '', href: '/naac/', link: 'NAAC details' },
 ];
 
 const faqs = marketingEducationFaqs.flatMap((f) => {
@@ -57,7 +57,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education near Attur, Salem: NCTE recognised and TNTEU affiliated, offering a two-year B.Ed with 20 weeks of school-based experience and a two-year M.Ed."
+  description="Maruthi College of Education near Attur, Salem: NCTE recognised, TNTEU affiliated. Two-year B.Ed with 20 weeks in schools, and a two-year M.Ed."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
   <section class="cover" aria-labelledby="hero-h">
@@ -76,11 +76,11 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       />
       <div class="cover-copy">
         <div class="cover-lede">
-          <p><strong>Two-year B.Ed for graduates</strong><br />20+ weeks of school-based experience: 4 weeks of observation, 16 of supervised teaching.</p>
+          <p><strong>Two-year B.Ed for graduates</strong><br />20 weeks in schools: 4 weeks watching classes, 16 weeks teaching with supervision.</p>
           <p><strong>Two-year M.Ed for B.Ed holders</strong></p>
         </div>
         <div class="cover-actions">
-          <a class="btn btn--primary btn--lg" href="#marks">Check B.Ed eligibility</a>
+          <a class="btn btn--primary btn--lg" href="#marks">Check your B.Ed marks</a>
           <div class="cover-secondary">
             <a class="cover-link" href="/programmes/med/">Explore M.Ed</a>
             <a class="cover-link" href="/admissions/#enquire">Admission enquiry</a>
@@ -101,7 +101,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container">
       <div class="section-head">
         <h2 id="path-h">From your degree to your own classroom</h2>
-        <p>The B.Ed takes two years. You spend more of the second year in schools than in college.</p>
+        <p>The B.Ed takes two years and includes 20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision.</p>
       </div>
       <ol class="path" data-path>
         {path.map((step, i) => (
@@ -125,8 +125,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   <section class="section marks-band on-dark" id="marks" aria-labelledby="marks-h">
     <div class="container marks-grid">
       <div class="marks-copy">
-        <h2 id="marks-h">Do your marks meet the B.Ed minimum?</h2>
-        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}.</p>
+        <h2 id="marks-h">B.Ed marks check</h2>
+        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}. This checks marks only: the office confirms full eligibility when you apply.</p>
         <p class="small">Marks are not rounded up, so 44.9% does not count as 45%. <a href="/programmes/bed/#eligibility">Full eligibility and special cases</a></p>
       </div>
       <MarksChecker />
@@ -148,7 +148,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
             <p class="prog-leads">{extra[p.id].leads}</p>
             <div class="prog-actions">
               <a class="btn btn--primary" href={p.url}>{p.id === 'bed' ? 'B.Ed details' : 'M.Ed details'}</a>
-              <a class="prog-link" href={p.id === 'bed' ? '#marks' : '/programmes/med/#eligibility'}>Check eligibility</a>
+              <a class="prog-link" href={p.id === 'bed' ? '#marks' : '/programmes/med/#eligibility'}>{p.id === 'bed' ? 'Check your marks' : 'M.Ed eligibility'}</a>
             </div>
           </li>
         ))}
@@ -164,7 +164,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <div>
         <h2 id="ennum-h">Student-teachers testing reading in village schools</h2>
         <p>In 2024, for the State’s Ennum Ezhuthum programme, our B.Ed students checked young children’s reading and number skills in local government schools.</p>
-        <p>Later that year they assessed pupils across Salem district for the National Achievement Survey: a close look at how learning is measured, and at what children in different classrooms need.</p>
+        <p>In November 2024, DIET faculty trained them for the national school survey, PARAKH Rashtriya Sarvekshan, held on 4 December 2024 for Classes 3, 6 and 9. It was a close look at how learning is measured.</p>
         <p class="more"><a href="/news/coe-ennum-ezhuthum-2024/">Read the story</a></p>
       </div>
     </div>
@@ -233,7 +233,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <h2 id="close-h" class="closing-title">Your turn to teach</h2>
       <p>Bring your mark sheets and we will go through them with you. Call the office to fix a time to visit.</p>
       <div class="closing-actions">
-        <a class="btn btn--primary btn--lg" href="#marks">Check B.Ed eligibility</a>
+        <a class="btn btn--primary btn--lg" href="#marks">Check your B.Ed marks</a>
         <a class="closing-link" href="/admissions/#enquire">Admission enquiry</a>
         <a class="closing-link" href={`tel:${phone.tel}`}>Call {phone.display}</a>
         <a class="closing-link" href={visitUrl}>WhatsApp</a>

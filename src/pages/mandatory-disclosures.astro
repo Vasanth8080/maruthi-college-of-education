@@ -6,6 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import NeedNotes from '../components/NeedNotes.astro';
 import {
   governingBody,
+  governingBodySource,
   instructionalFacilityRows,
   landAndBuildingRows,
   publishedDocuments,
@@ -14,7 +15,6 @@ import {
   type StatutoryDocument,
 } from '../data/disclosures';
 import { educationRecognition, educationRecognitionSource } from '../data/programmes';
-import { showPending } from '../lib/verify';
 import { site } from '../data/site';
 
 const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Staff & Library', 'Safety & Publications'];
@@ -43,9 +43,10 @@ const grouped = categories
         </thead>
         <tbody>
           <tr><th scope="row">NCTE institution code</th><td>{educationRecognition.bed.reference}</td><td>{educationRecognition.med.reference}</td></tr>
-          <tr><th scope="row">Sanctioned intake</th><td>{educationRecognition.bed.intake} seats</td><td>{educationRecognition.med.intake} seats</td></tr>
-          <tr><th scope="row">First NCTE order</th><td>{recognitionSummary.ncteInitialOrder}, dated {recognitionSummary.ncteInitialDate}</td><td>See continuation order</td></tr>
-          <tr><th scope="row">Latest order on file</th><td>{educationRecognition.bed.order}</td><td>{educationRecognition.med.order}</td></tr>
+          <tr><th scope="row">Sanctioned intake (NCTE)</th><td>{educationRecognition.bed.intake} seats a year</td><td>{educationRecognition.med.intake} seats a year</td></tr>
+          <tr><th scope="row">First NCTE order</th><td>{recognitionSummary.ncteInitialOrder}, dated 24 Oct 2006 (one-year B.Ed)</td><td>{recognitionSummary.medInitialOrder}, dated 1 Mar 2017</td></tr>
+          <tr><th scope="row">Two-year B.Ed order</th><td>Revised order dated {recognitionSummary.bedTwoYearOrder}, from 2015–16</td><td>Two years from the start</td></tr>
+          <tr><th scope="row">Latest order on file</th><td>Continuation order, {educationRecognition.bed.order}. <a href={educationRecognition.bed.continuationPdf}>View the PDF</a></td><td>Continuation order, {educationRecognition.med.order}. <a href={educationRecognition.med.continuationPdf}>View the PDF</a></td></tr>
           <tr><th scope="row">Affiliating university</th><td colspan="2">{recognitionSummary.affiliation}</td></tr>
           <tr><th scope="row">Managed by</th><td colspan="2">{recognitionSummary.trust}</td></tr>
         </tbody>
@@ -113,17 +114,14 @@ const grouped = categories
     <NeedNotes ids={['edu-committees']} />
   </Section>
 
-  {showPending && (
-    <Section id="governing-body" variant="alt" title="Trust governing body">
-      <p class="notice"><span class="pending">Pending</span> Shown in preview only. The Trust lists on maruthicollegeedu.org and maruthipolytechnic.com disagree; this table appears on the live site once the Trust confirms the current list.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Name</th><th scope="col">Designation</th></tr></thead>
-          <tbody>{governingBody.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
-        </table>
-      </div>
-    </Section>
-  )}
+  <Section id="governing-body" variant="alt" title="Trust governing body" intro={governingBodySource + '.'}>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Designation</th></tr></thead>
+        <tbody>{governingBody.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </Section>
 
   <CtaBand
     headline="Need an official document?"

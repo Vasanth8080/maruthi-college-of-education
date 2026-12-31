@@ -12,12 +12,12 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
 
 <BaseLayout
   title="NAAC & Quality"
-  description="NAAC accreditation history, Quality Policy, vision and mission, and TNTEU affiliation records of Maruthi College of Education."
+  description="NAAC B grade awarded in 2013–14, the Quality Policy, vision and mission, and TNTEU affiliation records of Maruthi College of Education."
   crumbs={[{ label: 'NAAC & Quality' }]}
 >
   <PageHero
     title="Accreditation and quality"
-    lede={`The National Assessment and Accreditation Council (NAAC) accredited Maruthi College of Education with ‘B’ Grade in ${recognitionSummary.naacYear}. The college works to a published Quality Policy and to the norms of NCTE and TNTEU.`}
+    lede={`The National Assessment and Accreditation Council (NAAC) awarded Maruthi College of Education a B grade in ${recognitionSummary.naacYear}. The college works to its published Quality Policy and to NCTE and TNTEU norms.`}
     primary={{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/' }}
     image={photos.eduBuilding.src}
     imageAlt={photos.eduBuilding.alt}
@@ -28,8 +28,8 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
       <table>
         <tbody>
           <tr><th scope="row">Accrediting body</th><td>National Assessment and Accreditation Council (NAAC), Bengaluru</td></tr>
-          <tr><th scope="row">Grade awarded</th><td>‘B’ Grade</td></tr>
-          <tr><th scope="row">Academic year</th><td>{recognitionSummary.naacYear}</td></tr>
+          <tr><th scope="row">Grade awarded</th><td>B grade</td></tr>
+          <tr><th scope="row">Year awarded</th><td>{recognitionSummary.naacYear}</td></tr>
           <tr><th scope="row">Recognition</th><td>NCTE ({recognitionSummary.bedCode} for B.Ed)</td></tr>
           <tr><th scope="row">Affiliation</th><td>{recognitionSummary.affiliation}</td></tr>
         </tbody>

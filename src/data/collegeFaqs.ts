@@ -30,7 +30,7 @@ export const educationFaqs: Faq[] = [
   {
     q: 'Will I teach in a real school during the course?',
     a: ok(
-      'Yes. The two-year B.Ed includes at least 20 weeks in schools: about four in the first year and sixteen in the second.',
+      'Yes. The two-year B.Ed includes 20 weeks in schools: 4 weeks watching classes in the first year and 16 weeks teaching with supervision in the second.',
       'NCTE Regulations 2014',
     ),
   },

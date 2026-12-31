@@ -19,7 +19,7 @@ const commonDocs = [
 export const admissions: Record<InstitutionId, AdmissionInfo> = {
   'college-of-education': {
     intro:
-      'Selection is strictly on merit basis with due importance to co-curricular and extra-curricular activities, following Tamil Nadu Teachers Education University (TNTEU) norms. Enquire about B.Ed for eligible graduates or M.Ed for eligible B.Ed holders.',
+      'Students are selected on merit, under the Tamil Nadu Government and TNTEU rules for the year. Graduates can enquire about the B.Ed, and B.Ed holders about the M.Ed.',
     eligibility: [
       {
         route: 'B.Ed (2 Years)',
