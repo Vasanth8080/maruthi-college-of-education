@@ -57,7 +57,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 <BaseLayout
   title="Home"
   seoTitle="Maruthi College of Education | B.Ed & M.Ed near Attur, Salem"
-  description="Maruthi College of Education (Est. 2007, NCTE recognised, TNTEU affiliated): B.Ed with at least 20 weeks of teaching practice in schools, and M.Ed, near Attur, Salem."
+  description="Maruthi College of Education near Attur, Salem: NCTE recognised and TNTEU affiliated, offering a two-year B.Ed with 20 weeks of school-based experience and a two-year M.Ed."
   jsonLd={faqJsonLd(marketingEducationFaqs)}
 >
   <section class="cover" aria-labelledby="hero-h">
@@ -75,13 +75,23 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         decoding="async"
       />
       <div class="cover-copy">
-        <p class="cover-lede">A two-year B.Ed with at least 20 weeks teaching in real schools, and an M.Ed for the next step.</p>
+        <div class="cover-lede">
+          <p><strong>Two-year B.Ed for graduates</strong><br />20+ weeks of school-based experience: 4 weeks of observation, 16 of supervised teaching.</p>
+          <p><strong>Two-year M.Ed for B.Ed holders</strong></p>
+        </div>
         <div class="cover-actions">
-          <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
-          <a class="cover-link" href="/admissions/#enquire">Admission enquiry</a>
+          <a class="btn btn--primary btn--lg" href="#marks">Check B.Ed eligibility</a>
+          <div class="cover-secondary">
+            <a class="cover-link" href="/programmes/med/">Explore M.Ed</a>
+            <a class="cover-link" href="/admissions/#enquire">Admission enquiry</a>
+          </div>
         </div>
       </div>
-      <p class="cover-tag"><strong>100 B.Ed and 50 M.Ed seats</strong> Recognised by NCTE, affiliated to TNTEU, Chennai. Near Attur, Salem, since 2007.</p>
+      <div class="cover-tag">
+        <strong>NCTE recognised, TNTEU affiliated</strong>
+        <p>Sanctioned intake: 100 B.Ed, 50 M.Ed. Near Attur, Salem, since 2007.</p>
+        <a class="cover-phone" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+      </div>
       <div class="cover-border" aria-hidden="true"></div>
     </div>
   </section>
@@ -223,7 +233,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <h2 id="close-h" class="closing-title">Your turn to teach</h2>
       <p>Bring your mark sheets and we will go through them with you. Call the office to fix a time to visit.</p>
       <div class="closing-actions">
-        <a class="btn btn--primary btn--lg" href="#marks">Check if you can join</a>
+        <a class="btn btn--primary btn--lg" href="#marks">Check B.Ed eligibility</a>
         <a class="closing-link" href="/admissions/#enquire">Admission enquiry</a>
         <a class="closing-link" href={`tel:${phone.tel}`}>Call {phone.display}</a>
         <a class="closing-link" href={visitUrl}>WhatsApp</a>
@@ -258,7 +268,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     isolation: isolate;
     overflow: hidden;
     border-radius: clamp(18px, 1rem + 1vw, 32px);
-    min-height: clamp(36rem, 30rem + 22vw, 52rem);
+    min-height: clamp(34rem, calc(100svh - 6rem), 46rem);
     background:
       radial-gradient(60% 55% at 50% 92%, rgb(34 169 223 / 0.55), rgb(34 169 223 / 0) 70%),
       radial-gradient(90% 70% at 50% 110%, #2b49c4, rgb(43 73 196 / 0) 70%),
@@ -306,7 +316,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     left: 50%;
     bottom: 0;
     translate: -50% 0;
-    height: 87%;
+    height: 84%;
     width: auto;
     max-width: none;
     pointer-events: none;
@@ -316,14 +326,29 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     position: absolute;
     z-index: 3;
     left: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-    bottom: clamp(2.75rem, 2rem + 3vw, 5rem);
+    bottom: clamp(2.25rem, 1.75rem + 1vw, 3rem);
     max-width: min(19rem, 24vw);
   }
   .cover-lede {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1rem;
     color: #fff;
-    font-size: var(--fs-lg);
-    line-height: 1.5;
+    font-size: var(--fs-base);
+    line-height: 1.45;
+  }
+  .cover-lede p {
+    margin: 0;
+  }
+  .cover-lede p + p {
+    margin-top: 0.65rem;
+  }
+  .cover-lede strong {
+    font-weight: 700;
+  }
+  .cover-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
   }
   .cover-actions {
     display: flex;
@@ -339,7 +364,10 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   .cover-link {
     color: #fff;
     font-weight: 600;
-    padding: 0.75rem 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0;
   }
   .cover-link:hover {
     color: var(--sky-soft);
@@ -348,7 +376,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     position: absolute;
     z-index: 3;
     right: clamp(1rem, 0.4rem + 2vw, 2.5rem);
-    bottom: clamp(2.75rem, 2rem + 3vw, 5rem);
+    bottom: clamp(2.25rem, 1.75rem + 1vw, 3rem);
     max-width: 15rem;
     margin: 0;
     padding: 1.1rem 1.2rem 1rem;
@@ -369,6 +397,20 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     font-variation-settings: 'wdth' 78;
     font-size: 1.35rem;
     line-height: 1.05;
+  }
+  .cover-tag p {
+    margin: 0;
+  }
+  .cover-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.3rem;
+    color: #fff;
+    font-weight: 650;
+  }
+  .cover-phone:hover {
+    color: var(--sky-soft);
   }
   /* The sky-blue border woven along the edge of the uniform saree. */
   .cover-border {
@@ -391,7 +433,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     .cover-title {
       flex-direction: column;
       align-items: center;
-      font-size: clamp(5rem, 1rem + 19vw, 11rem);
+      font-size: clamp(4.2rem, 0.8rem + 15.8vw, 10.5rem);
       line-height: 0.8;
     }
     .cover-people {
@@ -400,11 +442,11 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       translate: none;
       align-self: center;
       height: auto;
-      width: min(94%, 34rem);
+      width: min(66%, 29rem);
       margin-top: -0.4em;
       -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
       mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
-      font-size: clamp(5rem, 1rem + 19vw, 11rem);
+      font-size: clamp(4.2rem, 0.8rem + 15.8vw, 10.5rem);
     }
     .cover-copy,
     .cover-tag {
@@ -415,13 +457,34 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       max-width: none;
     }
     .cover-copy {
-      margin-top: -2rem;
+      margin-top: -1.2rem;
       padding: 0 clamp(1rem, 0.4rem + 2vw, 2.5rem);
       z-index: 3;
     }
     .cover-tag {
-      margin: 1.5rem clamp(1rem, 0.4rem + 2vw, 2.5rem) 3.75rem;
-      align-self: flex-start;
+      margin: 0.65rem clamp(1rem, 0.4rem + 2vw, 2.5rem) 2.25rem;
+      padding: 0.65rem 0.8rem 0.35rem;
+      align-self: stretch;
+      font-size: var(--fs-xs);
+    }
+    .cover-tag strong {
+      font-size: 1.05rem;
+    }
+    .cover-tag .cover-phone {
+      margin-top: 0;
+    }
+    .cover-actions .btn--lg {
+      min-height: 48px;
+      padding-inline: 1.25rem;
+    }
+    .cover-actions {
+      gap: 0;
+    }
+    .cover-lede {
+      margin-bottom: 0.65rem;
+    }
+    .cover-lede p + p {
+      margin-top: 0.35rem;
     }
   }
 
