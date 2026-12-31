@@ -317,8 +317,8 @@ export const educationPages: PageContent[] = [
       {
         kind: 'table',
         head: ['Name', 'Designation', 'Qualification', 'Experience'],
-        rows: [['Dr. P. S. Shanmugaboopathi', 'Principal', 'M.Sc., M.Ed., Ph.D.', '19 years']],
         groups: [
+          { title: 'Principal', rows: [['Dr. P. S. Shanmugaboopathi', 'Principal', 'M.Sc., M.Ed., Ph.D.', '19 years']] },
           {
             title: 'B.Ed',
             rows: [
