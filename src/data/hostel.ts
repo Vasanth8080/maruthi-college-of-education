@@ -20,5 +20,5 @@ export const hostelFor = (_institution: InstitutionId) => 'Hostel arrangements a
 export const hostelFacilityBlock = (institution: InstitutionId): Block => ({
   kind: 'prose',
   title: 'Hostel accommodation',
-  paras: [`${hostelFor(institution)} See <a href="${hostel.href}">Hostel &amp; Residential Life</a> and ask the admissions office about room availability and arrangements.`],
+  paras: [`${hostelFor(institution)} ${hostel.separate} See <a href="${hostel.href}">Hostel &amp; Residential Life</a> and ask the admissions office about room availability and arrangements.`],
 });

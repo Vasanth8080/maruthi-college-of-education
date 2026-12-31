@@ -7,7 +7,11 @@ interface Props {
 }
 const { eligibilityHref = '/programmes/bed/#eligibility', admissionsHref = '/admissions/' } = Astro.props;
 const onAdmissions = Astro.url.pathname.replace(/\/?$/, '/') === admissionsHref;
-const message = 'Hello, I would like to enquire about B.Ed / M.Ed admissions at Maruthi College of Education.';
+const medPage = Astro.url.pathname.startsWith('/programmes/med/');
+const bedPage = Astro.url.pathname.startsWith('/programmes/bed/');
+const programme = medPage ? 'M.Ed' : bedPage ? 'B.Ed' : 'B.Ed / M.Ed';
+const enquiryHref = medPage || bedPage ? `${admissionsHref}?programme=${medPage ? 'med' : 'bed'}#enquire` : admissionsHref;
+const message = `Hello, I would like to enquire about ${programme} admissions at Maruthi College of Education.`;
 ---
 
 <nav class="bottom-bar" aria-label="Quick actions">
@@ -21,15 +25,15 @@ const message = 'Hello, I would like to enquire about B.Ed / M.Ed admissions at 
   </a>
   {
     eligibilityHref && (
-      <a href={eligibilityHref}>
+      <a href={eligibilityHref} aria-label={medPage ? 'M.Ed eligibility' : 'B.Ed eligibility'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Eligibility
+        {medPage ? 'M.Ed eligibility' : 'B.Ed eligibility'}
       </a>
     )
   }
-  <a href={onAdmissions ? '#enquire' : admissionsHref} class="primary">
+  <a href={onAdmissions ? '#enquire' : enquiryHref} class="primary">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     {onAdmissions ? 'Enquire' : 'Admissions'}
   </a>
@@ -64,13 +68,18 @@ const message = 'Hello, I would like to enquire about B.Ed / M.Ed admissions at 
     width: 22px;
     height: 22px;
   }
-  .bottom-bar a:active {
-    background: var(--paper);
+  .bottom-bar a:is(:hover,:active) {
+    background: var(--interactive-bg);
+    color: var(--ink);
+    text-decoration: underline;
   }
+  .bottom-bar a:focus-visible { outline:3px solid var(--focus-ring); outline-offset:-4px; }
   .bottom-bar .primary {
     background: var(--royal);
-    color: #fff;
+    color: var(--on-royal);
   }
+  .bottom-bar .primary:is(:hover,:active) { background:var(--royal-2); color:var(--on-royal); }
+  .bottom-bar .primary:focus-visible { outline-color:var(--focus-on-dark); }
   @media (min-width: 900px) {
     .bottom-bar {
       display: none;
