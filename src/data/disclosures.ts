@@ -51,20 +51,6 @@ export interface StatutoryDocument {
 
 export const publishedDocuments: StatutoryDocument[] = [
   {
-    title: 'B.Ed Admission List 2022–23',
-    category: 'Admissions',
-    period: '2022–23',
-    format: 'PDF',
-    href: '/documents/bed-admission-list-2022-23.pdf',
-  },
-  {
-    title: 'M.Ed Admission List 2022–23',
-    category: 'Admissions',
-    period: '2022–23',
-    format: 'PDF',
-    href: '/documents/med-admission-list-2022-23.pdf',
-  },
-  {
     title: 'Fees Details 2023–24',
     category: 'Finance & Fees',
     period: '2023–24',

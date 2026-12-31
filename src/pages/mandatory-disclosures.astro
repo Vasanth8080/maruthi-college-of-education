@@ -36,7 +36,7 @@ const grouped = categories
   />
 
   <Section tight id="recognition" title="Recognition and affiliation">
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Recognition and affiliation table">
       <table>
         <thead>
           <tr><th scope="col">Item</th><th scope="col">B.Ed</th><th scope="col">M.Ed</th></tr>
@@ -74,6 +74,10 @@ const grouped = categories
           </ul>
         </div>
       ))}
+    </div>
+    <div class="prose" id="admission-records">
+      <h3>Admission records, 2022–23</h3>
+      <p>B.Ed and M.Ed admission records for 2022–23 may be requested through the <a href="/contact/">college office</a>. Personal student details are not published here.</p>
     </div>
     <NeedNotes ids={['edu-documents', 'edu-fire-noc']} />
   </Section>

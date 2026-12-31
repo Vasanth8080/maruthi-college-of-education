@@ -62,12 +62,22 @@
     },
     {
       "source": "/2023/Feb/B.ED%202022-2023.pdf",
-      "destination": "/documents/bed-admission-list-2022-23.pdf",
+      "destination": "/mandatory-disclosures/#admission-records",
       "permanent": true
     },
     {
       "source": "/2023/Feb/M.Ed%202022-2023.pdf",
-      "destination": "/documents/med-admission-list-2022-23.pdf",
+      "destination": "/mandatory-disclosures/#admission-records",
+      "permanent": true
+    },
+    {
+      "source": "/documents/bed-admission-list-2022-23.pdf",
+      "destination": "/mandatory-disclosures/#admission-records",
+      "permanent": true
+    },
+    {
+      "source": "/documents/med-admission-list-2022-23.pdf",
+      "destination": "/mandatory-disclosures/#admission-records",
       "permanent": true
     },
     {

@@ -6,7 +6,7 @@
 import type { InstitutionId } from './types';
 
 type PhoneContact = { display: string; tel: string; whatsapp: string };
-const mobileContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919751133133' };
+const mobileContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919843808104' };
 
 export const contacts = {
   general: mobileContact,

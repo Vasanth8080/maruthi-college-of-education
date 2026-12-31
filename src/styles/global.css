@@ -583,6 +583,7 @@ em.acc {
 .facts-row dd {
   margin: 0.25rem 0 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* A long email address wraps inside running text on a small phone. */
