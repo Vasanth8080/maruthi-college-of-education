@@ -293,7 +293,6 @@ export const educationPages: PageContent[] = [
         photos: [
           { photo: photos.eduOoty2026, caption: 'Educational tour to Ooty, March 2026' },
           { photo: photos.eduPongal2026, caption: 'Pongal in the courtyard, January 2026' },
-          { photo: photos.eduWomensDay, caption: 'Women’s Day, March 2025' },
           { photo: photos.eduConvocationCeremony, caption: 'Ninth convocation, July 2026' },
         ],
         needs: ['gallery-photos'],
