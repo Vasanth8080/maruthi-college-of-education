@@ -1,15 +1,12 @@
 import type { Verification, Verified } from '../data/types';
 
 /**
- * Preview mode shows PENDING content with a badge (dev server, or a
- * preview deploy with PUBLIC_SHOW_PENDING=true). Production only ever
- * renders VERIFIED content.
+ * Editor diagnostics are opt-in on the local development server only.
+ * Deployed previews and production render verified content only.
  */
-const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 
-/** Also on Vercel preview deployments, so the college office can see what is still owed. Never on the live site. */
-export const showPending: boolean =
-  import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_PENDING === 'true' || buildEnv.VERCEL_ENV === 'preview';
+/** Explicit local-only editor diagnostics; never on deployed pages. */
+export const showPending: boolean = import.meta.env.DEV && import.meta.env.PUBLIC_SHOW_PENDING === 'true';
 
 export const showSlots: boolean = showPending;
 

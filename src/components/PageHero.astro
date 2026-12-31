@@ -94,6 +94,7 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     color: var(--ink-3);
   }
   @media (min-width: 900px) {
+    .hero-grid:not(.has-photo) h1 { max-width: 27ch; text-wrap: balance; }
     .has-photo {
       grid-template-columns: 1.1fr 0.9fr;
     }
@@ -102,6 +103,7 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     }
   }
   @media (max-width: 899px) {
+    h1 { max-width: 100%; text-wrap: balance; }
     .hero-photo {
       aspect-ratio: 3 / 2;
     }
