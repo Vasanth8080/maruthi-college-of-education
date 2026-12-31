@@ -424,7 +424,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
       var(--sky);
   }
-  @media (max-width: 980px) {
+  @media (max-width: 1359px) {
     .cover-panel {
       min-height: 0;
       display: flex;
@@ -478,7 +478,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       padding-inline: 1.25rem;
     }
     .cover-actions {
-      gap: 0;
+      gap: 0.25rem 0.75rem;
     }
     .cover-lede {
       margin-bottom: 0.65rem;
@@ -1013,5 +1013,77 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   .prog--med .prog-link:hover {
     color: var(--royal-deep);
+  }
+
+  /* Medium screens keep the editorial cover but give each course and
+     recognition a readable column instead of stretching a mobile stack. */
+  @media (min-width: 600px) and (max-width: 759px) {
+    .cover-title { font-size: clamp(5rem, 12vw, 6.25rem); }
+    .cover-people { width: min(56%, 22rem); }
+    .cover-copy {
+      width: min(100%, 34rem);
+      align-self: center;
+      margin-top: -0.6rem;
+    }
+    .cover-tag {
+      width: min(calc(100% - 3rem), 31rem);
+      align-self: center;
+      padding: 1rem;
+      margin: 1rem 0 2.5rem;
+    }
+    .cover-actions { gap: 0.6rem 1rem; }
+    .cover-secondary { gap: 0 1.25rem; }
+  }
+  @media (min-width: 760px) and (max-width: 1359px) {
+    .cover-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      column-gap: 1rem;
+      row-gap: 1rem;
+      align-items: start;
+      padding-bottom: 2.75rem;
+    }
+    .cover-title {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: baseline;
+      font-size: clamp(4.6rem, 9.1vw, 8rem);
+      column-gap: 0.18em;
+      padding-bottom: 0.25rem;
+    }
+    .cover-people {
+      grid-column: 1;
+      grid-row: 2 / 4;
+      align-self: end;
+      justify-self: center;
+      width: min(100%, clamp(28rem, 41vw, 34rem));
+      margin: 0;
+    }
+    .cover-copy {
+      grid-column: 2;
+      align-self: end;
+      margin-top: 0;
+      padding: 0 1.4rem 0 0;
+    }
+    .cover-lede { margin-bottom: 0.85rem; }
+    .cover-lede p + p { margin-top: 0.65rem; }
+    .cover-actions { gap: 0.55rem 1rem; }
+    .cover-secondary { gap: 0 1.25rem; }
+    .cover-tag {
+      grid-column: 2;
+      align-self: start;
+      margin: 0 1.4rem 0 0;
+      padding: 0.9rem 1rem 0.4rem;
+      font-size: var(--fs-sm);
+    }
+    .cover-tag strong { font-size: 1.15rem; }
+  }
+  @media (min-width: 600px) and (max-width: 1099px) {
+    .path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+    .path::before { display: none; }
+    .path li { padding-left: 0; }
+    .path-n { position: relative; font-size: clamp(4.5rem, 7.5vw, 6rem); }
+    .path p { max-width: 30ch; }
   }
 </style>
