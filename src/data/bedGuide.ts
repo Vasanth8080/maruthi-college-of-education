@@ -35,7 +35,7 @@ export const bedGuide = {
     },
     {
       title: 'B.E. or B.Tech',
-      text: 'Any branch can join with 55%, to teach Mathematics or Physical Science. Computer-related branches can also choose Computer Science, and biotechnology-related branches Biological Science. Only 5% of the seats in each subject are for engineering graduates.',
+      text: 'Engineering graduates from any branch may be eligible with 55%, subject to the notified conditions, to teach Mathematics or Physical Science. Computer-related branches can also choose Computer Science, and biotechnology-related branches Biological Science. Only 5% of the seats in each subject are for engineering graduates.',
     },
     {
       title: 'A master’s degree in the same subject',

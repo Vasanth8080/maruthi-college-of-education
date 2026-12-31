@@ -6,9 +6,9 @@ interface Faq {
   a: Verified<string>;
 }
 const ok = (value: string, source: string): Verified<string> => ({ value, status: 'VERIFIED', source });
-const phone = site.primaryPhone.display;
+const phone = site.transportPhone.display;
 const bus = ok(
-  `Maruthi runs its own buses to the towns and villages around. Tell us your area by WhatsApp or on ${phone} and we will say whether a bus stops near you.`,
+  `Maruthi runs its own buses to the towns and villages around. Tell us your area by WhatsApp or call transport on ${phone} to check routes and timings.`,
   'Campus transport arrangements',
 );
 

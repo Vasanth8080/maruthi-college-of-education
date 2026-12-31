@@ -46,6 +46,7 @@ export const site = {
   /** Mobile only: the Trust asked for no landline numbers on the websites (29 Dec 2026). */
   phones: [{ label: 'Admissions phone', display: mobileContact.display, tel: mobileContact.tel }],
   primaryPhone: mobileContact,
+  transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
   whatsapp: mobileContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
   adminEmail: 'admin@maruthicollegeedu.org',
@@ -108,7 +109,7 @@ export const primaryNav: NavItem[] = [
       {
         heading: 'Training & Pathways',
         links: [
-          { label: 'Teaching Practice (20 Weeks)', href: '/teaching-practice/' },
+          { label: 'School Experience & Teaching Practice', href: '/teaching-practice/' },
           { label: 'Academics & TNTEU Syllabus', href: '/academics/' },
           { label: 'Careers & TNTET', href: '/careers/' },
         ],

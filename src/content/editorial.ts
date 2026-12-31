@@ -15,13 +15,13 @@ export const people: PersonRecord[] = [
     photo: {
       src: '/images/education/principal-shanmugaboopathi.webp',
       alt: 'Portrait of Dr. P. S. Shanmugaboopathi',
-      caption: 'Photo from the college’s earlier website',
+      caption: 'Archival portrait from the college’s earlier website',
       credit: 'https://maruthicollegeedu.org/images/principal_photo_new.jpg',
     },
     message: [
-      'Dr. P. S. Shanmugaboopathi joined the college as Principal on 12 January 2017.',
+      'Dr. P. S. Shanmugaboopathi was identified as Principal at the July 2026 convocation. Contact the office for the current appointment.',
     ],
-    source: 'Principal and Profiles pages, maruthicollegeedu.org',
+    source: 'College’s July 2026 convocation record and archival principal profile, maruthicollegeedu.org',
   },
   {
     id: 'edu-chairman-sundaram',

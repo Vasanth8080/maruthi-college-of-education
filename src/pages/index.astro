@@ -31,7 +31,7 @@ const path = [
   { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
   { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, and practise lessons with your classmates. Then 4 weeks in a school, watching classes.', weeks: 4 },
   { title: 'B.Ed, second year', text: '16 weeks in a school, teaching your own lessons with a teacher guiding you.', weeks: 16 },
-  { title: 'Your own classroom', text: 'You can sit the TNTET or CTET, apply for teaching posts, or go on to the M.Ed.' },
+  { title: 'Your own classroom', text: 'Explore eligible teaching posts and the tests required for them, or go on to M.Ed.' },
 ];
 
 const spaces = [
@@ -89,7 +89,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       </div>
       <div class="cover-tag">
         <strong>NCTE recognised, TNTEU affiliated</strong>
-        <p>Sanctioned intake: 100 B.Ed, 50 M.Ed. Near Attur, Salem, since 2007.</p>
+        <p>2021 sanctioned intake: 100 B.Ed, 50 M.Ed. Near Attur, Salem, since 2007.</p>
         <a class="cover-phone" href={`tel:${phone.tel}`}>Call {phone.display}</a>
       </div>
       <div class="cover-border" aria-hidden="true"></div>
@@ -137,12 +137,12 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container">
       <div class="section-head">
         <h2 id="prog-h">Two programmes, both two years</h2>
-        <p>The Trust offers fee concessions for students who need them.</p>
+        <p>The Trust considers fee concessions case by case.</p>
       </div>
       <ul class="progs">
         {educationProgrammes.map((p) => (
           <li class:list={['prog', `prog--${p.id}`, { 'on-dark': p.id === 'bed' }]}>
-            <p class="prog-seats"><span>{v(p.intake)}</span> seats a year</p>
+            <p class="prog-seats"><span>{v(p.intake)}</span> seats sanctioned (2021)</p>
             <h3>{p.officialName}</h3>
             <p class="prog-for">{extra[p.id].forWhom}</p>
             <p class="prog-leads">{extra[p.id].leads}</p>
@@ -188,7 +188,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
 
   <section class="section" aria-labelledby="rec-h">
     <div class="container">
-      <div class="section-head"><h2 id="rec-h">Recognised and affiliated</h2></div>
+      <div class="section-head"><h2 id="rec-h">Recognised and affiliated</h2><p>Published orders show sanctioned intake, not current vacancies. Ask the college about current-session affiliation, intake and availability.</p></div>
       <ul class="seals">
         {register.map((r) => (
           <li>

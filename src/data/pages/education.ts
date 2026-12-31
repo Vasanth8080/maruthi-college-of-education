@@ -78,8 +78,8 @@ export const educationPages: PageContent[] = [
         cols: 3,
         variant: 'alt',
         items: [
-          { title: 'Confidence in front of a class', text: 'Months of real teaching, not only theory.' },
-          { title: 'Lesson plans that work', text: 'A habit of planning each lesson for the students in front of you.' },
+          { title: 'Confidence in front of a class', text: 'Supervised classroom teaching and feedback.' },
+          { title: 'Planning and improving lessons', text: 'A habit of planning each lesson for the students in front of you.' },
           { title: 'A record of your teaching', text: 'The records you keep during internship show schools what you can do.' },
         ],
       },
@@ -91,7 +91,7 @@ export const educationPages: PageContent[] = [
         ],
       },
     ],
-    cta: { headline: 'Ready to become a teacher?', text: 'Tell us your degree and marks and we will confirm your eligibility.', primary: enquiry, secondary: visit },
+    cta: { headline: 'Ready to become a teacher?', text: 'Tell us your degree and marks and ask which eligibility rules apply.', primary: enquiry, secondary: visit },
   },
 
   {
@@ -184,8 +184,8 @@ export const educationPages: PageContent[] = [
         title: 'Common routes',
         cols: 3,
         items: [
-          { title: 'Teaching in private schools', text: 'Matriculation, CBSE and other private schools recruit B.Ed graduates for their subjects.' },
-          { title: 'Government school teaching', text: 'In Tamil Nadu, recruitment is through the Teachers Recruitment Board. Candidates need to pass the TET and the recruitment examination for the post.' },
+          { title: 'Teaching in private schools', text: 'B.Ed may qualify graduates to apply for relevant private-school teaching roles, depending on subject, school level and employer requirements.' },
+          { title: 'Government school teaching', text: 'For posts recruited through the Teachers Recruitment Board in Tamil Nadu, check the relevant notification for required qualifications, TET and recruitment examinations.' },
           { title: 'Tuition and coaching', text: 'Many teachers also guide students through tuition centres and coaching.' },
           { title: 'Teacher education (after M.Ed)', text: 'An M.Ed can lead to teaching in colleges of education, together with other qualifications required for the post.' },
           { title: 'Education support roles', text: 'Curriculum, content and training roles in schools and education organisations.' },
@@ -197,7 +197,7 @@ export const educationPages: PageContent[] = [
         kind: 'prose',
         title: 'About the Teacher Eligibility Test',
         paras: [
-          'In Tamil Nadu the Teacher Eligibility Test (TNTET) is conducted by the Teachers Recruitment Board. The TET has two papers. B.Ed graduates take Paper II, for teaching Classes 6 to 8; the TET certificate is valid for life. Passing the TET on its own does not guarantee a job: government appointments also need the recruitment examination.',
+          'In Tamil Nadu the Teacher Eligibility Test (TNTET) is conducted by the Teachers Recruitment Board. The TET has two papers. Eligible B.Ed graduates may take Paper II, for teaching Classes 6 to 8; the TET certificate is valid for life. Passing TET does not guarantee a job. Check the recruitment notification for the requirements of the post.',
         ],
         variant: 'alt',
       },

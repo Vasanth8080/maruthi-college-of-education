@@ -19,17 +19,17 @@ const commonDocs = [
 export const admissions: Record<InstitutionId, AdmissionInfo> = {
   'college-of-education': {
     intro:
-      'Students are selected on merit, under the Tamil Nadu Government and TNTEU rules for the year. Graduates can enquire about the B.Ed, and B.Ed holders about the M.Ed.',
+      'Students are selected on merit, under the Tamil Nadu Government and TNTEU rules for the year. Graduates can enquire about the B.Ed, and B.Ed holders about the M.Ed. An enquiry is not an application or confirmation of a seat.',
     eligibility: [
       {
         route: 'B.Ed (2 Years)',
         detail:
-          'A recognised Bachelor’s or Master’s degree in a school-taught subject (10+2+3 pattern). Minimum marks for 2026–27: OC 50%, BC 45%, MBC/DNC 43%, SC/ST 40%. Relevant postgraduate degrees (50%) and B.E./B.Tech (55%) qualify under notified rules. Some subjects (e.g. Commerce, Economics) require a master’s degree. <a href="/programmes/bed/#eligibility">See the B.Ed eligibility guide</a>.',
+          'A recognised degree in an eligible school-taught subject. The standard undergraduate route follows the 10+2+3 pattern; other qualifying degree patterns have separate rules. Minimum marks for 2026–27: OC 50%, BC 45%, MBC/DNC 43%, SC/ST 40%. Relevant postgraduate degrees (50%) and B.E./B.Tech (55%) qualify under notified rules. Some subjects (e.g. Commerce, Economics) require a master’s degree. <a href="/programmes/bed/#eligibility">See the B.Ed eligibility guide</a>.',
       },
       {
         route: 'M.Ed (2 Years)',
         detail:
-          'A recognised B.Ed degree (or equivalent) with at least 50% marks in theory and practical components separately, meeting the selection criteria in TNTEU guidelines. Candidates appearing for final B.Ed examinations may also apply subject to submitting qualifying mark statements at admission.',
+          'A recognised B.Ed degree (or equivalent) and the minimum marks and selection criteria in the applicable university guidelines. Confirm the current requirements with the college.',
       },
     ],
     documents: [...commonDocs, 'Degree certificate / provisional certificate', 'Consolidated mark sheet of the degree'],
