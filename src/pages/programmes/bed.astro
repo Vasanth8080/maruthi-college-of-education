@@ -23,7 +23,7 @@ const recognition = educationRecognition.bed;
     title="Is B.Ed right for me?"
     lede="A two-year programme for graduates who want to teach in schools. You'll learn how children learn, how to plan lessons and how to manage a classroom."
     primary={{ label: 'Check eligibility', href: '#eligibility' }}
-    secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Admission Enquiry', href: '/admissions/?programme=bed#enquire' }}
     image={photos.eduLanguageLab.src}
     imageAlt={photos.eduLanguageLab.alt}
     imageFrame="wide"
@@ -47,7 +47,7 @@ const recognition = educationRecognition.bed;
     <div class="grid grid-3">
       <div class="card"><h3>Understand the learner</h3><p>Explore how children think, learn and respond differently to the same lesson.</p></div>
       <div class="card"><h3>Develop your teaching craft</h3><p>Learn to plan lessons, explain ideas clearly, use teaching aids and check whether students understand.</p></div>
-      <div class="card"><h3>Practise in schools</h3><p>20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
+      <div class="card"><h3>Practise in schools</h3><p>16-week supervised school internship in Semester III.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
     </div>
   </Section>
 
@@ -55,6 +55,7 @@ const recognition = educationRecognition.bed;
     <div class="prose">
       <p>Whether your degree is in Mathematics, English, Science or another eligible subject, B.Ed helps you move from knowing the content to making it accessible to learners. A lesson on a difficult topic can become an opportunity to encourage curiosity and confidence.</p>
       <p>In 2024 our student-teachers checked children’s reading and number skills in local schools for the State’s Ennum Ezhuthum programme. <a href="/news/coe-ennum-ezhuthum-2024/">Read the campus story.</a></p>
+      <p>See <a href="/teaching-practice/#classroom-activities">documented classroom-learning activities</a>, including the abacus demonstration and model-making sessions involving B.Ed and M.Ed students.</p>
     </div>
   </Section>
 
@@ -74,7 +75,7 @@ const recognition = educationRecognition.bed;
         <tbody>{bedGuide.subjects.map((s) => <tr><td>{s.degrees}</td><th scope="row">{s.teach}</th></tr>)}</tbody>
       </table>
     </div>
-    <p class="ask">Subjects and seats differ from year to year. <a href="/admissions/#enquire">Ask us</a> which subjects have seats this year.</p>
+    <p class="ask">Subjects and seats differ from year to year. <a href="/admissions/?programme=bed#enquire">Ask us</a> which subjects have seats this year.</p>
   </Section>
 
   <Section title="Special cases">
@@ -94,7 +95,7 @@ const recognition = educationRecognition.bed;
 
   <CtaBand
     headline={`Apply for ${p.shortName}`}
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/?programme=bed#enquire' }}
     secondary={{ label: 'Careers in education', href: '/careers/' }}
   />
 </BaseLayout>

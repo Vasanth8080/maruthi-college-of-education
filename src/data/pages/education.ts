@@ -3,13 +3,14 @@
  * Adapted from the group site (Vasanth8080/maruthi-website, src/data/pages/education.ts).
  *
  * Programme rules follow NCTE Regulations 2014 (two-year B.Ed and M.Ed) and the
- * NCERT two-year B.Ed syllabus framework (school internship of at least 20
- * weeks: 4 in the first year, 16 in the second). Affiliation: Tamil Nadu
+ * TNTEU B.Ed semester framework and 23 January 2025 internship circular
+ * (16-week Semester III school internship). Affiliation: Tamil Nadu
  * Teachers Education University (maruthicollegeedu.org; TNTEU affiliated
  * colleges list). Teacher eligibility: TRB Tamil Nadu (TNTET).
  */
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
+import { site } from '../site';
 import { photos } from '../media';
 
 const inst = 'college-of-education' as const;
@@ -20,9 +21,9 @@ export const educationPages: PageContent[] = [
   {
     path: '/teaching-practice/',
     title: 'Teaching Practice',
-    description: 'How student-teachers learn to teach in the two-year B.Ed at Maruthi College of Education: lesson planning, practice teaching and 20 weeks in schools.',
+    description: 'How student-teachers learn to teach in the two-year B.Ed at Maruthi College of Education: lesson planning, practice teaching and a 16-week school internship.',
     heading: 'Learning to teach, in real classrooms',
-    lede: 'The two-year B.Ed includes 20 weeks in schools: 4 weeks watching classes, then 16 weeks teaching with supervision. You plan lessons, teach real students and improve with feedback.',
+    lede: 'B.Ed students develop teaching skills in college and complete a 16-week supervised school internship in Semester III.',
     photo: photos.eduNas,
     photoFrame: 'wide',
     photoCaption: 'Student-teachers at survey training given by DIET faculty, November 2024',
@@ -56,8 +57,8 @@ export const educationPages: PageContent[] = [
         items: [
           { title: 'Learn the skills', text: 'In college you learn how children learn, how to plan a lesson and how to explain, question and use the board and teaching aids well.' },
           { title: 'Practise with peers', text: 'You try out teaching skills in short sessions and get feedback before you face a real class.' },
-          { title: 'First year in schools', text: 'Four weeks in schools: watching classes and learning how a school works.' },
-          { title: 'Second-year internship', text: 'Sixteen weeks in schools: teaching regular lessons in your subjects, with a teacher supervising and giving feedback.' },
+          { title: 'Observe teaching', text: 'Watch demonstration lessons and learn how a classroom works.' },
+          { title: 'Third-semester internship', text: 'Sixteen weeks of supervised school internship: practise teaching regular lessons and improve through feedback.' },
           { title: 'Reflect and improve', text: 'After lessons you look back at what worked and what didn’t, and plan the next one better.' },
         ],
         needs: ['edu-practice-schools'],
@@ -71,6 +72,21 @@ export const educationPages: PageContent[] = [
         ],
         photo: photos.eduEnnum,
         link: { label: 'Read about the Ennum Ezhuthum work', href: '/news/coe-ennum-ezhuthum-2024/' },
+      },
+      {
+        kind: 'split',
+        id: 'classroom-activities',
+        title: 'Learning to teach with an abacus',
+        paras: ['On 14 February 2025, B.Ed and M.Ed students took part in a one-day abacus training programme in the college seminar hall. The abacus offers a way for young children to see and move numbers as they learn.'],
+        photo: photos.eduAbacus,
+        link: { label: 'Read about the February 2025 programme', href: '/news/coe-abacus-training-2025/' },
+      },
+      {
+        kind: 'split',
+        title: 'Learning through activities',
+        paras: ['On 24 February 2024, B.Ed and M.Ed students worked in groups in the college seminar hall, including making models from old newspapers. These documented sessions show how students explored activity-based learning.'],
+        photo: photos.eduActivityModels,
+        link: { label: 'Read about the February 2024 activities', href: '/news/coe-brain-based-activities-2024/' },
       },
       {
         kind: 'cards',
@@ -87,7 +103,7 @@ export const educationPages: PageContent[] = [
         kind: 'sources',
         items: [
           { label: 'National Council for Teacher Education (NCTE)', href: 'https://ncte.gov.in/' },
-          { label: 'Tamil Nadu Teachers Education University', href: 'https://www.tnteu.ac.in/' },
+          { label: 'TNTEU school internship circular (23 January 2025)', href: 'https://tnteu.ac.in/admin/file_storage/cms/School_intenship_certificate_2025.pdf.pdf#page=1' },
         ],
       },
     ],
@@ -133,7 +149,7 @@ export const educationPages: PageContent[] = [
           { title: 'Teaching your subjects', text: 'The TNTEU 2021–22 CBCS framework covers subject pedagogy and supervised school practice. Confirm which pedagogy subjects are offered for your batch.' },
           { title: 'Education in society', text: 'Schools, curriculum, assessment and the role of the teacher.' },
           { title: 'Skills for the classroom', text: 'Explore communication, ICT and teaching aids, inclusive education and classroom practice under the TNTEU framework.' },
-          { title: 'School internship', text: '20 weeks in schools: 4 weeks watching classes and 16 weeks teaching with supervision.', href: '/teaching-practice/' },
+          { title: 'School internship', text: '16-week supervised school internship in Semester III.', href: '/teaching-practice/' },
           { title: 'Assessment', text: 'Internal work and university examinations as per TNTEU.' },
         ],
         needs: ['edu-optional-subjects'],
@@ -194,6 +210,13 @@ export const educationPages: PageContent[] = [
         needs: ['edu-outcomes'],
       },
       {
+        kind: 'split',
+        title: 'Graduates at the 2026 convocation',
+        paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. This is a record of degree awards, not a report of employment or recruitment outcomes.'],
+        photo: photos.eduConvocation,
+        link: { label: 'Read the dated convocation story', href: '/news/coe-ninth-convocation-2026/' },
+      },
+      {
         kind: 'prose',
         title: 'About the Teacher Eligibility Test',
         paras: [
@@ -235,7 +258,7 @@ export const educationPages: PageContent[] = [
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
           { title: 'Sports', text: 'Courts for volleyball, football, basketball, kabaddi, handball and ball badminton.' },
-          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages.' },
+          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. Call the transport office on '+site.transportPhone.display+' to check routes and timings.' },
         ],
         needs: ['edu-facilities'],
       },

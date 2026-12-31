@@ -17,12 +17,13 @@ const recognition = educationRecognition.med;
   title={p.officialName}
   description={`${p.officialName} at Maruthi College of Education: eligibility, research dissertation, fieldwork and NCTE recognition.`}
   crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
+  eligibilityHref="/programmes/med/#eligibility"
 >
   <PageHero
     title="Should I continue with M.Ed?"
     lede="A two-year postgraduate programme for B.Ed holders who want to move into teacher education, curriculum or school leadership roles."
     primary={{ label: 'Check eligibility', href: '#eligibility' }}
-    secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
     image={photos.eduReadingRoom.src}
     imageAlt={photos.eduReadingRoom.alt}
     imageFrame="wide"
@@ -100,7 +101,7 @@ const recognition = educationRecognition.med;
 
   <CtaBand
     headline={`Apply for ${p.shortName}`}
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
     secondary={{ label: 'Careers in education', href: '/careers/' }}
   />
 </BaseLayout>

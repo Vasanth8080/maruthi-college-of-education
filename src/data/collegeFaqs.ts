@@ -30,8 +30,8 @@ export const educationFaqs: Faq[] = [
   {
     q: 'Will I teach in a real school during the course?',
     a: ok(
-      'Yes. The two-year B.Ed includes 20 weeks in schools: 4 weeks watching classes in the first year and 16 weeks teaching with supervision in the second.',
-      'NCTE Regulations 2014',
+      'Yes. B.Ed includes a 16-week supervised school internship in Semester III.',
+      'TNTEU B.Ed internship circular dated 23 January 2025; college office information, December 2026',
     ),
   },
   { q: 'Is there a college bus near me?', a: bus },
