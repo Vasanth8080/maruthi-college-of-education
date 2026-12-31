@@ -272,8 +272,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     border-radius: clamp(18px, 1rem + 1vw, 32px);
     min-height: clamp(34rem, calc(100svh - 6rem), 46rem);
     background:
-      radial-gradient(60% 55% at 50% 92%, rgb(34 169 223 / 0.55), rgb(34 169 223 / 0) 70%),
-      radial-gradient(90% 70% at 50% 110%, #2b49c4, rgb(43 73 196 / 0) 70%),
+      radial-gradient(60% 55% at 50% 92%, rgb(var(--gold-rgb) / 0.55), rgb(var(--gold-rgb) / 0) 70%),
+      radial-gradient(90% 70% at 50% 110%, var(--royal), rgb(35 91 131 / 0) 70%),
       linear-gradient(180deg, var(--royal-deep) 0%, var(--royal) 100%);
     color: var(--on-royal-2);
   }
@@ -322,7 +322,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     width: auto;
     max-width: none;
     pointer-events: none;
-    filter: drop-shadow(0 30px 40px rgb(10 16 60 / 0.45));
+    filter: drop-shadow(0 30px 40px rgb(var(--shade-rgb) / 0.45));
   }
   .cover-copy {
     position: absolute;
@@ -384,7 +384,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     padding: 1.1rem 1.2rem 1rem;
     border-radius: 16px;
     background: var(--royal-deep);
-    box-shadow: inset 0 5px 0 var(--sky), 0 18px 40px rgb(10 16 60 / 0.35);
+    box-shadow: inset 0 5px 0 var(--sky), 0 18px 40px rgb(var(--shade-rgb) / 0.35);
     color: var(--on-royal-2);
     font-size: var(--fs-sm);
     line-height: 1.45;
@@ -423,7 +423,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     bottom: 0;
     height: 22px;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%2319354b' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%2319354b' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
       var(--sky);
   }
   @media (max-width: 1359px) {
@@ -764,7 +764,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     right: 0;
     height: 22px;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%2319354b' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%2319354b' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
       var(--sky);
   }
   .marks-band::before {
@@ -788,7 +788,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     height: 22px;
     transform: scaleY(-1);
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%2319354b' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%2319354b' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
       var(--sky);
   }
   .saree-top {
@@ -813,7 +813,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
   }
   .prog--bed {
     background:
-      radial-gradient(70% 80% at 100% 0%, rgb(34 169 223 / 0.35), rgb(34 169 223 / 0) 70%),
+      radial-gradient(70% 80% at 100% 0%, rgb(var(--gold-rgb) / 0.18), rgb(var(--gold-rgb) / 0) 70%),
       var(--royal);
     color: var(--on-royal-2);
   }
@@ -954,7 +954,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     bottom: 0;
     height: 22px;
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%23111a55' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%23111a55' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 22 L14 8 L28 22Z' fill='%2319354b' fill-opacity='.55'/%3E%3Cpath d='M14 0 L18 4 L14 8 L10 4Z' fill='%2319354b' fill-opacity='.55'/%3E%3C/svg%3E") repeat-x left bottom / 28px 22px,
       var(--sky);
   }
   .closing-photo {
@@ -977,7 +977,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, var(--royal-deep) 6%, rgb(17 26 85 / .93) 38%, rgb(17 26 85 / .35) 78%, rgb(17 26 85 / .12));
+    background: linear-gradient(90deg, var(--royal-deep) 6%, rgb(var(--frame-rgb) / .93) 38%, rgb(var(--frame-rgb) / .35) 78%, rgb(var(--frame-rgb) / .12));
   }
   .closing-title {
     margin: 0 0 1.25rem;
@@ -1088,11 +1088,11 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     .path p { max-width: 30ch; }
   }
 
-  /* Keep the live uniform identity, with a single deliberate visual hierarchy. */
+  /* Keep the uniform-inspired layout, with a single deliberate visual hierarchy. */
   .cover { max-width: 100%; padding: clamp(.5rem,1vw,1rem); }
-  .cover-panel { border-radius: 14px; background: radial-gradient(ellipse at 63% 85%, #2164be 0%, #25399e 38%, #111a55 83%); }
+  .cover-panel { border-radius: 14px; background: radial-gradient(ellipse at 63% 85%, var(--royal) 0%, var(--royal-2) 38%, var(--royal-deep) 83%); }
   .cover-title { font-variation-settings: 'wdth' 75; text-align: left; letter-spacing: -.04em; }
-  .cover-tag { background: #111a55; box-shadow: inset 0 2px 0 var(--sky); border-radius: 4px; }
+  .cover-tag { background: var(--royal-deep); box-shadow: inset 0 2px 0 var(--sky); border-radius: 4px; }
   .cover-actions .btn--primary { --_bg: var(--sky-soft); --_bd: var(--sky-soft); --_fg: var(--royal-deep); color: var(--royal-deep); background: var(--sky-soft); border-color: var(--sky-soft); }
   .cover-actions .btn--primary:hover { background:#fff; border-color:#fff; }
   @media (min-width: 1200px) {
@@ -1160,6 +1160,6 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     .seals { grid-template-columns:1fr; }
     .seals li { border-inline-end:0; border-bottom:1px solid var(--rule-2); }
     .seals li:last-child { border-bottom:0; }
-    .closing-photo::after { background:linear-gradient(90deg,rgb(17 26 85 / .96),rgb(17 26 85 / .75)); }
+    .closing-photo::after { background:linear-gradient(90deg,rgb(var(--frame-rgb) / .96),rgb(var(--frame-rgb) / .75)); }
   }
 </style>
