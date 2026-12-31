@@ -31,7 +31,7 @@ export const site = {
   shortName: 'Maruthi',
   subName: 'College of Education',
   descriptor:
-    'Established in 2007 by Maruthi Educational Trust (founded 1995). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai, NAAC B grade awarded in 2013–14.',
+    'Established in 2007 by Maruthi Educational Trust (founded 1995). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai. NAAC B grade awarded in 2013–14.',
   url: 'https://maruthicollegeedu.org',
   address: {
     lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636\u00a0121'],
