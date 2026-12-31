@@ -23,7 +23,7 @@ import { v } from '../../lib/verify';
     imageFrame="wide"
   />
 
-  <Section title="Choose your degree">
+  <Section title="Choose your degree" intro="The seat numbers come from dated NCTE orders. Ask the college about current-session affiliation, intake and availability.">
     <div class="grid grid-2">
       {educationProgrammes.map((p) => {
         const rec = educationRecognition[p.id];
@@ -34,7 +34,7 @@ import { v } from '../../lib/verify';
             <dl class="prog-meta">
               <div><dt>Duration</dt><dd>{v(p.duration)}</dd></div>
               <div><dt>Entry Level</dt><dd>{p.entryLevel}</dd></div>
-              <div><dt>Sanctioned Intake</dt><dd>{rec.intake} seats ({rec.reference})</dd></div>
+              <div><dt>Sanctioned intake (2021 order)</dt><dd>{rec.intake} seats ({rec.reference})</dd></div>
             </dl>
             <p class="link-arrow" style="margin-top: 1rem;">View {p.shortName} eligibility &amp; details</p>
           </article>
@@ -47,7 +47,7 @@ import { v } from '../../lib/verify';
     <div class="grid grid-3">
       <article class="card card--link">
         <h3><a class="stretched" href="/teaching-practice/">Teaching Practice</a></h3>
-        <p>At least 20 weeks of school engagement and supervised classroom internship across two years.</p>
+        <p>20 weeks in schools over two years: 4 weeks watching classes and 16 weeks teaching with supervision.</p>
       </article>
       <article class="card card--link">
         <h3><a class="stretched" href="/academics/">Academics &amp; Syllabus</a></h3>
@@ -62,7 +62,7 @@ import { v } from '../../lib/verify';
 
   <CtaBand
     headline="Need help checking your eligibility?"
-    text="Bring or share your degree mark sheet and our admissions office will confirm your subject and marks eligibility."
+    text="Tell the admissions office your degree and marks. Bring your documents for official verification when requested."
     primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
     secondary={{ label: 'B.Ed Eligibility Guide', href: '/programmes/bed/#eligibility' }}
   />

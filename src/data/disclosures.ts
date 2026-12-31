@@ -6,14 +6,17 @@
 
 export const recognitionSummary = {
   established: '2007',
-  trust: 'Maruthi Educational Trust (founded 1996)',
+  trust: 'Maruthi Educational Trust (founded 1995)',
   ncteInitialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656',
   ncteInitialDate: '24/10/2006',
   bedCode: 'APS04476',
   bedIntake: '100 seats',
-  bedContinuation: '29 Nov 2021 and 1 Nov 2023',
+  bedTwoYearOrder: '1 May 2015',
+  bedContinuation: '29 Nov 2021',
   medCode: 'SRCAPP3552',
   medIntake: '50 seats',
+  medInitialOrder: 'No. F.SRO/NCTE/SRCAPP3552/M.Ed/TM/2017-2018/92089',
+  medInitialDate: '1 Mar 2017',
   medContinuation: '29 Nov 2021',
   affiliation: 'Tamil Nadu Teachers Education University (TNTEU), Chennai',
   naacGrade: 'B Grade',
@@ -124,16 +127,16 @@ export const publishedDocuments: StatutoryDocument[] = [
 
 export const landAndBuildingRows = [
   { item: 'Campus Location', detail: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121' },
-  { item: 'Land & Building Standard', detail: 'Spacious campus constructed as per statutory norms laid down by NCTE and TNTEU, away from city noise and pollution' },
-  { item: 'Classrooms & Lecture Halls', detail: 'Well-ventilated lecture halls with seating and natural light for B.Ed and M.Ed cohorts' },
-  { item: 'Multipurpose & Seminar Halls', detail: 'Dedicated multipurpose hall and seminar hall for workshops, micro-teaching, and academic events' },
+  { item: 'Campus', detail: 'A rural campus on NH 79, shared with the other Maruthi institutions, away from town traffic' },
+  { item: 'Classrooms & Lecture Halls', detail: 'Lecture halls for the B.Ed and M.Ed classes' },
+  { item: 'Multipurpose & Seminar Halls', detail: 'A multipurpose hall and a seminar hall for workshops, micro-teaching and college events' },
   { item: 'Staff & Administrative Rooms', detail: 'Principal’s office, administrative office, ladies’ staff room, gents’ staff room, and notice boards' },
   { item: 'Safety & Fire Compliance', detail: 'Fire Safety No Objection Certificate: a current certificate is being obtained from the college office' },
 ];
 
 export const instructionalFacilityRows = [
   { facility: 'Library & Reading Room', spec: '8,053 books and 30 journals (2023–24); reading room seating 50 students' },
-  { facility: 'Computer Laboratory / ICT Centre', spec: '20-seat ICT & Computer Centre maintained by qualified staff, open during and after class hours' },
+  { facility: 'Computer Laboratory / ICT Centre', spec: '20-seat ICT and computer centre (as listed on the college’s earlier website)' },
   { facility: 'Language Laboratory', spec: '20-seat headset-equipped Language Laboratory for English listening and speaking practice' },
   { facility: 'ICT Resource Centre', spec: 'LCD and OHP projectors, slide projectors, and audio-visual equipment with Audio Visual Technician' },
   { facility: 'Physical Science Laboratory', spec: 'Physics and Chemistry working/static models, apparatus, and chemicals for secondary and higher secondary experiments' },
@@ -147,13 +150,13 @@ export const statutoryCommittees = [
   {
     name: 'Anti-Ragging Committee & Squad',
     purpose:
-      'Maintains a ragging-free campus in accordance with UGC / NCTE / Tamil Nadu Prohibition of Ragging regulations. Monitors common areas, buses, and hostels.',
+      'Set up under the UGC regulations and the Tamil Nadu Prohibition of Ragging Act, to prevent ragging and act on any complaint.',
     contact: 'Principal’s Office, +91 97511 33133, maruthi.coe@gmail.com',
   },
   {
     name: 'Student Grievance Redressal Cell',
     purpose:
-      'Receives and resolves academic, administrative, or campus-life concerns from student-teachers. Physical complaint boxes are maintained on campus alongside direct office access.',
+      'Takes complaints from student-teachers about studies, the office or campus life, in person or in writing.',
     contact: 'Principal & Grievance Cell, +91 97511 33133, admin@maruthicollegeedu.org',
   },
   {
@@ -164,13 +167,20 @@ export const statutoryCommittees = [
   },
 ];
 
+/**
+ * Office-bearers and trustees of Maruthi Educational Trust, by role, in the
+ * order the Trust office listed them. Same list as the group site's
+ * /about/leadership/ page.
+ */
+export const governingBodySource = 'List sent by the Trust office on 30 December 2026';
 export const governingBody = [
-  { name: 'Thiru M. Ramasamy', designation: 'Chairman (Trust Board)' },
-  { name: 'Thiru S. Sivaprakasam', designation: 'Vice-Chairman' },
-  { name: 'Thiru S. S. Prabhu', designation: 'Secretary (Trust Board)' },
-  { name: 'Thiru R. Elango', designation: 'Joint Secretary' },
+  { name: 'Thiru M. Sundaram', designation: 'Chairman' },
+  { name: 'Thiru I. Selvam', designation: 'Secretary' },
   { name: 'Thiru S. Rajavel', designation: 'Treasurer' },
-  { name: 'Thiru A. Govindasamy', designation: 'Executive Member' },
-  { name: 'Thiru P. R. Raja, B.Com.', designation: 'Executive Member' },
-  { name: 'Thiru M. Sundaram, B.Sc., B.Ed.', designation: 'Chairman (Institution) & Executive Member' },
+  { name: 'Thiru S. S. Prabbu', designation: 'Vice Chairman' },
+  { name: 'Thiru P. R. Raja', designation: 'Joint Secretary' },
+  { name: 'Thiru R. Elango', designation: 'Joint Treasurer' },
+  { name: 'Thiru M. Ramasamy', designation: 'Trustee' },
+  { name: 'Thiru A. Govindasamy', designation: 'Trustee' },
+  { name: 'Thiru S. Sivaprakasam', designation: 'Trustee' },
 ];

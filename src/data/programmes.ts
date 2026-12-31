@@ -9,7 +9,7 @@ export const educationRecognition: Record<string, {
 }> = {
   bed: {
     intake: 100,
-    order: '1 Nov 2023',
+    order: '29 Nov 2021',
     reference: 'APS04476',
     initialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656 (Dated 24/10/2006)',
     continuationPdf: '/documents/ncte-bed-continuation-order-2021.pdf',

@@ -31,7 +31,7 @@ export const site = {
   shortName: 'Maruthi',
   subName: 'College of Education',
   descriptor:
-    'Established in 2007 by Maruthi Educational Trust. Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai, and accredited with NAAC B Grade (2013–14).',
+    'Established in 2007 by Maruthi Educational Trust (founded 1995). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai. NAAC B grade awarded in 2013–14.',
   url: 'https://maruthicollegeedu.org',
   address: {
     lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636\u00a0121'],
@@ -46,6 +46,7 @@ export const site = {
   /** Mobile only: the Trust asked for no landline numbers on the websites (29 Dec 2026). */
   phones: [{ label: 'Admissions phone', display: mobileContact.display, tel: mobileContact.tel }],
   primaryPhone: mobileContact,
+  transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
   whatsapp: mobileContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
   adminEmail: 'admin@maruthicollegeedu.org',
@@ -108,7 +109,7 @@ export const primaryNav: NavItem[] = [
       {
         heading: 'Training & Pathways',
         links: [
-          { label: 'Teaching Practice (20 Weeks)', href: '/teaching-practice/' },
+          { label: 'School Experience & Teaching Practice', href: '/teaching-practice/' },
           { label: 'Academics & TNTEU Syllabus', href: '/academics/' },
           { label: 'Careers & TNTET', href: '/careers/' },
         ],
