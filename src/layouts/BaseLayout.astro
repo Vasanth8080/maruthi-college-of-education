@@ -76,7 +76,7 @@ import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body data-institution="college-of-education">
     <a class="skip-link" href="#main">Skip to content</a>

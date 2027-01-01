@@ -1,4 +1,7 @@
 ---
+export const prerender = false;
+import { cmsConfigured, loadTrust } from '../content/runtime';
+Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
@@ -21,6 +24,10 @@ const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 
 const grouped = categories
   .map((c) => ({ title: c, docs: publishedDocuments.filter((d) => d.category === c) }))
   .filter((g) => g.docs.length > 0);
+const trust = await loadTrust();
+const trustRows = cmsConfigured() ? (trust.ok ? trust.value.map(person => ({ name: person.name, designation: person.role })) : []) : governingBody;
+const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' : governingBodySource + '.';
+
 ---
 
 <BaseLayout
@@ -114,13 +121,14 @@ const grouped = categories
     <NeedNotes ids={['edu-committees']} />
   </Section>
 
-  <Section id="governing-body" variant="alt" title="Trust governing body" intro={governingBodySource + '.'}>
-    <div class="table-wrap">
+  <Section id="governing-body" variant="alt" title="Trust governing body" intro={trustIntro}>
+    {trustRows.length === 0 && <p class="notice">Contact the Trust office for the current governing body.</p>}
+    {trustRows.length > 0 && <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Name</th><th scope="col">Designation</th></tr></thead>
-        <tbody>{governingBody.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
+        <tbody>{trustRows.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
       </table>
-    </div>
+    </div>}
   </Section>
 
   <CtaBand

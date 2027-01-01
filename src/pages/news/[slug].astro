@@ -1,27 +1,31 @@
 ---
-import type { GetStaticPaths } from 'astro';
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Section from '../../components/Section.astro';
 import EditorialList from '../../components/EditorialList.astro';
 import { site } from '../../data/site';
-import { getPublishedEditorial } from '../../content/repository';
+import { loadArticle, loadArticles } from '../../content/runtime';
 
-export const getStaticPaths = (() =>
-  getPublishedEditorial().map((item) => ({ params: { slug: item.slug }, props: { item } }))) satisfies GetStaticPaths;
-
-const { item } = Astro.props;
-const eventDate = item.eventDate ?? item.publishedAt;
+const found = await loadArticle(Astro.params.slug ?? '');
+if (!found.ok || !found.value) {
+  Astro.response.status = found.ok ? 404 : 503;
+  if (!found.ok) Astro.response.headers.set('Retry-After', '60');
+}
+const item = found.ok ? found.value : null;
+const related = item ? await loadArticles() : { ok: true as const, value: [] };
+const eventDate = item?.eventDate ?? item?.publishedAt ?? '';
 const formatted = new Date(eventDate).toLocaleDateString('en-IN', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 });
-const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
-const more = getPublishedEditorial().length > 1;
+const hero = item?.images?.find((image) => image.isHero) ?? item?.images?.[0];
+const more = related.ok && related.value.some(i => i.slug !== item?.slug);
 /** Old-site links become this site after the domain moves, so show them as plain text. */
 const external = (url?: string) => (url && !url.includes('maruthicollegeedu.org') ? url : undefined);
-const jsonLd = {
+const jsonLd = item ? {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
   headline: item.title,
@@ -30,10 +34,10 @@ const jsonLd = {
   dateModified: item.updatedAt,
   ...(hero ? { image: [new URL(hero.src, Astro.site ?? site.url).href] } : {}),
   publisher: { '@type': 'EducationalOrganization', name: site.name },
-};
+} : undefined;
 ---
 
-<BaseLayout
+{item ? <BaseLayout
   title={item.title}
   description={item.summary}
   jsonLd={jsonLd}
@@ -90,14 +94,14 @@ const jsonLd = {
 
   {more && (
   <Section title="More from the college">
-    <EditorialList exclude={item.slug} limit={3} showInstitution={false} />
+    <EditorialList result={related} institution="college-of-education" exclude={item.slug} limit={3} showInstitution={false} />
     <p class="links">
       <a class="link-arrow" href="/news/">All news and events</a>
       <a class="link-arrow" href="/student-life/">Student life</a>
     </p>
   </Section>
   )}
-</BaseLayout>
+</BaseLayout> : <BaseLayout title={found.ok ? 'Page not found' : 'News temporarily unavailable'} description={found.ok ? 'This article could not be found.' : 'Please check again later.'} noindex crumbs={[{ label: 'News & Events', href: '/news/' }]}><PageHero title={found.ok ? 'We couldn’t find that article' : 'News is temporarily unavailable'} lede={found.ok ? 'The article may have been moved or withdrawn.' : 'Please check again later.'} /><Section><a class="link-arrow" href="/news/">All news and events</a></Section></BaseLayout>}
 
 <style>
   .article {

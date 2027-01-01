@@ -1,6 +1,7 @@
 ---
 import type { InstitutionId } from '../data/types';
-import { getPublishedEditorial } from '../content/repository';
+import { loadArticles, type ReadResult } from '../content/runtime';
+import type { EditorialItem } from '../content/types';
 import { institutionById } from '../data/institutions';
 
 interface Props {
@@ -13,9 +14,12 @@ interface Props {
   showInstitution?: boolean;
   /** "index": a dated list, the date in the margin, the photo shown beside each entry on wide screens. */
   layout?: 'cards' | 'index';
+  result?: ReadResult<EditorialItem[]>;
 }
-const { institution, limit = 3, kinds, exclude, showInstitution = true, layout = 'cards' } = Astro.props;
-const items = getPublishedEditorial({ institution, kinds })
+const { institution, limit = 3, kinds, exclude, showInstitution = true, layout = 'cards', result } = Astro.props;
+const loaded = result ?? await loadArticles({ kinds });
+const items = (loaded.ok ? loaded.value : [])
+  .filter((item) => !institution || item.institution === institution)
   .filter((item) => item.slug !== exclude)
   .slice(0, limit);
 const from = (id: InstitutionId | 'group') => (id === 'group' ? 'All institutions' : institutionById(id).shortName);
@@ -23,6 +27,7 @@ const fmt = (d: string) =>
   new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
+{!loaded.ok && <p class="notice">News is temporarily unavailable. Please check again later.</p>}
 {
   items.length > 0 && layout === 'index' && (
     <ol class="index">
