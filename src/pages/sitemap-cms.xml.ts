@@ -11,8 +11,8 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
   const paths = ['/', '/about/', '/mandatory-disclosures/', '/student-life/', '/news/'];
   const entries = [
     ...paths.map(path => ({ path, modified: undefined as string | undefined })),
-    ...articles.value.map(i => ({ path: '/news/' + i.slug + '/', modified: i.updatedAt })),
-    ...notices.value.map(i => ({ path: '/notices/' + i.slug + '/', modified: i.updatedAt })),
+    ...articles.value.filter(i=>i.distribution!=='shared').map(i => ({ path: '/news/' + i.slug + '/', modified: i.updatedAt })),
+    ...notices.value.filter(i=>i.distribution!=='shared').map(i => ({ path: '/notices/' + i.slug + '/', modified: i.updatedAt })),
   ];
   return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     entries.map(e => '<url><loc>' + xml(new URL(e.path, astroSite ?? site.url).href) + '</loc>' + (e.modified ? '<lastmod>' + xml(e.modified) + '</lastmod>' : '') + '</url>').join('') + '</urlset>',

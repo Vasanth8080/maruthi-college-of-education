@@ -12,6 +12,7 @@ interface Props {
   description: string;
   seoTitle?: string;
   noindex?: boolean;
+  canonicalUrl?: string;
   crumbs?: { label: string; href?: string }[];
   eligibilityHref?: string;
   jsonLd?: Record<string, unknown>;
@@ -24,6 +25,7 @@ const {
   description,
   seoTitle,
   noindex = false,
+  canonicalUrl,
   crumbs,
   eligibilityHref = '/programmes/bed/#eligibility',
   jsonLd,
@@ -42,7 +44,7 @@ const fullTitle =
       ? withName
       : title);
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
 import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url';
 ---

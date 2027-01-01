@@ -101,7 +101,7 @@ const jsonLd = item ? {
     </p>
   </Section>
   )}
-</BaseLayout> : <BaseLayout title={found.ok ? 'Page not found' : 'News temporarily unavailable'} description={found.ok ? 'This article could not be found.' : 'Please check again later.'} noindex crumbs={[{ label: 'News & Events', href: '/news/' }]}><PageHero title={found.ok ? 'We couldn’t find that article' : 'News is temporarily unavailable'} lede={found.ok ? 'The article may have been moved or withdrawn.' : 'Please check again later.'} /><Section><a class="link-arrow" href="/news/">All news and events</a></Section></BaseLayout>}
+</BaseLayout> : <BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={found.ok ? 'Page not found' : 'News temporarily unavailable'} description={found.ok ? 'This article could not be found.' : 'Please check again later.'} noindex crumbs={[{ label: 'News & Events', href: '/news/' }]}><PageHero title={found.ok ? 'We couldn’t find that article' : 'News is temporarily unavailable'} lede={found.ok ? 'The article may have been moved or withdrawn.' : 'Please check again later.'} /><Section><a class="link-arrow" href="/news/">All news and events</a></Section></BaseLayout>}
 
 <style>
   .article {

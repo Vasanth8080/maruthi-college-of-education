@@ -40,12 +40,12 @@ function source(v: unknown): EditorialSource | undefined {
     ...(date(v.publishedDate) && { publishedDate: v.publishedDate }), ...(httpUrl(v.url) && { url: httpUrl(v.url) }) };
 }
 function article(v: unknown): EditorialItem | undefined {
-  if (!object(v) || v.institution !== COE || v.state !== 'published' || v.verification !== 'VERIFIED' ||
+  if (!object(v) || (v.institution !== COE && !(v.institution === 'group' && v.distribution === 'shared')) || v.state !== 'published' || v.verification !== 'VERIFIED' ||
     !text(v.id) || !text(v.slug) || !slugPattern.test(v.slug) || !text(v.kind) || !kinds.has(v.kind) ||
     !text(v.title) || !text(v.summary) || !texts(v.body) || !date(v.publishedAt) || !date(v.updatedAt) ||
     (v.eventDate != null && !date(v.eventDate))) return;
   return {
-    id: v.id, slug: v.slug, institution: COE, state: 'published', verification: 'VERIFIED',
+    id: v.id, slug: v.slug, institution: COE, distribution: v.institution==='group'&&v.distribution==='shared'?'shared':'single', state: 'published', verification: 'VERIFIED',
     kind: v.kind as EditorialItem['kind'], title: v.title, summary: v.summary, body: v.body,
     publishedAt: v.publishedAt, updatedAt: v.updatedAt,
     ...(date(v.eventDate) && { eventDate: v.eventDate }), ...(text(v.venue) && { venue: v.venue }),
@@ -67,12 +67,12 @@ function person(v: unknown, institution: typeof COE | 'group'): PersonRecord | u
 }
 
 export interface Notice {
-  id: string; slug: string; institution: typeof COE; title: string; summary: string; body: string[];
+  id: string; slug: string; institution: typeof COE; distribution?: 'single'|'shared'; title: string; summary: string; body: string[];
   kind: 'notice' | 'circular'; publishedAt: string; updatedAt: string; startsAt?: string; endsAt?: string;
   attachments: { src: string; name: string; mimeType: string }[];
 }
 function notice(v: unknown): Notice | undefined {
-  if (!object(v) || v.institution !== COE || v.state !== 'published' || v.verification !== 'VERIFIED' ||
+  if (!object(v) || (v.institution !== COE && !(v.institution === 'group' && v.distribution === 'shared')) || v.state !== 'published' || v.verification !== 'VERIFIED' ||
     !text(v.id) || !text(v.slug) || !slugPattern.test(v.slug) || !text(v.title) || !text(v.summary) ||
     !texts(v.body) || !date(v.publishedAt) || !date(v.updatedAt) || (v.kind !== 'notice' && v.kind !== 'circular')) return;
   const now = new Date().toISOString().slice(0, 10);
@@ -84,7 +84,7 @@ function notice(v: unknown): Notice | undefined {
     return src && ['application/pdf','image/jpeg','image/png','image/webp'].includes(a.mimeType)
       ? [{ src, name: a.name, mimeType: a.mimeType }] : [];
   }) : [];
-  return { id: v.id, slug: v.slug, institution: COE, title: v.title, summary: v.summary, body: v.body, kind: v.kind,
+  return { id: v.id, slug: v.slug, institution: COE, distribution: v.institution==='group'&&v.distribution==='shared'?'shared':'single', title: v.title, summary: v.summary, body: v.body, kind: v.kind,
     publishedAt: v.publishedAt, updatedAt: v.updatedAt, ...(date(v.startsAt) && { startsAt: v.startsAt }),
     ...(date(v.endsAt) && { endsAt: v.endsAt }), attachments };
 }
@@ -113,7 +113,7 @@ async function all<T>(resource: string, institution: string, parse: (value: unkn
     // Bounded pagination protects the public site. Any truncated or malformed
     // list is treated as unavailable rather than pretending it is complete.
     for (let offset = 0; offset < 10000; offset += 100) {
-      const data = await request('/api/v1/' + resource + '?' + new URLSearchParams({ institution, limit: '100', offset: String(offset) }));
+      const data = await request('/api/v1/' + resource + '?' + new URLSearchParams({ institution, ...(resource!=='leadership'?{includeShared:'1'}:{}), limit: '100', offset: String(offset) }));
       if (!object(data) || !Array.isArray(data.items) || data.items.length > 100 || !Number.isSafeInteger(data.total) || (data.total as number) < 0) return failed;
       for (const row of data.items) {
         const item = parse(row);
@@ -141,7 +141,7 @@ export async function loadArticle(slug: string): Promise<ReadResult<EditorialIte
     return ok(item?.institution === COE ? item : null);
   }
   try {
-    const data = await request('/api/v1/articles/' + encodeURIComponent(slug));
+    const data = await request('/api/v1/articles/' + encodeURIComponent(slug)+'?'+new URLSearchParams({institution:COE,includeShared:'1'}));
     if (data === null) return ok(null);
     if (!object(data) || !object(data.item)) return failed;
     const item = article(data.item);
@@ -176,7 +176,7 @@ export async function loadNotices(): Promise<ReadResult<Notice[]>> {
 export async function loadNotice(slug: string): Promise<ReadResult<Notice | null>> {
   if (!cmsConfigured() || !slugPattern.test(slug)) return ok(null);
   try {
-    const data = await request('/api/v1/notices/' + encodeURIComponent(slug));
+    const data = await request('/api/v1/notices/' + encodeURIComponent(slug)+'?'+new URLSearchParams({institution:COE,includeShared:'1'}));
     if (data === null) return ok(null);
     if (!object(data) || !object(data.item)) return failed;
     const item = notice(data.item);

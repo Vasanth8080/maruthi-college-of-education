@@ -16,6 +16,8 @@ const draft = {...main,id:'fixture-c',slug:'hidden-draft',title:'HIDDEN DRAFT',s
 const head = {id:'fixture-p',institution:'college-of-education',state:'published',verification:'VERIFIED',name:'Synthetic Principal', role:'Principal'};
 const trust = {id:'fixture-t', institution:'group', state:'published', verification:'VERIFIED',name:'Synthetic Trustee',role:'Chairman'};
 const notice = {id:'fixture-n', slug:'fixture-circular',institution:'college-of-education',state:'published',verification:'VERIFIED',kind:'circular',title:'Synthetic circular', summary:'Fictional notice.',body:['Fictional notice body.'],publishedAt:'2026-12-30',updatedAt:'2026-12-30',attachments:[{src:apiBase+'/media/notice.pdf',name:'Circular PDF',mimeType:'application/pdf'}]};
+const sharedEvent={...main,id:'shared-event',slug:'shared-event',institution:'group',distribution:'shared',title:'Shared event across all websites'};
+const sharedNotice={...notice,id:'shared-notice',slug:'shared-notice',institution:'group',distribution:'shared',title:'Shared notice across all websites'};
 let current = {...main}, outage = false, withdrawn = false;
 const envelope = (items) => ({items,total:items.length,limit:100,offset:0});
 const server = http.createServer((req,res) => {
@@ -31,12 +33,15 @@ const server = http.createServer((req,res) => {
   const json = data => res.end(JSON.stringify(data));
   if (outage) {res.statusCode=503;return json({error:'PRIVATE_UPSTREAM_ERROR'});}
   switch(u.pathname) {
-    case '/api/v1/articles':return json(envelope([...(withdrawn?[]:[current]), wrong,draft]));
+    case '/api/v1/articles':return json(envelope([...(withdrawn?[]:[current,...(u.searchParams.get('includeShared')==='1'?[sharedEvent]:[])]), wrong,draft]));
+    case '/api/v1/articles/shared-event':if(!withdrawn)return json({item:sharedEvent});break;
+    case '/api/v1/articles/group-only':return json({item:{...sharedEvent,slug:'group-only',distribution:'single'}});
+    case '/api/v1/notices/shared-notice':if(!withdrawn)return json({item:sharedNotice});break;
     case '/api/v1/articles/'+main.slug:if(!withdrawn)return json({item:current});break;
     case '/api/v1/articles/'+wrong.slug:return json({item:wrong});
     case '/api/v1/articles/'+draft.slug:return json({item:draft});
     case '/api/v1/leadership':return json(envelope(u.searchParams.get('institution')==='group'?[trust]:[head]));
-    case '/api/v1/notices':return json(envelope([notice]));
+    case '/api/v1/notices':return json(envelope([notice,...(!withdrawn&&u.searchParams.get('includeShared')==='1'?[sharedNotice]:[])]));
     case '/api/v1/notices/'+notice.slug:return json({item:notice});
   }
   res.statusCode=404;json({error:'not found'});
@@ -99,12 +104,13 @@ try {
   assert((await get('/notices/'+notice.slug+'/')).includes('Circular PDF'));
   assert((await get('/sitemap-cms.xml')).includes(main.slug));
   assert((await get('/sitemap-cms.xml')).includes(notice.slug));
+  assert((await get('/news/')).includes(sharedEvent.title));assert((await get('/news/shared-event/')).includes('https://maruthiinstitutions.org/news/shared-event/'));assert((await get('/notices/shared-notice/')).includes('https://maruthiinstitutions.org/notices/shared-notice/'));assert(!(await get('/sitemap-cms.xml')).includes(sharedEvent.slug));await get('/news/group-only/',404);
   await browserChecks();
   await get('/news/'+wrong.slug+'/',404);await get('/news/'+draft.slug+'/',404);await get('/news/'+oldSlug+'/',404);
   current={...current,title:'Edited synthetic title',updatedAt:'2026-12-31'};
   assert((await get('/news/'+main.slug+'/')).includes(current.title));
   assert((await get('/')).includes(current.title));
-  withdrawn=true;
+  withdrawn=true;await get('/news/shared-event/',404);await get('/notices/shared-notice/',404);
   await get('/news/'+main.slug+'/',404);
   assert(!(await get('/news/')).includes(current.title));
   assert(!(await get('/sitemap-cms.xml')).includes(main.slug));
