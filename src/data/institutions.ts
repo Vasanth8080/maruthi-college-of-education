@@ -11,7 +11,7 @@ export const institutions: Institution[] = [
     active: true,
     proposition: 'B.Ed with school teaching practice; M.Ed with education research and professional development.',
     summary:
-      'Teacher education for graduates (B.Ed) and B.Ed holders (M.Ed). B.Ed students complete a 16-week supervised school internship in Semester III; M.Ed students deepen their understanding of research, curriculum and education.',
+      'Teacher education for graduates (B.Ed) and B.Ed holders (M.Ed). The B.Ed framework includes four weeks of first-year school observation and related activities, and a 16-week supervised school internship in Semester III; M.Ed students deepen their understanding of research, curriculum and education.',
     url: '/',
     admissionsUrl: '/admissions/',
     accent: 'var(--c-edu)',

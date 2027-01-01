@@ -12,7 +12,7 @@ export const recognitionSummary = {
   bedCode: 'APS04476',
   bedIntake: '100 seats',
   bedTwoYearOrder: '1 May 2015',
-  bedContinuation: '29 Nov 2021',
+  bedContinuation: '1 Nov 2023',
   medCode: 'SRCAPP3552',
   medIntake: '50 seats',
   medInitialOrder: 'No. F.SRO/NCTE/SRCAPP3552/M.Ed/TM/2017-2018/92089',
@@ -61,20 +61,6 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/fees-details-2023-24.pdf',
   },
   {
-    title: 'Fixed Deposit Receipt (FDR) — B.Ed & M.Ed',
-    category: 'Finance & Fees',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/fixed-deposit-receipt-2023.pdf',
-  },
-  {
-    title: 'Audit Statement 2021–22',
-    category: 'Finance & Fees',
-    period: '2021–22',
-    format: 'PDF',
-    href: '/documents/audit-statement-2021-22.pdf',
-  },
-  {
     title: 'B.Ed Staff List',
     category: 'Staff & Library',
     period: '2023',
@@ -96,6 +82,13 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/library-details-2023-24.pdf',
   },
   {
+    title: 'NCTE B.Ed Continuation Order (1 Nov 2023)',
+    category: 'Approvals & Affiliation',
+    period: '2023',
+    format: 'PDF',
+    href: 'https://d3swgpghzvje7l.cloudfront.net/WebAdmin/pdf/SRC/4_28_06_2024_638551539433665754.pdf',
+  },
+  {
     title: 'NCTE B.Ed Continuation Order (29 Nov 2021)',
     category: 'Approvals & Affiliation',
     period: '2021',
@@ -110,13 +103,6 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/ncte-med-continuation-order-2021.pdf',
   },
   {
-    title: 'TNTEU Affiliation Details (2018)',
-    category: 'Approvals & Affiliation',
-    period: '2018',
-    format: 'PDF',
-    href: '/documents/tnteu-affiliation-details-2018.pdf',
-  },
-  {
     title: 'TNTEU M.Ed Affiliation Order (2019)',
     category: 'Approvals & Affiliation',
     period: '2019',
@@ -126,12 +112,12 @@ export const publishedDocuments: StatutoryDocument[] = [
 ];
 
 export const landAndBuildingRows = [
-  { item: 'Campus Location', detail: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121' },
+  { item: 'Campus Location', detail: 'NH 79, Manivizhundan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121' },
   { item: 'Campus', detail: 'A rural campus on NH 79, shared with the other Maruthi institutions, away from town traffic' },
   { item: 'Classrooms & Lecture Halls', detail: 'Lecture halls for the B.Ed and M.Ed classes' },
   { item: 'Multipurpose & Seminar Halls', detail: 'A multipurpose hall and a seminar hall for workshops, micro-teaching and college events' },
   { item: 'Staff & Administrative Rooms', detail: 'Principal’s office, administrative office, ladies’ staff room, gents’ staff room, and notice boards' },
-  { item: 'Safety & Fire Compliance', detail: 'Fire Safety No Objection Certificate: a current certificate is being obtained from the college office' },
+  { item: 'Safety & Fire Compliance', detail: 'The earlier Fire Safety No Objection Certificate expired on 1 May 2023. Contact the college office for the current certificate.' },
 ];
 
 export const instructionalFacilityRows = [

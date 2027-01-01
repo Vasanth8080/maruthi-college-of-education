@@ -9,10 +9,10 @@ export const educationRecognition: Record<string, {
 }> = {
   bed: {
     intake: 100,
-    order: '29 Nov 2021',
+    order: '1 Nov 2023',
     reference: 'APS04476',
     initialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656 (Dated 24/10/2006)',
-    continuationPdf: '/documents/ncte-bed-continuation-order-2021.pdf',
+    continuationPdf: 'https://d3swgpghzvje7l.cloudfront.net/WebAdmin/pdf/SRC/4_28_06_2024_638551539433665754.pdf',
   },
   med: {
     intake: 50,
@@ -23,7 +23,7 @@ export const educationRecognition: Record<string, {
 };
 
 export const educationRecognitionSource =
-  'https://web.ncte.gov.in/page-regional-committee-institution-lists-hindi/32/tamil-nadu?page=30';
+  'https://web.ncte.gov.in/page-regional-committee-institution-lists/32/tamil-nadu?page=30';
 
 export const educationProgrammes: Programme[] = [
   {
@@ -34,7 +34,7 @@ export const educationProgrammes: Programme[] = [
     descriptor: 'Two-year teacher education programme for graduates.',
     duration: { value: '2 years', status: 'VERIFIED', source: 'NCTE Regulations 2014 (two-year B.Ed)' },
     entryLevel: "Bachelor's or Master's degree",
-    intake: { value: 100, status: 'VERIFIED', source: 'NCTE order No. F.SRO/NCTE/B.Ed/2006-2007/8656 & APS04476' },
+    intake: { value: 100, status: 'VERIFIED', source: 'NCTE continuation order APS04476 (1 Nov 2023)' },
     approvalStatus: {
       value: 'NCTE Recognised (APS04476), affiliated to TNTEU, Chennai',
       status: 'VERIFIED',

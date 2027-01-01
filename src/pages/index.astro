@@ -31,7 +31,7 @@ const extra: Record<string, { forWhom: string; leads: string }> = {
 
 const path = [
   { title: 'Your degree', text: 'A bachelor’s or master’s degree in a subject taught in schools, with the minimum marks.' },
-  { title: 'B.Ed, first year', text: 'How children learn, how to plan a lesson, observe teaching and practise lessons with your classmates.' },
+  { title: 'B.Ed, first year', text: 'Learn how children learn, plan lessons and practise teaching. The NCTE framework includes four weeks of school observation and related activities.' },
   { title: 'B.Ed, second year', text: '16 weeks of supervised school internship in Semester III.', weeks: 16 },
   { title: 'Your own classroom', text: 'Explore eligible teaching posts and the tests required for them, or go on to M.Ed.' },
 ];
@@ -109,7 +109,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
         {educationProgrammes.map((p) => (
           <li class:list={['prog', `prog--${p.id}`, { 'on-dark': p.id === 'bed' }]}>
             <p class="prog-degree" aria-hidden="true">{p.id === "bed" ? "B.Ed" : "M.Ed"}</p>
-            <p class="prog-seats">{v(p.intake)} seats sanctioned (2021)</p>
+            <p class="prog-seats">{v(p.intake)} seats sanctioned ({educationRecognition[p.id].order.split(' ')[2]})</p>
             <h3>{p.officialName}</h3>
             <p class="prog-for">{extra[p.id].forWhom}</p>
             <p class="prog-leads">{extra[p.id].leads}</p>
@@ -127,7 +127,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container marks-grid">
       <div class="marks-copy">
         <h2 id="marks-h">B.Ed marks check</h2>
-        <p>Count only your Part III major and allied subjects, without the language papers. The minimum depends on your community, under the Tamil Nadu Government rules for {bedGuide.year}. This checks marks only: the office confirms full eligibility when you apply.</p>
+        <p>For the standard undergraduate route, count Part III major and allied subjects without language papers. These are the published Tamil Nadu Government rules for {bedGuide.year}; later admission sessions may have revised rules. This checks marks only; the office confirms full eligibility when you apply.</p>
         <p class="small">Marks are not rounded up, so 44.9% does not count as 45%. <a href="/programmes/bed/#eligibility">Full eligibility and special cases</a></p>
       </div>
       <MarksChecker />
@@ -138,7 +138,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
     <div class="container">
       <div class="section-head">
         <h2 id="path-h">From your degree to your own classroom</h2>
-        <p>The two-year B.Ed builds classroom skills through college-based practice and a 16-week supervised school internship in Semester III.</p>
+        <p>The NCTE framework includes four weeks of school observation and related activities in the first year. TNTEU schedules the 16-week supervised school internship in Semester III.</p>
       </div>
       <ol class="path" data-path>
         {path.map((step, i) => (

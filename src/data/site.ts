@@ -34,7 +34,7 @@ export const site = {
     'Established in 2007 by Maruthi Educational Trust (founded 1995). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai. NAAC B grade awarded in 2013–14.',
   url: 'https://maruthicollegeedu.org',
   address: {
-    lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636\u00a0121'],
+    lines: ['NH 79, Manivizhundan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636\u00a0121'],
     geo: { lat: 11.5853293, lng: 78.7198755 },
     placeId: 'ChIJ8VIb9-h3qzsRd3va8maATks',
     mapsUrl:
