@@ -302,45 +302,4 @@ export const educationPages: PageContent[] = [
     ],
   },
 
-
-  {
-    path: '/faculty/',
-    title: 'Faculty',
-    description: 'The teachers of the B.Ed and M.Ed at Maruthi College of Education near Attur, Salem, and how to get the current faculty list.',
-    heading: 'Who will teach you',
-    lede: 'The teachers of the B.Ed and M.Ed, with their qualifications and years in teaching, as listed by the college office in December 2026.',
-    photo: photos.eduSeminarHall,
-    institution: inst,
-    noindex: true,
-    blocks: [
-      {
-        kind: 'table',
-        head: ['Name', 'Designation', 'Qualification', 'Experience'],
-        groups: [
-          { title: 'Principal', rows: [['Dr. P. S. Shanmugaboopathi', 'Principal', 'M.Sc., M.Ed., Ph.D.', '19 years']] },
-          {
-            title: 'B.Ed',
-            rows: [
-              ['Mrs. R. Seethalakshmi', 'Assistant Professor in Tamil', 'M.A., M.Ed., M.Phil.', '14 years'],
-              ['Mr. K. Vadivel', 'Assistant Professor in English', 'M.A., M.Ed., M.Phil.', '12 years'],
-              ['Mr. P. Munusamy', 'Assistant Professor in Physical Science', 'M.Sc., M.Ed.', '11 years'],
-              ['Mr. N. Suresh', 'Assistant Professor in Biological Science', 'M.Sc., M.Ed.', '12 years'],
-              ['Mrs. G. Kavitha', 'Assistant Professor in Computer Science', 'MCA, M.Ed., M.Phil.', '15 years'],
-            ],
-          },
-          {
-            title: 'M.Ed',
-            rows: [
-              ['Dr. P. Suresh', 'Associate Professor', 'M.Sc., M.Ed., Ph.D.', '15 years'],
-              ['Mr. B. Durai Raj', 'Assistant Professor', 'M.Sc., M.Ed., SET', '7 years'],
-              ['Mr. C. Hariharan', 'Assistant Professor', 'M.A., M.Ed., NET', '7 years'],
-              ['Mr. S. Ilanchezian', 'Assistant Professor', 'M.A., M.Ed., SET', '7 years'],
-            ],
-          },
-        ],
-        note: 'Source: the college office’s B.Ed and M.Ed information sheets, December 2026. Meet the teachers when you visit, or call the office for any change since.',
-        needs: ['edu-faculty'],
-      },
-    ],
-  },
 ];

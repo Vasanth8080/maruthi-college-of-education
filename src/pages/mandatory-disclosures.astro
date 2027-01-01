@@ -18,7 +18,7 @@ import {
 import { educationRecognition, educationRecognitionSource } from '../data/programmes';
 import { site } from '../data/site';
 
-const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Staff & Library', 'Safety & Publications'];
+const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Library', 'Safety & Publications'];
 const grouped = categories
   .map((c) => ({ title: c, docs: publishedDocuments.filter((d) => d.category === c) }))
   .filter((g) => g.docs.length > 0);

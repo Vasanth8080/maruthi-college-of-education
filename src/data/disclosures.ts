@@ -47,7 +47,7 @@ export const visionAndMission = {
 
 export interface StatutoryDocument {
   title: string;
-  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Staff & Library' | 'Safety & Publications';
+  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Library' | 'Safety & Publications';
   period: string;
   format: string;
   href: string;
@@ -76,22 +76,8 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/audit-statement-2021-22.pdf',
   },
   {
-    title: 'B.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/bed-staff-list-2023.pdf',
-  },
-  {
-    title: 'M.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/med-staff-list-2023.pdf',
-  },
-  {
     title: 'Library Details 2023–24',
-    category: 'Staff & Library',
+    category: 'Library',
     period: '2023–24',
     format: 'PDF',
     href: '/documents/library-details-2023-24.pdf',

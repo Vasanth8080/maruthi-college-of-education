@@ -125,7 +125,7 @@ export const primaryNav: NavItem[] = [
         links: [
           { label: 'Mandatory Disclosures (NCTE & TNTEU)', href: '/mandatory-disclosures/' },
           { label: 'NAAC & Quality Assurance', href: '/naac/' },
-          { label: 'Published Documents & Staff Lists', href: '/mandatory-disclosures/#documents' },
+          { label: 'Published Documents', href: '/mandatory-disclosures/#documents' },
           { label: 'Statutory Committees', href: '/mandatory-disclosures/#committees' },
         ],
       },
