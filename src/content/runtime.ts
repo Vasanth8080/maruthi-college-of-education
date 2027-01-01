@@ -1,5 +1,6 @@
 /** Server-only reader. A configured central API is authoritative; a failed
  * request must never resurrect a previously withdrawn local article/person. */
+import { readPublished } from './content-transport';
 import { getPublishedEditorial, getEditorialBySlug, getCurrentPeople } from './repository';
 import type { EditorialItem, EditorialImage, EditorialSource, PersonRecord } from './types';
 
@@ -101,7 +102,7 @@ function endpoint(path: string) {
   return new URL(path, base);
 }
 async function request(path: string): Promise<unknown | null> {
-  const response = await fetch(endpoint(path), { signal: AbortSignal.timeout(4000), cache: 'no-store', redirect: 'error', headers: { accept: 'application/json' } });
+  const response = await readPublished(endpoint(path), { signal: AbortSignal.timeout(4000), cache: 'no-store', redirect: 'error', headers: { accept: 'application/json' } });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('CMS request unavailable');
   return response.json();
