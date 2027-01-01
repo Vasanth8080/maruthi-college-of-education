@@ -30,8 +30,8 @@ export const educationFaqs: Faq[] = [
   {
     q: 'Will I teach in a real school during the course?',
     a: ok(
-      'Yes. In the third semester you spend 16 weeks (at least 80 working days) in a Government or Government-aided school, teaching lessons at two class levels with a teacher supervising. Before that you practise micro-teaching and watch demonstration lessons in college.',
-      'NCTE Regulations 2014',
+      'Yes. B.Ed includes a 16-week supervised school internship in Semester III.',
+      'TNTEU B.Ed internship circular dated 23 January 2025; college office information, December 2026',
     ),
   },
   { q: 'Is there a college bus near me?', a: bus },

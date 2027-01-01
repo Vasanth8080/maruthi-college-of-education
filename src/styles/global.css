@@ -2,36 +2,36 @@
 @import '@fontsource-variable/lexend';
 
 /*
- * Maruthi College of Education: "the uniform".
- * Student-teachers here wear a sky-blue and royal-blue saree. The site is built
- * from those two blues, white, and real photographs of the college used large.
- * Royal blue carries the bands and the main action; sky blue is only a highlight.
+ * Maruthi College of Education: Scholar blue.
+ * The selected ink, deep blue, action blue, cyan and pale blue support the same
+ * uniform-inspired editorial layout and original photography.
+ * Cyan is a decorative accent; text, controls and focus use darker variants.
  */
 :root {
   --paper: #ffffff;
-  --paper-2: #f2f6fb;      /* a cool, sky-tinted section */
+  --paper-2: #f1f6f7;      /* a cool, sky-tinted section */
   --surface: #ffffff;
-  --ink: #0e1638;          /* indigo-black, for text */
-  --ink-2: #3a4466;
-  --ink-3: #566080;        /* >=5:1 on white */
-  --rule: #dce3ef;
-  --rule-2: #b9c5da;
-  --royal: #1f2f8f;        /* the saree's royal blue: buttons, links, bands */
-  --royal-2: #17236f;
-  --royal-deep: #111a55;   /* closing band and footer */
-  --sky: #22a9df;          /* the saree's sky blue: highlights and graphics only */
-  --sky-soft: #d7f0fb;
-  --sky-ink: #0b6a93;      /* sky blue dark enough for text on white */
-  --sky-mark: #1689bb;     /* sky blue for marks that carry meaning (3:1 on white) */
+  --ink: #10283b;          /* deep blue ink, for text */
+  --ink-2: #344d5c;
+  --ink-3: #4a6573;        /* >=5:1 on white and light tints */
+  --rule: #cedfe3;
+  --rule-2: #a9c0c7;
+  --royal: #235b83;        /* Scholar action blue: buttons, links, bands */
+  --royal-2: #193f60;
+  --royal-deep: #19354b;   /* closing band and footer */
+  --sky: #3aa9c7;          /* cyan: decorative highlights and graphics */
+  --sky-soft: #d7eff4;
+  --sky-ink: #1f6076;      /* cyan-family text on light surfaces */
+  --sky-mark: #267b92;     /* >=4:1 marks and control focus on light surfaces */
   --on-royal: #ffffff;
-  --on-royal-2: #c9d3f5;
+  --on-royal-2: #d7eff4;
   --error: #b3261e;
   --ok: #1d7a4a;
 
   /* Names the shared components already use, mapped onto this palette. */
   --line: var(--rule);
   --line-2: var(--rule-2);
-  --line-input: #7a8496;   /* 3.8:1, the edge of a form field */
+  --line-input: #607c89;   /* >=3:1 control edge on white and light tints */
   --focus: var(--royal);
   --navy: var(--royal-deep);
   --navy-2: var(--royal);
@@ -44,14 +44,14 @@
   --brand-green-on-dark: var(--sky);
   --lc-ink: var(--royal-deep);
   --lc-ink-2: var(--royal);
-  --lc-ink-3: #0c1342;
+  --lc-ink-3: #10283b;
   --lc-gold: var(--sky);
   --lc-text: var(--on-royal);
   --lc-text-2: var(--on-royal-2);
   --lc-muted: var(--on-royal-2);
-  --frame-rgb: 17 26 85;
-  --shade-rgb: 14 22 56;
-  --gold-rgb: 34 169 223;
+  --frame-rgb: 25 53 75;
+  --shade-rgb: 16 40 59;
+  --gold-rgb: 58 169 199;
   /* Old notebook names, kept so nothing breaks. */
   --board: var(--royal-deep);
   --board-2: var(--royal);
@@ -82,7 +82,7 @@
   --r-sm: 8px;
   --r: 14px;
   --r-lg: 22px;
-  --shadow: 0 1px 2px rgb(14 22 56 / 0.06), 0 12px 32px -16px rgb(14 22 56 / 0.18);
+  --shadow: 0 1px 2px rgb(16 40 59 / 0.06), 0 12px 32px -16px rgb(16 40 59 / 0.18);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
 }
@@ -339,7 +339,7 @@ p {
 .btn--secondary {
   --_bg: transparent;
   --_fg: var(--royal);
-  --_bd: var(--rule-2);
+  --_bd: var(--line-input);
 }
 .btn--secondary:hover {
   --_bg: var(--paper-2);
@@ -349,7 +349,7 @@ p {
 .section--navy .btn--secondary,
 .on-dark .btn--secondary {
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.35);
+  --_bd: rgba(255, 255, 255, 0.6);
 }
 .section--navy .btn--secondary:hover,
 .on-dark .btn--secondary:hover {
@@ -459,7 +459,7 @@ p {
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 50%;
-  background: var(--sky-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231f2f8f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/75% no-repeat;
+  background: var(--sky-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23235b83' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/75% no-repeat;
 }
 
 /* Tables */
@@ -703,7 +703,7 @@ em.acc {
 }
 .on-dark .kicker,
 .section--navy .kicker {
-  color: var(--sky);
+  color: var(--sky-soft);
 }
 .photo {
   border-radius: var(--r-lg);
@@ -726,5 +726,5 @@ textarea,
 label,
 summary {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgb(31 47 143 / 0.12);
+  -webkit-tap-highlight-color: rgb(35 91 131 / 0.12);
 }

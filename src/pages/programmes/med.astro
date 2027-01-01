@@ -18,12 +18,13 @@ const recognition = educationRecognition.med;
   title={p.officialName}
   description={`${p.officialName} at Maruthi College of Education: eligibility, research dissertation, fieldwork and NCTE recognition.`}
   crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
+  eligibilityHref="/programmes/med/#eligibility"
 >
   <PageHero
     title="Should I continue with M.Ed?"
     lede="A two-year postgraduate programme for B.Ed holders who want to move into teacher education, curriculum or school leadership roles."
     primary={{ label: 'Check eligibility', href: '#eligibility' }}
-    secondary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
     image={photos.eduReadingRoom.src}
     imageAlt={photos.eduReadingRoom.alt}
     imageFrame="wide"
@@ -76,7 +77,7 @@ const recognition = educationRecognition.med;
         <li><strong>Semester 4:</strong> hands-on training and academic writing alongside the dissertation and viva.</li>
       </ul>
       <p class="fine">
-        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. These are published curriculum requirements, not records of individual Maruthi student activities. Confirm the current framework, research topics, supervision and placement arrangements for your admission batch with the college.
+        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. Confirm the curriculum, research supervision and placement arrangements for your admission batch with the college.
       </p>
       <p>For examples of activities attended jointly by B.Ed and M.Ed students, see the <a href="/news/coe-abacus-training-2025/">February 2025 abacus training programme</a> and the <a href="/news/coe-brain-based-activities-2024/">February 2024 activity-based learning programme</a>.</p>
     </div>
@@ -146,7 +147,7 @@ const recognition = educationRecognition.med;
 
   <CtaBand
     headline={`Apply for ${p.shortName}`}
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
     secondary={{ label: 'Careers in education', href: '/careers/' }}
   />
 </BaseLayout>

@@ -3,13 +3,14 @@
  * Adapted from the group site (Vasanth8080/maruthi-website, src/data/pages/education.ts).
  *
  * Programme rules follow NCTE Regulations 2014 (two-year B.Ed and M.Ed) and the
- * NCERT two-year B.Ed syllabus framework (school internship of at least 20
- * weeks: 4 in the first year, 16 in the second). Affiliation: Tamil Nadu
+ * TNTEU B.Ed semester framework and 23 January 2025 internship circular
+ * (16-week Semester III school internship). Affiliation: Tamil Nadu
  * Teachers Education University (maruthicollegeedu.org; TNTEU affiliated
  * colleges list). Teacher eligibility: TRB Tamil Nadu (TNTET).
  */
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
+import { site } from '../site';
 import { photos } from '../media';
 
 const inst = 'college-of-education' as const;
@@ -22,7 +23,7 @@ export const educationPages: PageContent[] = [
     title: 'Teaching Practice',
     description: 'How student-teachers learn to teach in the two-year B.Ed at Maruthi College of Education: lesson planning, practice teaching and a 16-week school internship.',
     heading: 'Learning to teach, in real classrooms',
-    lede: 'In the third semester of the two-year B.Ed you spend 16 weeks teaching in a Government or Government-aided school, with a teacher supervising. Before that you plan lessons, practise with classmates and watch demonstration lessons in college.',
+    lede: 'B.Ed students develop teaching skills in college and complete a 16-week supervised school internship in Semester III.',
     photo: photos.eduNas,
     photoFrame: 'wide',
     photoCaption: 'Student-teachers at survey training given by DIET faculty, November 2024',
@@ -34,7 +35,7 @@ export const educationPages: PageContent[] = [
         "kind": "cards",
         "title": "From knowing a subject to teaching it",
         "cols": 3,
-        "intro": "An illustration of the professional skills a student-teacher develops.",
+        "intro": "Skills you develop as a student-teacher.",
         "items": [
           {
             "title": "Plan a lesson",
@@ -56,8 +57,8 @@ export const educationPages: PageContent[] = [
         items: [
           { title: 'Learn the skills', text: 'In college you learn how children learn, how to plan a lesson and how to explain, question and use the board and teaching aids well.' },
           { title: 'Practise with peers', text: 'You try out teaching skills in short sessions and get feedback before you face a real class.' },
-          { title: 'Watch demonstration lessons', text: 'You observe lessons taught by your teachers and see how a good lesson is put together.' },
-          { title: 'Third-semester internship', text: 'Sixteen weeks (at least 80 working days) in a Government or Government-aided school allotted through the Directorate of School Education, teaching regular lessons in your subject with a teacher supervising.' },
+          { title: 'Observe teaching', text: 'Watch demonstration lessons and learn how a classroom works.' },
+          { title: 'Third-semester internship', text: 'Sixteen weeks of supervised school internship: practise teaching regular lessons and improve through feedback.' },
           { title: 'Reflect and improve', text: 'After lessons you look back at what worked and what didn’t, and plan the next one better.' },
         ],
         needs: ['edu-practice-schools'],
@@ -86,6 +87,21 @@ export const educationPages: PageContent[] = [
         link: { label: 'Read about the Ennum Ezhuthum work', href: '/news/coe-ennum-ezhuthum-2024/' },
       },
       {
+        kind: 'split',
+        id: 'classroom-activities',
+        title: 'Learning to teach with an abacus',
+        paras: ['On 14 February 2025, B.Ed and M.Ed students took part in a one-day abacus training programme in the college seminar hall. The abacus offers a way for young children to see and move numbers as they learn.'],
+        photo: photos.eduAbacus,
+        link: { label: 'Read about the February 2025 programme', href: '/news/coe-abacus-training-2025/' },
+      },
+      {
+        kind: 'split',
+        title: 'Learning through activities',
+        paras: ['On 24 February 2024, B.Ed and M.Ed students worked in groups in the college seminar hall, including making models from old newspapers. These documented sessions show how students explored activity-based learning.'],
+        photo: photos.eduActivityModels,
+        link: { label: 'Read about the February 2024 activities', href: '/news/coe-brain-based-activities-2024/' },
+      },
+      {
         kind: 'cards',
         title: 'What you come away with',
         cols: 3,
@@ -100,7 +116,7 @@ export const educationPages: PageContent[] = [
         kind: 'sources',
         items: [
           { label: 'National Council for Teacher Education (NCTE)', href: 'https://ncte.gov.in/' },
-          { label: 'Tamil Nadu Teachers Education University', href: 'https://www.tnteu.ac.in/' },
+          { label: 'TNTEU school internship circular (23 January 2025)', href: 'https://tnteu.ac.in/admin/file_storage/cms/School_intenship_certificate_2025.pdf.pdf#page=1' },
         ],
       },
     ],
@@ -146,7 +162,7 @@ export const educationPages: PageContent[] = [
           { title: 'Teaching your subjects', text: 'How to teach Tamil, English, Mathematics, Physical Science, Biological Science, History or Computer Science, the seven subjects the college offers.' },
           { title: 'Education in society', text: 'Schools, curriculum, assessment and the role of the teacher.' },
           { title: 'Skills for the classroom', text: 'Explore communication, ICT and teaching aids, inclusive education and classroom practice under the TNTEU framework.' },
-          { title: 'School internship', text: '16 weeks teaching in a school in the third semester, with a teacher supervising.', href: '/teaching-practice/' },
+          { title: 'School internship', text: '16-week supervised school internship in Semester III.', href: '/teaching-practice/' },
           { title: 'Assessment', text: 'Internal work and university examinations as per TNTEU.' },
         ],
         needs: ['edu-medium'],
@@ -207,6 +223,13 @@ export const educationPages: PageContent[] = [
         needs: ['edu-outcomes'],
       },
       {
+        kind: 'split',
+        title: 'Graduates at the 2026 convocation',
+        paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. '],
+        photo: photos.eduConvocation,
+        link: { label: 'Read about the convocation', href: '/news/coe-ninth-convocation-2026/' },
+      },
+      {
         kind: 'prose',
         title: 'About the Teacher Eligibility Test',
         paras: [
@@ -249,7 +272,7 @@ export const educationPages: PageContent[] = [
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
           { title: 'Sports', text: 'Courts for volleyball, football, basketball, kabaddi, handball and ball badminton.' },
-          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages.' },
+          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. Call the transport office on '+site.transportPhone.display+' to check routes and timings.' },
         ],
         needs: ['edu-facilities'],
       },
@@ -270,7 +293,7 @@ export const educationPages: PageContent[] = [
           { photo: photos.eduBuilding, caption: 'The college building' },
         ],
       },
-      { kind: 'prose', title: 'Come and see', paras: ['Arrange a visit with the office to see the classrooms, labs and library. The photos and facts on this page come from the college’s earlier website.'] },
+      { kind: 'prose', title: 'Come and see', paras: ['Arrange a visit with the office to see the classrooms, labs and library. '] },
       hostelFacilityBlock('college-of-education'),
     ],
   },
@@ -279,7 +302,7 @@ export const educationPages: PageContent[] = [
     path: '/student-life/',
     title: 'Student Life',
     description: 'Student life at Maruthi College of Education: a calm campus near Attur, college buses and events across the Maruthi campus.',
-    heading: 'Two years on a calm campus near home',
+    heading: 'Campus life near Attur',
     lede: 'The college shares the Maruthi campus on NH 79 with the school, polytechnic and hotel management institute. It is away from city traffic, and college buses come from the towns and villages around.',
     photo: photos.eduPongal,
     photoFrame: 'wide',
