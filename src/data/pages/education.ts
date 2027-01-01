@@ -147,7 +147,7 @@ export const educationPages: PageContent[] = [
         cols: 3,
         items: [
           { title: 'Learners and learning', text: 'How children grow and learn, and how to support learners who differ.' },
-          { title: 'Teaching your subjects', text: 'The TNTEU 2021–22 CBCS framework covers subject pedagogy and supervised school practice. Confirm which pedagogy subjects are offered for your batch.' },
+          { title: 'Teaching your subjects', text: 'The December 2026 college office sheet lists seven B.Ed pedagogy subjects: Tamil, English, Mathematics, Physical Science, Biological Science, History and Computer Science.' },
           { title: 'Education in society', text: 'Schools, curriculum, assessment and the role of the teacher.' },
           { title: 'Skills for the classroom', text: 'Explore communication, ICT and teaching aids, inclusive education and classroom practice under the TNTEU framework.' },
           { title: 'School experience and internship', text: 'Four weeks of first-year school observation and related activities under the NCTE framework; 16-week supervised internship in Semester III under TNTEU.', href: '/teaching-practice/' },
@@ -300,14 +300,14 @@ export const educationPages: PageContent[] = [
       {
         kind: 'photos',
         photos: [
-          { photo: photos.eduTour, caption: 'Educational tour to Ooty, April 2024' },
-          { photo: photos.eduWomensDay, caption: 'Women’s Day, March 2025' },
-          { photo: photos.eduConvocation, caption: 'Ninth convocation, July 2026' },
+          { photo: photos.eduPongal2026, caption: 'Pongal in the courtyard, January 2026' },
+          { photo: photos.eduOotyOffice, caption: 'Educational tour to Ooty' },
+          { photo: photos.eduConvocationCeremony, caption: 'Ninth convocation, July 2026' },
         ],
         needs: ['gallery-photos'],
       },
       { kind: 'editorial', title: 'Latest from the college', institution: inst, limit: 9, emptyText: 'Seminars, events and news from the college will appear here as they are published.', variant: 'alt' },
-      { kind: 'links', items: [{ label: 'All news and events', href: '/news/', text: 'Convocations, school assessments, celebrations and tours.' }, { label: 'Facilities', href: '/facilities/', text: 'Labs, library and learning spaces.' }, { label: 'Hostel and campus life', href: 'https://maruthiinstitutions.org/campus-life/', text: 'On the Maruthi Institutions website.' }] },
+      { kind: 'links', items: [{ label: 'All news and events', href: '/news/', text: 'Convocations, school assessments, celebrations and tours.' }, { label: 'Facilities', href: '/facilities/', text: 'Labs, library and learning spaces.' }, { label: 'Hostel and transport', href: '/facilities/#hostel', text: 'Accommodation and college buses.' }] },
     ],
   },
 
@@ -315,12 +315,12 @@ export const educationPages: PageContent[] = [
   {
     path: '/faculty/',
     title: 'Faculty',
-    description: 'The teachers of the B.Ed and M.Ed at Maruthi College of Education near Attur, Salem, and how to get the current faculty list.',
-    heading: 'Who will teach you',
-    lede: 'Ask the college office for the current faculty list with qualifications, or meet the teachers when you visit.',
+    description: 'Academic staffing disclosures for Maruthi College of Education.',
+    heading: 'Academic staffing',
+    lede: 'See statutory disclosures for the college.',
     photo: photos.eduSeminarHall,
     institution: inst,
     noindex: true,
-    blocks: [{ kind: 'people', institution: inst, roles: ['Faculty'], emptyText: 'Call or visit the college office for the current list.', needs: ['edu-faculty'] }],
+    blocks: [{ kind: 'links', items: [{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/#documents' }] }],
   },
 ];

@@ -1,0 +1,55 @@
+---
+import CtaLinks from './CtaLinks.astro';
+import type { Cta } from '../data/types';
+interface Props {
+  title: string;
+  lede: string;
+  image?: string;
+  alt?: string;
+  caption?: string;
+  primary?: Cta;
+  secondary?: Cta;
+  position?: string;
+  compact?: boolean;
+}
+const {title,lede,image,alt='',caption,primary,secondary,position='center',compact=false} = Astro.props;
+---
+<section class:list={['editorial-hero','on-dark',{'hero-compact':compact}]}>
+  <div class:list={['container','ed-hero-grid',{'has-image':image}]}>
+    <div class="ed-intro">
+      <h1>{title}</h1>
+      <p>{lede}</p>
+      <CtaLinks primary={primary} secondary={secondary} />
+      <slot />
+    </div>
+    {image && <figure class="ed-frame">
+      <img src={image} alt={alt} style={`object-position:${position}`} fetchpriority="high" decoding="async" />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>}
+  </div>
+</section>
+<style>
+  .editorial-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--royal-deep); color: var(--on-royal);
+    padding-block: clamp(1.6rem, 2.8vw, 2.85rem);
+  }
+  .editorial-hero::before {
+    content: ''; position:absolute; z-index:-1; right: -4vw; bottom:-70%;
+    width: 50vw; aspect-ratio:1; border:1px solid rgb(255 255 255 / .12);
+    border-radius: 50%; box-shadow:0 0 0 3rem rgb(255 255 255 / .035), 0 0 0 6rem rgb(255 255 255 / .025);
+    pointer-events:none;
+  }
+  .ed-hero-grid {display:grid; gap:clamp(1.25rem,4vw,4rem); align-items:center;}
+  h1 {font-size:clamp(2.15rem, 1.55rem + 2.4vw, 3.75rem); line-height:1.075; margin:0 0 .65rem; color:var(--on-royal); font-weight:660; max-width:20ch; text-wrap:balance;}
+  .ed-intro{min-width:0}
+  .ed-intro p {color:var(--on-royal-2); max-width: 54ch; margin:0; font-size:clamp(1rem,.95rem + .25vw,1.12rem);}
+  .ed-intro :global(.btn-row) {margin-top:1.25rem}
+  .ed-frame {margin:0; min-width:0; border:1px solid rgb(215 239 244 / .32); background:rgb(255 255 255 / .07); padding:5px; border-radius:var(--r-lg);}
+  .ed-frame img{width:100%; aspect-ratio: 16/10; object-fit:cover; display:block; border-radius:calc(var(--r-lg) - 5px);}
+  .ed-frame figcaption{padding:.35rem .4rem .1rem; font-size:var(--fs-xs); color:var(--on-royal-2);}
+  .hero-compact .ed-frame img{aspect-ratio: 2/1;}
+  @media(min-width:860px){.ed-hero-grid.has-image{grid-template-columns:1.05fr .95fr}}
+  @media(max-width:859px){h1{max-width:26ch}.ed-frame img,.hero-compact .ed-frame img{aspect-ratio:16/9}}
+  @media(max-width:420px){.ed-intro :global(.btn-row){gap:.45rem}.ed-intro :global(.btn){padding-inline:1rem;flex:1 1 auto;}}
+</style>

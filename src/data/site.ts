@@ -50,7 +50,7 @@ export const site = {
   whatsapp: mobileContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
   adminEmail: 'admin@maruthicollegeedu.org',
-  officeHours: 'Please contact the college office to confirm opening hours and arrange a visit.',
+  officeHours: '',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
     { label: 'Instagram', href: 'https://www.instagram.com/maruthiinstitutions/' },
@@ -125,7 +125,7 @@ export const primaryNav: NavItem[] = [
         links: [
           { label: 'Mandatory Disclosures (NCTE & TNTEU)', href: '/mandatory-disclosures/' },
           { label: 'NAAC & Quality Assurance', href: '/naac/' },
-          { label: 'Published Documents & Staff Lists', href: '/mandatory-disclosures/#documents' },
+          { label: 'Published Documents', href: '/mandatory-disclosures/#documents' },
           { label: 'Statutory Committees', href: '/mandatory-disclosures/#committees' },
         ],
       },
@@ -173,7 +173,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     heading: 'Maruthi Group',
     links: [
       { label: 'Maruthi Institutions (Group Site)', href: groupSite.url },
-      { label: 'Hostel & Campus Life', href: `${groupSite.url}/campus-life/` },
+      { label: 'Hostel & Campus Life', href: '/facilities/#hostel' },
       { label: 'Other Maruthi Institutions', href: `${groupSite.url}/institutions/` },
       { label: 'Contact Office', href: '/contact/' },
     ],

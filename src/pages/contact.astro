@@ -37,7 +37,7 @@ import { groupSite, site, whatsappUrl } from '../data/site';
           {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
           <li><span>College bus enquiries</span> <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a></li>
         </ul>
-        <p class="muted">{site.officeHours}</p>
+        {site.officeHours && <p class="muted">{site.officeHours}</p>}
         <NeedNotes ids={['office-hours', 'edu-contacts']} />
       </div>
       <div class="card">

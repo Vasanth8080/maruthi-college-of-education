@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos } from '../data/media';
+import { hostel, hostelFor } from '../data/hostel';
+import { site } from '../data/site';
+import '../styles/inner-pilot.css';
+const labs = [
+  {name:'Language laboratory',image:photos.eduLanguageRoom,description:'Headset-equipped space for English listening, speaking and communication practice.'},
+  {name:'Mathematics laboratory',image:photos.eduMathsLab,description:'Geometric models, an abacus and charts for exploring concepts and planning lessons.'},
+  {name:'Biological science laboratory',image:photos.eduBiologyLab,description:'Microscopes and specimens for demonstrations in biology education.'},
+  {name:'Psychology laboratory',image:photos.eduPsychologyLab,description:'Tests and apparatus for practical work in the psychology papers.'},
+];
+---
+<BaseLayout title="Facilities" description="Teaching laboratories, library, hostel accommodation and transport at Maruthi College of Education near Attur." crumbs={[{label:'Facilities'}]}>
+  <EditorialHero title="Spaces for learning to teach" lede="Explore the library, seminar hall and subject laboratories where student-teachers develop classroom skills. Maruthi’s shared campus also provides separate hostel accommodation and college transport." primary={{label:'Admission Enquiry',href:'/admissions/#enquire'}} secondary={{label:'Hostel & transport',href:'#hostel'}} image={photos.eduLibrary.src} alt={photos.eduLibrary.alt} />
+  <div class="pilot">
+    <Section title="Teaching resources" intro="The laboratories help student-teachers turn subject knowledge into practical demonstrations and teaching materials.">
+      <div class="lab-grid">
+        {labs.map(l=><article class="lab"><img src={l.image.src} alt={l.image.alt} loading="lazy" /><div><h3>{l.name}</h3><p>{l.description}</p></div></article>)}
+      </div>
+      <div class="pilot-pair other-labs">
+        <div><h3>Physical science laboratory</h3><p>Physics and chemistry apparatus, working models and materials for school science demonstrations.</p></div>
+        <div><h3>Computer and ICT resource centre</h3><p>Computers, projectors and other equipment for preparing and presenting lessons.</p></div>
+      </div>
+    </Section>
+    <Section variant="alt" title="Library and shared learning spaces">
+      <div class="pilot-pair library">
+        <figure class="frame"><img src={photos.eduReadingRoom.src} alt={photos.eduReadingRoom.alt} loading="lazy" /><figcaption>Reading room at the College of Education</figcaption></figure>
+        <div>
+          <p>Use the library and reading room for preparation, assignments and educational research.</p>
+          <dl class="facts-row"><div><dt>Books (2023–24)</dt><dd>8,053</dd></div><div><dt>Journals (2023–24)</dt><dd>30</dd></div><div><dt>Reading room capacity (recorded)</dt><dd>50</dd></div></dl>
+          <p class="note"><a href="/documents/library-details-2023-24.pdf">Library record, 2023–24 (PDF)</a></p>
+          <h3 class="seminar">Seminar and multipurpose halls</h3><p>Spaces for workshops, micro-teaching, academic events and group activities.</p>
+        </div>
+      </div>
+    </Section>
+    <Section id="hostel" title="Hostel accommodation and transport" intro="Study on the Maruthi campus at Manivizhundan South, near Attur on NH 79.">
+      <div class="pilot-pair stay">
+        <div>
+          <h3>Hostel accommodation</h3>
+          <p>{hostelFor('college-of-education')} {hostel.separate}</p>
+          <h3>College buses</h3>
+          <p>Shared Maruthi buses serve surrounding towns and villages. For route and timing enquiries, call transport on <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a>.</p>
+          <a class="link-arrow" href="/admissions/#enquire">Ask about admission and accommodation</a>
+        </div>
+        <figure class="frame"><img src={photos.buses.src} alt={photos.buses.alt} loading="lazy" /><figcaption>Maruthi buses on campus</figcaption></figure>
+      </div>
+    </Section>
+    <Section variant="alt" title="A campus for life beyond the classroom">
+      <div class="pilot-pair"><figure class="frame"><img src={photos.eduPongal2026.src} alt={photos.eduPongal2026.alt} loading="lazy" /><figcaption>Pongal celebrations, January 2026</figcaption></figure>
+        <div><h3>Sport and student life</h3><p>The college shares campus facilities including sporting spaces for volleyball, football, basketball, kabaddi, handball and ball badminton. Student-teachers also take part in college programmes and campus celebrations.</p><a class="link-arrow" href="/student-life/">Explore student life</a><br/><a class="link-arrow" href="/contact/">Find the campus</a></div>
+      </div>
+    </Section>
+  </div>
+  <CtaBand headline="Come and see the college" primary={{label:'Admission Enquiry',href:'/admissions/#enquire'}} secondary={{label:'Directions & contact',href:'/contact/'}} />
+</BaseLayout>
+<style>
+  .lab-grid {display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .lab {border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;min-width:0}
+  .lab img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .lab>div{padding:1rem}.lab p{font-size:var(--fs-sm);color:var(--ink-2);margin:0}
+  .other-labs{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--rule)}
+  .other-labs p{color:var(--ink-2);margin:0}
+  .library,.stay{align-items:center}.seminar{margin-top:1.4rem}
+  @media(min-width:1024px){.lab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:440px){.lab-grid{grid-template-columns:1fr}.lab img{aspect-ratio:2/1}}
+</style>

@@ -1,8 +1,4 @@
 ---
 export const prerender = false;
-import ContentPage from '../components/ContentPage.astro';
-import { educationPages } from '../data/pages/education';
-Astro.response.headers.set('Cache-Control', 'no-store');
-const page = educationPages.find(p => p.path === '/faculty/')!;
+return Astro.redirect('/mandatory-disclosures/#documents', 302);
 ---
-<ContentPage page={page} />

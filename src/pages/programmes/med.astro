@@ -7,10 +7,12 @@ import { educationProgrammes, educationRecognition, educationRecognitionSource }
 import { admissions } from '../../data/admissions';
 import { v } from '../../lib/verify';
 import { photos } from '../../data/media';
+import { officePack } from '../../data/officePack';
 
 const p = educationProgrammes.find((x) => x.id === 'med')!;
 const elig = admissions['college-of-education'].eligibility.find((e) => e.route.startsWith('M.Ed'))!;
 const recognition = educationRecognition.med;
+const report = officePack.results.med;
 ---
 
 <BaseLayout
@@ -39,7 +41,7 @@ const recognition = educationRecognition.med;
     </dl>
     <p class="fine">
       Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference})</a> and the{' '}
-      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation, intake and vacancies with the college before admission.
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. <a href="/mandatory-disclosures/#recognition">Recognition and affiliation records</a>.
     </p>
   </Section>
 
@@ -62,6 +64,9 @@ const recognition = educationRecognition.med;
         Sources: <a href="https://www.tnteu.ac.in/admin/file_storage/cms/M.Ed%20Proposal%20%282025-2027%20Batch%29%20-%20Circular%20-%20%28WEB%20POST%29%20-%2003.03.2026.pdf#page=1" target="_blank" rel="noopener">TNTEU circular, 3 March 2026 (2025–27 batch)</a> and{' '}
         <a href="https://www.tnteu.ac.in/pdf/Criteria1/Criteria1.1/1.1.1/M.Ed_syllabus_CBCS_2020-2021.pdf#page=15" target="_blank" rel="noopener">M.Ed CBCS regulations</a>.
       </p>
+      <h3>Examples of recent dissertation topics</h3>
+      <ul>{officePack.medTopics.map(topic => <li>{topic}</li>)}</ul>
+      <p class="fine">Source: {officePack.source}. No student names or individual research submissions are reproduced.</p>
       <h3>Fieldwork and professional practice</h3>
       <p>The college-hosted 2020–21 CBCS syllabus also describes practical work to develop the perspective of a teacher educator:</p>
       <ul>
@@ -71,12 +76,30 @@ const recognition = educationRecognition.med;
         <li><strong>Semester 4:</strong> hands-on training and academic writing alongside the dissertation and viva.</li>
       </ul>
       <p class="fine">
-        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. Confirm the curriculum, research supervision and placement arrangements for your admission batch with the college.
+        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. University regulations for the admission batch apply.
       </p>
       <p>For examples of activities attended jointly by B.Ed and M.Ed students, see the <a href="/news/coe-abacus-training-2025/">February 2025 abacus training programme</a> and the <a href="/news/coe-brain-based-activities-2024/">February 2024 activity-based learning programme</a>.</p>
     </div>
   </Section>
 
+  <Section variant="alt" title="Course structure and university examinations" intro="The college's information sheet describes four semesters under the TNTEU credit system, with 90 credits in all.">
+    <dl class="facts-row">
+      <div><dt>Attendance</dt><dd>80% for classes; 90% for fieldwork</dd></div>
+      <div><dt>Pass requirement</dt><dd>50% in internal and external marks</dd></div>
+      <div><dt>Time to finish</dt><dd>Within 3 years of joining</dd></div>
+    </dl>
+    <p class="fine">Source: {officePack.source}. The university regulations applicable to the admission batch govern assessment.</p>
+  </Section>
+  <Section title="University examination results" intro={`M.Ed ${report.batch} batch`}>
+    <div class="split split--even split--mid">
+      <div class="med-result"><strong>{report.passed} of {report.appeared} passed</strong><p>{report.percentage} pass rate; {report.distinction} passed with first-class distinction.</p><p class="fine">Source: {officePack.source}.</p></div>
+      <figure class="viva"><img src={photos.eduMedViva.src} alt={photos.eduMedViva.alt} loading="lazy" decoding="async"/><figcaption>M.Ed viva-voce day at the college</figcaption></figure>
+    </div>
+  </Section>
+  <Section tight variant="alt" title="Subject options listed in the M.Ed programme sheet">
+    <p>{officePack.medSubjectOptions.join(', ')}.</p>
+    <p class="fine">The December 2026 college office sheet lists these subject options. Availability for each admission batch is determined through the formal admission process.</p>
+  </Section>
   <Section variant="alt" title="The difference between B.Ed and M.Ed">
     <div class="prose">
       <p>B.Ed builds the skills needed for school teaching. M.Ed develops a deeper understanding of education itself: investigating teaching practices and considering how learning and institutions can improve. If you are interested in teacher education or research, explore the qualifications required for your intended role alongside the degree.</p>
@@ -108,4 +131,9 @@ const recognition = educationRecognition.med;
 
 <style>
   .fine { font-size: var(--fs-xs); color: var(--ink-3); }
+  .med-result {background:var(--royal-deep);color:var(--on-royal);padding:1.5rem;border-radius:var(--r-lg)}
+  .med-result strong {font-family:var(--f-display);font-size:clamp(2rem,4vw,3rem);line-height:1.15}
+  .med-result p {margin:.5rem 0;color:var(--on-royal-2)}
+  .viva {margin:0}.viva img{width:100%;height:auto;border-radius:var(--r)}
+  .viva figcaption{margin-top:.5rem;color:var(--ink-3);font-size:var(--fs-xs)}
 </style>

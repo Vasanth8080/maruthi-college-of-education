@@ -19,8 +19,10 @@ import {
 } from '../data/disclosures';
 import { educationRecognition, educationRecognitionSource } from '../data/programmes';
 import { site } from '../data/site';
+import { officePack } from '../data/officePack';
+const affiliation = officePack.affiliation;
 
-const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Staff & Library', 'Safety & Publications'];
+const categories: StatutoryDocument['category'][] = ['Approvals & Affiliation', 'Admissions', 'Finance & Fees', 'Library', 'Safety & Publications'];
 const grouped = categories
   .map((c) => ({ title: c, docs: publishedDocuments.filter((d) => d.category === c) }))
   .filter((g) => g.docs.length > 0);
@@ -55,6 +57,9 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
           <tr><th scope="row">Two-year B.Ed order</th><td>Revised order dated {recognitionSummary.bedTwoYearOrder}, from 2015–16</td><td>Two years from the start</td></tr>
           <tr><th scope="row">Latest published continuation orders</th><td>Continuation order, {educationRecognition.bed.order}. <a href={educationRecognition.bed.continuationPdf}>View the PDF</a></td><td>Continuation order, {educationRecognition.med.order}. <a href={educationRecognition.med.continuationPdf}>View the PDF</a></td></tr>
           <tr><th scope="row">Affiliating university</th><td colspan="2">{recognitionSummary.affiliation}</td></tr>
+          <tr><th scope="row">TNTEU provisional affiliation order</th><td colspan="2">{affiliation.order}, {affiliation.date}</td></tr>
+          <tr><th scope="row">Period and intake recorded in provisional order</th><td>{affiliation.period}, {affiliation.bed} seats</td><td>{affiliation.period}, {affiliation.med} seats</td></tr>
+          <tr><th scope="row">TNTEU college code</th><td colspan="2">{affiliation.collegeCode}</td></tr>
           <tr><th scope="row">Managed by</th><td colspan="2">{recognitionSummary.trust}</td></tr>
         </tbody>
       </table>
@@ -62,12 +67,12 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
     <p class="fine">
       Sources: the <a href={educationRecognition.bed.continuationPdf}>B.Ed continuation order (PDF)</a>, the
       <a href={educationRecognition.med.continuationPdf}>M.Ed continuation order (PDF)</a> and the
-      <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE Southern Regional Committee list for Tamil Nadu</a>. Confirm current-session affiliation, sanctioned intake and vacancies with the college.
+      <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE Southern Regional Committee list for Tamil Nadu</a>. The TNTEU provisional continuation order was supplied by the college office in December 2026; continuation is subject to the conditions in that order. This does not assert those conditions have been fulfilled.
     </p>
     <NeedNotes ids={['edu-ncte-med']} />
   </Section>
 
-  <Section id="documents" variant="alt" title="Published documents" intro="Copies kept on this website. Each shows the year it covers; ask the office if you need a newer copy.">
+  <Section id="documents" variant="alt" title="Published documents" intro="Institutional documents organised by subject, with the year each record covers.">
     <div class="docs">
       {grouped.map((g) => (
         <div>
@@ -84,8 +89,8 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
       ))}
     </div>
     <div class="prose" id="admission-records">
-      <h3>Historical records and current disclosure copies</h3>
-      <p>Contact the <a href="/contact/">college office</a> for admission-record disclosure information and the applicable NCTE requirements. This website does not publish legacy personal student records. The college office holds the historical 2018 affiliation details, 2021–22 accounts and 2023 fixed-deposit record. Ask the office for current, public-safe disclosure copies.</p>
+      <h3>Disclosure of admission records</h3>
+      <p>Admission-record disclosures follow the applicable NCTE requirements and a privacy-minimised publication process. Legacy personal student records are not published here.</p>
     </div>
     <NeedNotes ids={['edu-documents', 'edu-fire-noc']} />
   </Section>
