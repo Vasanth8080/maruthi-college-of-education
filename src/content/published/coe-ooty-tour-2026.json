@@ -1,0 +1,30 @@
+{
+  "id": "coe-ooty-tour-2026",
+  "slug": "coe-ooty-tour-2026",
+  "state": "published",
+  "verification": "VERIFIED",
+  "institution": "college-of-education",
+  "kind": "event",
+  "title": "Educational tour to Ooty, 2026",
+  "summary": "Student-teachers and staff went on an educational tour to Ooty in March 2026.",
+  "body": [
+    "Student-teachers and staff of Maruthi College of Education went on an educational tour to Ooty in the Nilgiris in March 2026."
+  ],
+  "eventDate": "2026-03-07",
+  "publishedAt": "2026-03-07",
+  "updatedAt": "2026-12-31",
+  "images": [
+    {
+      "src": "/images/news/coe/ooty-2026.webp",
+      "alt": "A large group of student-teachers and staff in a pine forest in Ooty",
+      "isHero": true
+    }
+  ],
+  "sources": [
+    {
+      "kind": "photo-set",
+      "label": "Photos sent by the college office, 31 December 2026"
+    }
+  ],
+  "reviewNote": "Camera date 7 March 2026. The file name reads 03.07.2026; the office is asked to confirm."
+}

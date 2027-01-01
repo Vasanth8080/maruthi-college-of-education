@@ -39,6 +39,11 @@ export const photos = {
   eduPongal: p('news/coe/pongal-2024-courtyard.webp', 'Student-teachers and staff celebrating Pongal in the college courtyard'),
   eduTour: p('news/coe/ooty-2024.webp', 'Student-teachers on an educational tour to Ooty, April 2024'),
   eduConvocation: p('news/coe/convocation-2026-degree.webp', 'A graduate receiving a degree at the ninth convocation of Maruthi College of Education, July 2026'),
+  eduMedViva: p('news/coe/med-viva-voce.webp', 'M.Ed students and staff in a group photograph outside the college building on viva-voce day'),
+  eduMathsLab: p('education/maths-lab.webp', 'Maths lab with geometric models, an abacus and charts on the wall'),
+  eduOoty2026: p('news/coe/ooty-2026.webp', 'Student-teachers and staff in a pine forest on the educational tour to Ooty, March 2026'),
+  eduPongal2026: p('news/coe/pongal-2026.webp', 'Student-teachers and staff around the Pongal pot and kolam in the college courtyard, January 2026'),
+  eduConvocationCeremony: p('news/coe/convocation-2026-ceremony.webp', 'Guests and the Principal on stage with a graduate holding her degree certificate at the ninth convocation, July 2026'),
   eduWomensDay: p('news/coe/womens-day-2025-ring.webp', 'Student-teachers around a Women’s Day courtyard drawing, March 2025'),
 
   lifePongal: p('life/pongal.webp', 'Students and staff celebrating Pongal on campus'),

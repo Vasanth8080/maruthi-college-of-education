@@ -19,6 +19,7 @@ export const recognitionSummary = {
   medInitialDate: '1 Mar 2017',
   medContinuation: '29 Nov 2021',
   affiliation: 'Tamil Nadu Teachers Education University (TNTEU), Chennai',
+  affiliationPeriod: '2025–26 to 2027–28',
   naacGrade: 'B Grade',
   naacYear: '2013–14',
 };
@@ -46,7 +47,7 @@ export const visionAndMission = {
 
 export interface StatutoryDocument {
   title: string;
-  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Staff & Library' | 'Safety & Publications';
+  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Library' | 'Safety & Publications';
   period: string;
   format: string;
   href: string;
@@ -75,22 +76,8 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/audit-statement-2021-22.pdf',
   },
   {
-    title: 'B.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/bed-staff-list-2023.pdf',
-  },
-  {
-    title: 'M.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/med-staff-list-2023.pdf',
-  },
-  {
     title: 'Library Details 2023–24',
-    category: 'Staff & Library',
+    category: 'Library',
     period: '2023–24',
     format: 'PDF',
     href: '/documents/library-details-2023-24.pdf',
@@ -184,3 +171,21 @@ export const governingBody = [
   { name: 'Thiru A. Govindasamy', designation: 'Trustee' },
   { name: 'Thiru S. Sivaprakasam', designation: 'Trustee' },
 ];
+
+/** TNTEU Continuation of Provisional Affiliation, sent by the college office on 31 Dec 2026. */
+export const affiliation = {
+  university: 'Tamil Nadu Teachers Education University (TNTEU), Chennai',
+  order: 'TNTEU/R/Cont. Affln./2025/01669',
+  date: '19 November 2025',
+  period: '2025–26 to 2027–28',
+  collegeCode: '11817',
+  bed: 100,
+  med: 50,
+};
+
+/** University results of the last batch, from the college office's information sheets (Dec 2026). */
+export const results = {
+  source: 'college office’s B.Ed and M.Ed information sheets, December 2026',
+  bed: { batch: '2024–2026', appeared: 75, passed: 65, percent: '87%', distinction: 43, firstClass: 22 },
+  med: { batch: '2024–2026', appeared: 50, passed: 41, percent: '82%', distinction: 41 },
+};

@@ -64,6 +64,19 @@ export const educationPages: PageContent[] = [
         needs: ['edu-practice-schools'],
       },
       {
+        kind: 'list',
+        title: 'What you do during the internship',
+        style: 'check',
+        items: [
+          'Teach at two levels: Classes 6 to 8, and Classes 9 and 10 (Classes 11 and 12 if you hold a master’s degree).',
+          'Write about 50 lesson plans, 25 for each level, and teach from them.',
+          'Make teaching aids and set achievement tests for your classes.',
+          'Finish with a School Internship Completion Certificate from the headmaster, which the college sends to TNTEU.',
+        ],
+        note: 'From the college office’s B.Ed information sheet and the TNTEU B.Ed regulations (2021–22).',
+        variant: 'alt',
+      },
+      {
         kind: 'split',
         title: 'Out in local schools: Ennum Ezhuthum, 2024',
         paras: [
@@ -146,13 +159,13 @@ export const educationPages: PageContent[] = [
         cols: 3,
         items: [
           { title: 'Learners and learning', text: 'How children grow and learn, and how to support learners who differ.' },
-          { title: 'Teaching your subjects', text: 'The TNTEU 2021–22 CBCS framework covers subject pedagogy and supervised school practice. Confirm which pedagogy subjects are offered for your batch.' },
+          { title: 'Teaching your subjects', text: 'How to teach Tamil, English, Mathematics, Physical Science, Biological Science, History or Computer Science, the seven subjects the college offers.' },
           { title: 'Education in society', text: 'Schools, curriculum, assessment and the role of the teacher.' },
           { title: 'Skills for the classroom', text: 'Explore communication, ICT and teaching aids, inclusive education and classroom practice under the TNTEU framework.' },
           { title: 'School internship', text: '16-week supervised school internship in Semester III.', href: '/teaching-practice/' },
           { title: 'Assessment', text: 'Internal work and university examinations as per TNTEU.' },
         ],
-        needs: ['edu-optional-subjects'],
+        needs: ['edu-medium'],
       },
       {
         kind: 'prose',
@@ -254,6 +267,7 @@ export const educationPages: PageContent[] = [
           { title: 'Language lab', text: 'Headset stations for 20 students at a time.' },
           { title: 'Science labs', text: 'A physical science lab with physics and chemistry apparatus, and a biology lab.' },
           { title: 'Psychology lab', text: 'For the tests and experiments in the psychology papers.' },
+          { title: 'Maths lab', text: 'Geometric models, an abacus and charts for planning Mathematics lessons.' },
           { title: 'ICT resource centre', text: 'Projectors and equipment for preparing and presenting lessons.' },
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
@@ -273,6 +287,7 @@ export const educationPages: PageContent[] = [
           { photo: photos.eduSeminarHall, caption: 'Seminar hall' },
           { photo: photos.eduBiologyLab, caption: 'Biology lab' },
           { photo: photos.eduPsychologyLab, caption: 'Psychology lab' },
+          { photo: photos.eduMathsLab, caption: 'Maths lab' },
           { photo: photos.eduIct, caption: 'ICT resource centre' },
           { photo: photos.eduStudentTeachers, caption: 'Student-teachers of the college' },
           { photo: photos.eduBuilding, caption: 'The college building' },
@@ -299,9 +314,9 @@ export const educationPages: PageContent[] = [
       {
         kind: 'photos',
         photos: [
-          { photo: photos.eduTour, caption: 'Educational tour to Ooty, April 2024' },
-          { photo: photos.eduWomensDay, caption: 'Women’s Day, March 2025' },
-          { photo: photos.eduConvocation, caption: 'Ninth convocation, July 2026' },
+          { photo: photos.eduOoty2026, caption: 'Educational tour to Ooty, March 2026' },
+          { photo: photos.eduPongal2026, caption: 'Pongal in the courtyard, January 2026' },
+          { photo: photos.eduConvocationCeremony, caption: 'Ninth convocation, July 2026' },
         ],
         needs: ['gallery-photos'],
       },
@@ -310,16 +325,4 @@ export const educationPages: PageContent[] = [
     ],
   },
 
-
-  {
-    path: '/faculty/',
-    title: 'Faculty',
-    description: 'The teachers of the B.Ed and M.Ed at Maruthi College of Education near Attur, Salem, and how to get the current faculty list.',
-    heading: 'Who will teach you',
-    lede: 'Ask the college office for the current faculty list with qualifications, or meet the teachers when you visit.',
-    photo: photos.eduSeminarHall,
-    institution: inst,
-    noindex: true,
-    blocks: [{ kind: 'people', institution: inst, roles: ['Faculty'], emptyText: 'Call or visit the college office for the current list.', needs: ['edu-faculty'] }],
-  },
 ];
