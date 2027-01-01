@@ -29,7 +29,7 @@ export const admissions: Record<InstitutionId, AdmissionInfo> = {
       {
         route: 'M.Ed (2 Years)',
         detail:
-          'A recognised B.Ed degree (or equivalent) and the minimum marks and selection criteria in the applicable university guidelines. Confirm the current requirements with the college.',
+          'The 2026–27 Tamil Nadu Government order requires a B.Ed recognised by the university and selection under the applicable university rules. The college-hosted TNTEU M.Ed CBCS syllabus (2020–21 onwards) sets out 50% aggregate marks in theory and practicum, or an equivalent grade, with applicable category relaxations. Confirm the rules for your admission batch. <a href="/documents/med-syllabus-semester-pattern.pdf#page=4">See the M.Ed eligibility regulations</a>.',
       },
     ],
     documents: [...commonDocs, 'Degree certificate / provisional certificate', 'Consolidated mark sheet of the degree'],

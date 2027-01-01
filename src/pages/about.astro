@@ -9,7 +9,6 @@ import PeopleBlock from '../components/PeopleBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photos } from '../data/media';
 import { groupSite } from '../data/site';
-import NeedNotes from '../components/NeedNotes.astro';
 import { governingBody, governingBodySource, recognitionSummary, visionAndMission } from '../data/disclosures';
 
 const [trust, management] = await Promise.all([loadTrust(), loadPeople({ trust: true })]);
@@ -25,7 +24,7 @@ const trustTimeline = [
 
 <BaseLayout
   title="About the College"
-  description="Founded in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE, affiliated to TNTEU and NAAC B Grade (2013–14)."
+  description="Founded in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE, affiliated to TNTEU and was awarded NAAC B grade in 2013–14."
   crumbs={[{ label: 'About' }]}
 >
   <PageHero
@@ -53,7 +52,7 @@ const trustTimeline = [
         Graduates who meet the minimum marks are admitted on merit, under the Tamil Nadu Government rules for the year. In 2013–14 the National Assessment and Accreditation Council (NAAC) awarded the college a <strong>B grade</strong>.
       </p>
       <p>
-        Maruthi Educational Trust considers fee concessions case by case. Ask the college about available financial support. On NH 79 at Manivizhundhan South near Attur, the college shares a calm, green campus with its sister institutions in the{' '}
+        Maruthi Educational Trust considers fee concessions case by case. Ask the college about available financial support. On NH 79 at Manivizhundan South near Attur, the college shares a calm, green campus with its sister institutions in the{' '}
         <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> group.
       </p>
     </div>
@@ -82,7 +81,6 @@ const trustTimeline = [
 
   <Section id="leadership" title="Management & Principal">
     <PeopleBlock institution="college-of-education" result={management} emptyText="Contact the college office for current leadership information." />
-    <NeedNotes ids={['edu-principal']} />
   </Section>
 
   <Section variant="alt" title="Trust governing body" intro={trustIntro}>

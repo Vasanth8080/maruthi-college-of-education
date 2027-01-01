@@ -34,12 +34,12 @@ const recognition = educationRecognition.bed;
     <dl class="facts-row">
       <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
       <div><dt>For</dt><dd>Graduates &amp; Postgraduates</dd></div>
-      <div><dt>Sanctioned intake (2021 order)</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
+      <div><dt>Sanctioned intake ({recognition.order})</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
       <div><dt>Initial NCTE Order</dt><dd>{recognition.initialOrder}</dd></div>
     </dl>
     <p class="fine">
       Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference}, {recognition.order})</a> and{' '}
-      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation, intake and vacancies with the college office.
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated {recognition.order}</a>. Confirm current-session affiliation, intake and vacancies with the college office.
     </p>
   </Section>
 
@@ -47,7 +47,7 @@ const recognition = educationRecognition.bed;
     <div class="grid grid-3">
       <div class="card"><h3>Understand the learner</h3><p>Explore how children think, learn and respond differently to the same lesson.</p></div>
       <div class="card"><h3>Develop your teaching craft</h3><p>Learn to plan lessons, explain ideas clearly, use teaching aids and check whether students understand.</p></div>
-      <div class="card"><h3>Practise in schools</h3><p>16-week supervised school internship in Semester III.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
+      <div class="card"><h3>Practise in schools</h3><p>Four weeks of first-year school observation and related activities in the NCTE framework; 16-week supervised internship in Semester III under TNTEU.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
     </div>
   </Section>
 
@@ -59,7 +59,7 @@ const recognition = educationRecognition.bed;
     </div>
   </Section>
 
-  <Section id="eligibility" title="Am I eligible?" intro={`Standard undergraduate route: eligible degree and minimum marks below. Separate postgraduate and B.E./B.Tech rules apply. Rules for ${bedGuide.year}.`}>
+  <Section id="eligibility" title="Am I eligible?" intro={`Standard undergraduate route: eligible degree and minimum marks below. Separate postgraduate and B.E./B.Tech rules apply. Published rules for ${bedGuide.year}; check later-session rules when issued.`}>
     <MarksChecker />
     <div class="prose count">
       <h3>How to count your marks</h3>

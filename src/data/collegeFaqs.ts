@@ -30,11 +30,12 @@ export const educationFaqs: Faq[] = [
   {
     q: 'Will I teach in a real school during the course?',
     a: ok(
-      'Yes. B.Ed includes a 16-week supervised school internship in Semester III.',
-      'TNTEU B.Ed internship circular dated 23 January 2025; college office information, December 2026',
+      'Yes. The NCTE framework includes four weeks of school observation and related activities in the first year. TNTEU schedules the 16-week supervised school internship in Semester III.',
+      'NCTE annual report 2015–16; TNTEU B.Ed teaching practice circular dated 7 September 2026',
     ),
   },
   { q: 'Is there a college bus near me?', a: bus },
+  { q: 'Is hostel accommodation available?', a: ok('Boys and girls have separate hostel accommodation. College students are accommodated separately from school pupils. Contact the college office for room availability and fees.', 'Trust confirmation, 25 December 2026') },
   {
     q: 'What should I bring for admission?',
     a: ok(

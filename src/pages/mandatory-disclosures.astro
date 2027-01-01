@@ -50,10 +50,10 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
         </thead>
         <tbody>
           <tr><th scope="row">NCTE institution code</th><td>{educationRecognition.bed.reference}</td><td>{educationRecognition.med.reference}</td></tr>
-          <tr><th scope="row">Sanctioned intake (2021 orders)</th><td>{educationRecognition.bed.intake} seats</td><td>{educationRecognition.med.intake} seats</td></tr>
+          <tr><th scope="row">Sanctioned intake (dated orders)</th><td>{educationRecognition.bed.intake} seats ({educationRecognition.bed.order})</td><td>{educationRecognition.med.intake} seats ({educationRecognition.med.order})</td></tr>
           <tr><th scope="row">First NCTE order</th><td>{recognitionSummary.ncteInitialOrder}, dated 24 Oct 2006 (one-year B.Ed)</td><td>{recognitionSummary.medInitialOrder}, dated 1 Mar 2017</td></tr>
           <tr><th scope="row">Two-year B.Ed order</th><td>Revised order dated {recognitionSummary.bedTwoYearOrder}, from 2015–16</td><td>Two years from the start</td></tr>
-          <tr><th scope="row">Latest order on file</th><td>Continuation order, {educationRecognition.bed.order}. <a href={educationRecognition.bed.continuationPdf}>View the PDF</a></td><td>Continuation order, {educationRecognition.med.order}. <a href={educationRecognition.med.continuationPdf}>View the PDF</a></td></tr>
+          <tr><th scope="row">Latest published continuation orders</th><td>Continuation order, {educationRecognition.bed.order}. <a href={educationRecognition.bed.continuationPdf}>View the PDF</a></td><td>Continuation order, {educationRecognition.med.order}. <a href={educationRecognition.med.continuationPdf}>View the PDF</a></td></tr>
           <tr><th scope="row">Affiliating university</th><td colspan="2">{recognitionSummary.affiliation}</td></tr>
           <tr><th scope="row">Managed by</th><td colspan="2">{recognitionSummary.trust}</td></tr>
         </tbody>
@@ -84,8 +84,8 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
       ))}
     </div>
     <div class="prose" id="admission-records">
-      <h3>Admission records, 2022–23</h3>
-      <p>B.Ed and M.Ed admission records for 2022–23 may be requested through the <a href="/contact/">college office</a>. Personal student details are not published here.</p>
+      <h3>Historical records and current disclosure copies</h3>
+      <p>Contact the <a href="/contact/">college office</a> for admission-record disclosure information and the applicable NCTE requirements. This website does not publish legacy personal student records. The college office holds the historical 2018 affiliation details, 2021–22 accounts and 2023 fixed-deposit record. Ask the office for current, public-safe disclosure copies.</p>
     </div>
     <NeedNotes ids={['edu-documents', 'edu-fire-noc']} />
   </Section>
