@@ -43,6 +43,8 @@ const {title,lede,image,alt='',caption,primary,secondary,position='center',compa
   .ed-hero-grid {display:grid; gap:clamp(1.25rem,4vw,4rem); align-items:center;}
   h1 {font-size:clamp(2.15rem, 1.55rem + 2.4vw, 3.75rem); line-height:1.075; margin:0 0 .65rem; color:var(--on-royal); font-weight:660; max-width:20ch; text-wrap:balance;}
   .ed-intro{min-width:0}
+  .ed-hero-grid:not(.has-image) h1{max-width:32ch;font-size:clamp(2rem,1.6rem + 1.8vw,3.3rem)}
+  .ed-hero-grid:not(.has-image) .ed-intro p{max-width:72ch}
   .ed-intro p {color:var(--on-royal-2); max-width: 54ch; margin:0; font-size:clamp(1rem,.95rem + .25vw,1.12rem);}
   .ed-intro :global(.btn-row) {margin-top:1.25rem}
   .ed-frame {margin:0; min-width:0; border:1px solid rgb(215 239 244 / .32); background:rgb(255 255 255 / .07); padding:5px; border-radius:var(--r-lg);}

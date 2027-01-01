@@ -24,24 +24,13 @@ export const recognitionSummary = {
 };
 
 export const visionAndMission = {
-  vision:
-    'To become one of the best Higher Education as well as Research Institutions that could observe and make admirable citizens of the country and thereby make the entire human race live with peace and prosperity on our Mother Earth.',
+  vision: 'Prepare teachers who contribute to education and to their communities.',
   mission: [
-    {
-      title: 'Mission Statement 1',
-      text: 'Enriching the educational qualification and experience of the teaching faculty.',
-    },
-    {
-      title: 'Mission Statement 2',
-      text: 'Enhancing the infrastructure in such a way as to compete globally.',
-    },
-    {
-      title: 'Mission Statement 3',
-      text: 'Enabling student-teachers to develop finer qualities of the human race and establish a society with peaceful life.',
-    },
+    { title: 'Teacher development', text: 'Support the academic qualifications and professional development of teaching staff.' },
+    { title: 'Learning resources', text: 'Develop the infrastructure and learning facilities needed for teacher education.' },
+    { title: 'Responsibility and values', text: 'Help student-teachers develop professional skills and social responsibility.' },
   ],
-  qualityPolicy:
-    'Maruthi College of Education is dedicated in its attitude towards quality and academic devotion, primarily because we want to be ranked among the best institutions in the field of education. For us, Quality is not just another goal — it is our basic strategy for reaching excellence in education by contributing towards the holistic development of students continuously.',
+  qualityPolicy: 'Support student-teachers through academic work, practical preparation and continuing improvement in learning and teaching.',
 };
 
 export interface StatutoryDocument {

@@ -3,7 +3,8 @@ export const prerender = false;
 import { cmsConfigured, loadTrust } from '../content/runtime';
 Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import NeedNotes from '../components/NeedNotes.astro';
@@ -37,14 +38,20 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
   description="NCTE recognition, TNTEU affiliation, published statutory documents, land and instructional facilities, and statutory committees of Maruthi College of Education."
   crumbs={[{ label: 'Mandatory Disclosures' }]}
 >
-  <PageHero
+  <EditorialHero
     title="Mandatory disclosures"
-    lede="Available recognition and affiliation records, statutory documents, facilities and committee information for Maruthi College of Education."
+    lede="Recognition and affiliation orders, statutory records, instructional facilities and committee information organised for direct access."
     primary={{ label: 'Published documents', href: '#documents' }}
     secondary={{ label: 'Statutory committees', href: '#committees' }}
   />
+  <div class="pilot">
 
-  <Section tight id="recognition" title="Recognition and affiliation">
+  <Section tight srTitle="Disclosure sections">
+    <nav aria-label="Disclosure sections" class="record-links">
+      <a href="#recognition">Recognition &amp; affiliation</a><a href="#documents">Published documents</a><a href="#land">Land &amp; buildings</a><a href="#facilities">Instructional facilities</a><a href="#committees">Statutory committees</a><a href="#governing-body">Trust governing body</a>
+    </nav>
+  </Section>
+  <Section tight variant="alt" id="recognition" title="Recognition and affiliation">
     <div class="table-wrap" tabindex="0" role="region" aria-label="Recognition and affiliation table">
       <table>
         <thead>
@@ -72,7 +79,7 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
     <NeedNotes ids={['edu-ncte-med']} />
   </Section>
 
-  <Section id="documents" variant="alt" title="Published documents" intro="Institutional documents organised by subject, with the year each record covers.">
+  <Section id="documents" title="Published documents" intro="Institutional documents organised by subject, with the year each record covers.">
     <div class="docs">
       {grouped.map((g) => (
         <div>
@@ -96,7 +103,7 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
   </Section>
 
   <Section id="land" title="Land and building">
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Statutory disclosure table">
       <table>
         <tbody>{landAndBuildingRows.map((r) => <tr><th scope="row">{r.item}</th><td>{r.detail}</td></tr>)}</tbody>
       </table>
@@ -104,7 +111,7 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
   </Section>
 
   <Section id="facilities" variant="alt" title="Instructional facilities">
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Statutory disclosure table">
       <table>
         <thead><tr><th scope="col">Facility</th><th scope="col">Details</th></tr></thead>
         <tbody>{instructionalFacilityRows.map((r) => <tr><th scope="row">{r.facility}</th><td>{r.spec}</td></tr>)}</tbody>
@@ -113,10 +120,10 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
     <p style="margin-top:1rem"><a class="link-arrow" href="/facilities/">Photos of the facilities</a></p>
   </Section>
 
-  <Section id="committees" title="Statutory committees" intro="Contact the college office for the relevant committee’s current members and contact arrangements.">
-    <div class="grid grid-3">
+  <Section id="committees" title="Statutory committees" intro="Statutory committees and college contact arrangements.">
+    <div class="committee-list">
       {statutoryCommittees.map((c) => (
-        <article class="card">
+        <article>
           <h3>{c.name}</h3>
           <p>{c.purpose}</p>
           <p class="contact">{c.contact}</p>
@@ -127,8 +134,8 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
   </Section>
 
   <Section id="governing-body" variant="alt" title="Trust governing body" intro={trustIntro}>
-    {trustRows.length === 0 && <p class="notice">Contact the Trust office for the current governing body.</p>}
-    {trustRows.length > 0 && <div class="table-wrap">
+    {trustRows.length === 0 && <p class="notice">The published Trust register is temporarily unavailable.</p>}
+    {trustRows.length > 0 && <div class="table-wrap" tabindex="0" role="region" aria-label="Statutory disclosure table">
       <table>
         <thead><tr><th scope="col">Name</th><th scope="col">Designation</th></tr></thead>
         <tbody>{trustRows.map((m) => <tr><td>{m.name}</td><td>{m.designation}</td></tr>)}</tbody>
@@ -136,6 +143,7 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
     </div>}
   </Section>
 
+  </div>
   <CtaBand
     headline="Need an official document?"
     text={`Tell us the programme and academic year to request an available copy. Email ${site.email}.`}
@@ -145,6 +153,14 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
 </BaseLayout>
 
 <style>
+  .record-links{display:flex;flex-wrap:wrap;gap:.7rem}
+  .record-links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--rule-2);border-radius:var(--r-sm);padding:.6rem 1rem;font-size:var(--fs-sm);font-weight:600;text-decoration:none}
+  .record-links a:hover{background:var(--paper-2)}
+  .committee-list{display:grid;gap:1.2rem 2rem}
+  .committee-list article{border-top:1px solid var(--rule-2);padding-top:1rem;min-width:0}
+  .doc-list li{padding:.55rem 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+  @media(min-width:800px){.committee-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
   .fine {
     margin-top: 1rem;
     font-size: var(--fs-sm);

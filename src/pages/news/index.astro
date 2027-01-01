@@ -2,7 +2,8 @@
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import '../../styles/inner-pilot.css';
 import Section from '../../components/Section.astro';
 import EditorialList from '../../components/EditorialList.astro';
 import { cmsConfigured, loadArticles, loadNotices } from '../../content/runtime';
@@ -20,30 +21,38 @@ const years = [...new Set(items.map((n) => (n.eventDate ?? n.publishedAt).slice(
   crumbs={[{ label: 'News & Events' }]}
   noindex={!articles.ok}
 >
-  <PageHero
-    title="News from the college"
-    lede="Convocations, work in local schools, celebrations and tours, newest first."
+  <EditorialHero
+    title="News & events"
+    lede="Documented college events, teaching activities, academic programmes and celebrations."
     image={photos.eduConvocation.src}
-    imageAlt={photos.eduConvocation.alt}
-    imageFrame="wide"
+    alt={photos.eduConvocation.alt}
+    compact
   />
 
-  <Section variant="alt" tight srTitle="All stories">
+  <div class="pilot">
+  <Section tight title="Latest stories">
     {!articles.ok ? <p class="notice">News is temporarily unavailable. Please check again later.</p> : items.length > 0 ? (
       <>
         <p class="count">{items.length} stories from {years[years.length - 1]} to {years[0]}</p>
-        <EditorialList result={articles} institution="college-of-education" limit={items.length} showInstitution={false} />
+        <EditorialList result={articles} institution="college-of-education" limit={items.length} showInstitution={false} layout="index" />
       </>
     ) : (
       <p>No news has been published yet.</p>
     )}
   </Section>
-  {cmsConfigured() && (!notices.ok || notices.value.length > 0) && <Section title="Notices and circulars">
-    {!notices.ok ? <p class="notice">Notices are temporarily unavailable. Please contact the college office.</p> : <div class="grid grid-3">{notices.value.map(item => <article class="card card--link"><h3><a class="stretched" href={`/notices/${item.slug}/`}>{item.title}</a></h3><p>{item.summary}</p></article>)}</div>}
+  {cmsConfigured() && (!notices.ok || notices.value.length > 0) && <Section variant="alt" title="Notices and circulars">
+    {!notices.ok ? <p class="notice">Notices are temporarily unavailable. Please contact the college office.</p> : <ul class="notices">{notices.value.map(item => <li><time datetime={item.publishedAt}>{new Date(item.publishedAt).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</time><h3><a href={`/notices/${item.slug}/`}>{item.title}</a></h3><p>{item.summary}</p></li>)}</ul>}
   </Section>}
+  </div>
 </BaseLayout>
 
 <style>
+  .notices{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule-2)}
+  .notices li{border-bottom:1px solid var(--rule);padding:1rem 0;}
+  .notices time{font-size:var(--fs-xs);color:var(--sky-ink);font-weight:600}
+  .notices h3{margin:.25rem 0 .4rem}
+  .notices p{margin:0;color:var(--ink-2)}
+
   .count {
     margin: 0 0 1.25rem;
     color: var(--ink-3);

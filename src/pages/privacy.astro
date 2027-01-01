@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 import { site } from '../data/site';
 ---
@@ -10,12 +11,12 @@ import { site } from '../data/site';
   description="How Maruthi College of Education handles information submitted through this website and through linked communication services."
   crumbs={[{ label: 'Privacy Policy' }]}
 >
-  <PageHero
+  <EditorialHero
     title="Privacy Policy"
     lede="This page explains what information the Maruthi College of Education website handles, why it is used and the choices available to you."
   />
 
-  <Section variant="alt">
+  <div class="pilot"><Section>
     <div class="prose legal">
       <p><strong>Last updated:</strong> 29 December 2026</p>
 
@@ -48,12 +49,13 @@ import { site } from '../data/site';
 
       <p class="contact-note"><strong>Website contact:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
-  </Section>
+  </Section></div>
 </BaseLayout>
 
 <style>
   .legal {
     max-width: 52rem;
+    margin-inline:auto;
   }
   .legal h2 {
     margin-top: 2rem;

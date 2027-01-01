@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import NeedNotes from '../components/NeedNotes.astro';
 import { publishedDocuments, recognitionSummary, visionAndMission } from '../data/disclosures';
-import { photos } from '../data/media';
 
 const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals & Affiliation');
 ---
@@ -15,15 +15,17 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
   description="NAAC B grade awarded in 2013–14, the Quality Policy, vision and mission, and TNTEU affiliation records of Maruthi College of Education."
   crumbs={[{ label: 'NAAC & Quality' }]}
 >
-  <PageHero
+  <EditorialHero
     title="Accreditation and quality"
-    lede={`The National Assessment and Accreditation Council (NAAC) awarded Maruthi College of Education a B grade in ${recognitionSummary.naacYear}. The college works to its published Quality Policy and to NCTE and TNTEU norms.`}
+    lede="Historical accreditation, quality policy and dated regulatory records for Maruthi College of Education."
     primary={{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/' }}
-    image={photos.eduBuilding.src}
-    imageAlt={photos.eduBuilding.alt}
   />
+  <div class="pilot">
 
-  <Section tight title="Accreditation record">
+  <Section tight title="Historical accreditation record">
+    <div class="accreditation">
+      <div class="result-band"><h3>NAAC grade awarded</h3><p class="figure-big">B</p><p>{recognitionSummary.naacYear}</p><p class="note">Historical award record; not a statement of current accreditation.</p></div>
+      <div>
     <div class="table-wrap">
       <table>
         <tbody>
@@ -35,14 +37,16 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
         </tbody>
       </table>
     </div>
+      </div>
+    </div>
     <NeedNotes ids={['naac-status']} />
   </Section>
 
-  <Section variant="alt" title="Quality Policy">
+  <Section variant="alt" title="Quality policy summary">
     <div class="prose"><p>{visionAndMission.qualityPolicy}</p></div>
   </Section>
 
-  <Section title="Vision and mission">
+  <Section title="Vision and mission summary">
     <div class="grid grid-2">
       <article class="card"><h3>Vision</h3><p>{visionAndMission.vision}</p></article>
       <article class="card">
@@ -59,15 +63,19 @@ const affiliation = publishedDocuments.filter((d) => d.category === 'Approvals &
     <p style="margin-top:1rem"><a class="link-arrow" href="/mandatory-disclosures/#documents">All published documents</a></p>
   </Section>
 
+  </div>
   <CtaBand
     headline="Questions about recognition?"
-    text="The college office can share the current NCTE, TNTEU and NAAC documents."
+    text="Explore the dated recognition, affiliation and quality records."
     primary={{ label: 'Contact the office', href: '/contact/' }}
     secondary={{ label: 'Admissions', href: '/admissions/' }}
   />
 </BaseLayout>
 
 <style>
+  .accreditation{display:grid;gap:1.2rem 2rem;align-items:start;}
+  @media(min-width:800px){.accreditation{grid-template-columns:1fr 2fr}}
+
   table th[scope='row'] {
     text-align: left;
     width: 32%;

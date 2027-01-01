@@ -3,7 +3,8 @@ export const prerender = false;
 import { cmsConfigured, loadTrust, loadPeople } from '../content/runtime';
 Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -27,64 +28,43 @@ const trustTimeline = [
   description="Founded in 2007 by Maruthi Educational Trust, Maruthi College of Education is recognised by NCTE, affiliated to TNTEU and was awarded NAAC B grade in 2013–14."
   crumbs={[{ label: 'About' }]}
 >
-  <PageHero
+  <EditorialHero
     title="Teacher education since 2007"
-    lede="Founded by Maruthi Educational Trust in 2007, the college prepares graduates for teaching and education careers in rural and regional schools. It is recognised by NCTE and affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai."
-    primary={{ label: 'Explore B.Ed & M.Ed', href: '/programmes/' }}
+    lede="Established by Maruthi Educational Trust in 2007, Maruthi College of Education offers B.Ed and M.Ed programmes recognised by NCTE, under Tamil Nadu Teachers Education University."
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
     secondary={{ label: 'Mandatory Disclosures', href: '/mandatory-disclosures/' }}
     image={photos.eduBuilding.src}
-    imageAlt={photos.eduBuilding.alt}
-    imageFrame="wide"
+    alt={photos.eduBuilding.alt}
   />
+  <div class="pilot">
 
   <Section tight variant="alt">
     <dl class="facts-row">
       <div><dt>Established</dt><dd>{recognitionSummary.established}</dd></div>
-      <div><dt>NCTE Recognition</dt><dd>{recognitionSummary.ncteInitialOrder}</dd></div>
+      <div><dt>Initial NCTE order</dt><dd>24 October 2006</dd></div>
       <div><dt>University</dt><dd>TNTEU, Chennai</dd></div>
       <div><dt>NAAC</dt><dd>B grade awarded in {recognitionSummary.naacYear}</dd></div>
     </dl>
   </Section>
 
-  <Section title="Commitment to rural education">
-    <div class="prose">
-      <p>
-        Graduates who meet the minimum marks are admitted on merit, under the Tamil Nadu Government rules for the year. In 2013–14 the National Assessment and Accreditation Council (NAAC) awarded the college a <strong>B grade</strong>.
-      </p>
-      <p>
-        Maruthi Educational Trust considers fee concessions case by case. Ask the college about available financial support. On NH 79 at Manivizhundan South near Attur, the college shares a calm, green campus with its sister institutions in the{' '}
-        <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> group.
-      </p>
+  <Section title="Our purpose">
+    <div class="pilot-pair about-purpose">
+      <figure class="frame"><img src={photos.eduLanguageLab.src} alt={photos.eduLanguageLab.alt} loading="lazy"/><figcaption>Student-teachers in the language laboratory</figcaption></figure>
+      <div><h3>Preparing teachers for school classrooms</h3><p>Through subject pedagogy, lesson planning and supervised school experience, B.Ed develops professional foundations for teaching. M.Ed extends these foundations into educational research and teaching practice.</p><p>Merit-based admissions follow Tamil Nadu Government and TNTEU rules. Maruthi Educational Trust considers fee concessions case by case.</p><a class="link-arrow" href="/programmes/">Explore our programmes</a></div>
     </div>
   </Section>
-
-  <Section id="vision" variant="alt" title="Vision, Mission & Quality Policy">
-    <div class="grid grid-2">
-      <article class="card">
-        <h3>Our Vision</h3>
-        <p>{visionAndMission.vision}</p>
-      </article>
-      <article class="card">
-        <h3>Quality Policy</h3>
-        <p>{visionAndMission.qualityPolicy}</p>
-      </article>
-    </div>
-    <div class="grid grid-3" style="margin-top: 1.5rem;">
-      {visionAndMission.mission.map((m) => (
-        <article class="card">
-          <h3>{m.title}</h3>
-          <p>{m.text}</p>
-        </article>
-      ))}
+  <Section id="vision" variant="alt" title="Vision, mission and quality" intro="Plain-language summary of the college's published vision, mission and quality policy.">
+    <div class="purpose-grid">
+      <div><h3>Vision</h3><p>{visionAndMission.vision}</p><h3>Quality policy</h3><p>{visionAndMission.qualityPolicy}</p></div>
+      <div><h3>Mission</h3><ul class="checklist">{visionAndMission.mission.map(m=><li><strong>{m.title}:</strong> {m.text}</li>)}</ul></div>
     </div>
   </Section>
-
   <Section id="leadership" title="Management & Principal">
-    <PeopleBlock institution="college-of-education" result={management} emptyText="Contact the college office for current leadership information." />
+    <PeopleBlock institution="college-of-education" result={management} />
   </Section>
 
   <Section variant="alt" title="Trust governing body" intro={trustIntro}>
-    {(!trust.ok || rows.length === 0) && <p class="notice">Contact the Trust office for the current governing body.</p>}
+    {cmsConfigured() && !trust.ok && <p class="notice">The published Trust register is temporarily unavailable.</p>}
     {rows.length > 0 && <div class="table-wrap">
       <table>
         <thead>
@@ -104,31 +84,31 @@ const trustTimeline = [
   </Section>
 
   <Section title="Maruthi Educational Trust, founded 1995">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Year</th><th scope="col">Institution</th><th scope="col">Milestone</th></tr>
-        </thead>
-        <tbody>
-          {trustTimeline.map((row) => (
-            <tr>
-              <td><strong>{row.year}</strong></td>
-              <td>{row.institution}</td>
-              <td>{row.detail}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ol class="history-timeline">
+      {trustTimeline.map(row=><li><time>{row.year}</time><div><h3>{row.institution}</h3><p>{row.detail}</p></div></li>)}
+    </ol>
     <p style="margin-top: 1.25rem;">
       <a class="link-arrow" href={groupSite.url} target="_blank" rel="noopener">Visit the Maruthi Institutions group website</a>
     </p>
   </Section>
 
+  </div>
   <CtaBand
     headline="Want to visit the campus?"
-    text="Meet the Principal and faculty, see the laboratories and library, and discuss B.Ed or M.Ed admissions."
+    text="See the laboratories and library and discuss B.Ed or M.Ed admissions."
     primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
     secondary={{ label: 'Contact Office', href: '/contact/' }}
   />
 </BaseLayout>
+
+<style>
+  .about-purpose{align-items:center}
+  .purpose-grid{display:grid;gap:1.5rem 3rem}
+  .purpose-grid p{max-width:56ch;color:var(--ink-2)}
+  .history-timeline{list-style:none;display:grid;gap:0;margin:0;padding:0;border-top:1px solid var(--rule-2)}
+  .history-timeline li{display:grid;grid-template-columns:minmax(7rem,1fr) 4fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+  .history-timeline time{font-weight:650;font-size:var(--fs-xl);color:var(--royal)}
+  .history-timeline p{margin:0;color:var(--ink-2)}
+  @media(min-width:800px){.purpose-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:440px){.history-timeline li{grid-template-columns:1fr;gap:.25rem}}
+</style>

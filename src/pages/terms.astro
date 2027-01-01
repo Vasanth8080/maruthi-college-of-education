@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 ---
 
@@ -9,12 +10,12 @@ import Section from '../components/Section.astro';
   description="Terms for using the Maruthi College of Education website and its admissions, programme and institutional information."
   crumbs={[{ label: 'Terms of Use' }]}
 >
-  <PageHero
+  <EditorialHero
     title="Terms of Use"
     lede="These terms explain how the information on this website should be used, especially for admissions and programme decisions."
   />
 
-  <Section variant="alt">
+  <div class="pilot"><Section>
     <div class="prose legal">
       <p><strong>Last updated:</strong> 29 December 2026</p>
 
@@ -42,12 +43,13 @@ import Section from '../components/Section.astro';
       <h2>Questions</h2>
       <p>For clarification about admissions or institutional information, use the <a href="/contact/">Contact page</a>.</p>
     </div>
-  </Section>
+  </Section></div>
 </BaseLayout>
 
 <style>
   .legal {
     max-width: 52rem;
+    margin-inline:auto;
   }
   .legal h2 {
     margin-top: 2rem;

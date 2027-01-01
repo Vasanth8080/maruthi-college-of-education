@@ -1,16 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found on the Maruthi College of Education website." noindex>
-  <PageHero title="We couldn’t find that page" lede="This page may have moved. Try one of the links below." />
-  <Section tight>
+  <EditorialHero title="We couldn’t find that page" lede="This page may have moved. Try one of the links below." />
+  <div class="pilot"><Section tight title="Explore the college">
     <div class="grid grid-3">
       <article class="card card--link"><h3><a class="stretched" href="/programmes/bed/">B.Ed programme</a></h3><p>Eligibility, subjects and seats.</p></article>
       <article class="card card--link"><h3><a class="stretched" href="/admissions/">Admissions</a></h3><p>Documents, steps and the enquiry form.</p></article>
       <article class="card card--link"><h3><a class="stretched" href="/mandatory-disclosures/">Mandatory disclosures</a></h3><p>NCTE, TNTEU and published documents.</p></article>
     </div>
-  </Section>
+  </Section></div>
 </BaseLayout>

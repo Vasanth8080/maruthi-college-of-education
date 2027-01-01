@@ -1,7 +1,8 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import '../../styles/inner-pilot.css';
 import Section from '../../components/Section.astro';
 import { loadNotice } from '../../content/runtime';
 Astro.response.headers.set('Cache-Control', 'no-store');
@@ -14,13 +15,18 @@ if (!item) {
 const title = item?.title ?? (found.ok ? 'Notice not found' : 'Notices temporarily unavailable');
 ---
 <BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Please visit news and events or contact the college office.'} noindex={!item} crumbs={[{label:'News & Events',href:'/news/'},{label:title}]}>
-  <PageHero title={title} lede={item?.summary ?? "Please contact the college office or return to news and events."} />
-  <Section variant="alt">
-    {item ? <article class="prose">
+  <EditorialHero title={title} lede={item?.summary ?? "Please contact the college office or return to news and events."} />
+  <div class="pilot">
+  <Section>
+    {item ? <article class="prose notice-article">
       <p><time datetime={item.publishedAt}>{new Date(item.publishedAt).toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'})}</time></p>
       {item.body.map(paragraph => <p>{paragraph}</p>)}
-      {item.attachments.length > 0 && <><h2>Attachments</h2><ul>{item.attachments.map(file => <li><a href={file.src} target="_blank" rel="noopener">{file.name}</a></li>)}</ul></>}
+      {item.attachments.length > 0 && <><h2>Attachments</h2><ul class="attachment-list">{item.attachments.map(file => <li><a href={file.src} target="_blank" rel="noopener">{file.name}</a><span>{file.mimeType === "application/pdf" ? "PDF" : "Image"}</span></li>)}</ul></>}
     </article> : <p class="notice">{found.ok ? 'This notice may have expired or been withdrawn.' : 'Please check again later.'}</p>}
     <p><a class="link-arrow" href="/news/">All news and events</a></p>
   </Section>
+  </div>
 </BaseLayout>
+<style>
+  .notice-article{margin:auto;max-width:48rem}.attachment-list{list-style:none;padding:0;display:grid;gap:.75rem}.attachment-list li{border:1px solid var(--rule);border-radius:var(--r-sm);padding:.75rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}.attachment-list span{font-size:var(--fs-xs);color:var(--ink-3)}
+</style>
