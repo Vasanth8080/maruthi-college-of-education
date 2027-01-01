@@ -1,15 +1,19 @@
 ---
 import type { InstitutionId } from '../data/types';
-import { getCurrentPeople } from '../content/repository';
+import { loadPeople, type ReadResult } from '../content/runtime';
+import type { PersonRecord } from '../content/types';
 
 interface Props {
   institution?: InstitutionId | 'group';
   roles?: ('Chairman' | 'Secretary' | 'Treasurer' | 'Correspondent' | 'Principal' | 'Head of Institute' | 'Faculty' | 'Management')[];
   limit?: number;
   emptyText?: string;
+  trust?: boolean;
+  result?: ReadResult<PersonRecord[]>;
 }
-const { institution, roles, limit, emptyText } = Astro.props;
-let people = getCurrentPeople({ institution, roles });
+const { roles, limit, emptyText, trust, result } = Astro.props;
+const loaded = result ?? await loadPeople({ roles, limit, trust });
+let people = loaded.ok ? loaded.value : [];
 if (typeof limit === 'number') people = people.slice(0, limit);
 ---
 
@@ -34,6 +38,7 @@ if (typeof limit === 'number') people = people.slice(0, limit);
       ))}
     </div>
   ) : (
+    !loaded.ok ? <p class="notice">Current leadership information is temporarily unavailable. Please contact the college office.</p> :
     emptyText && <p class="notice">{emptyText}</p>
   )
 }

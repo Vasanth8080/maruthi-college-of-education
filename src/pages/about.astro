@@ -1,4 +1,7 @@
 ---
+export const prerender = false;
+import { cmsConfigured, loadTrust, loadPeople } from '../content/runtime';
+Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
@@ -9,6 +12,9 @@ import { groupSite } from '../data/site';
 import NeedNotes from '../components/NeedNotes.astro';
 import { governingBody, governingBodySource, recognitionSummary, visionAndMission } from '../data/disclosures';
 
+const [trust, management] = await Promise.all([loadTrust(), loadPeople({ trust: true })]);
+const rows = cmsConfigured() ? (trust.ok ? trust.value.map(person => ({ name: person.name, designation: person.role })) : []) : governingBody;
+const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' : governingBodySource + '.';
 const trustTimeline = [
   { year: '1995', institution: 'Maruthi Educational Trust', detail: 'The Trust is founded.' },
   { year: '1996–97', institution: 'Maruthi Polytechnic College', detail: 'The Trust’s first institution opens.' },
@@ -75,18 +81,19 @@ const trustTimeline = [
   </Section>
 
   <Section id="leadership" title="Management & Principal">
-    <PeopleBlock institution="college-of-education" />
+    <PeopleBlock institution="college-of-education" result={management} emptyText="Contact the college office for current leadership information." />
     <NeedNotes ids={['edu-principal']} />
   </Section>
 
-  <Section variant="alt" title="Trust governing body" intro={governingBodySource + '.'}>
-    <div class="table-wrap">
+  <Section variant="alt" title="Trust governing body" intro={trustIntro}>
+    {(!trust.ok || rows.length === 0) && <p class="notice">Contact the Trust office for the current governing body.</p>}
+    {rows.length > 0 && <div class="table-wrap">
       <table>
         <thead>
           <tr><th scope="col">Sl. No.</th><th scope="col">Name</th><th scope="col">Designation</th></tr>
         </thead>
         <tbody>
-          {governingBody.map((m, idx) => (
+          {rows.map((m, idx) => (
             <tr>
               <td>{idx + 1}</td>
               <td><strong>{m.name}</strong></td>
@@ -95,7 +102,7 @@ const trustTimeline = [
           ))}
         </tbody>
       </table>
-    </div>
+    </div>}
   </Section>
 
   <Section title="Maruthi Educational Trust, founded 1995">

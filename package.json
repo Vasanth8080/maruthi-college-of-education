@@ -7,13 +7,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:cloudflare-preview": "astro build --config astro.cloudflare.config.ts && node scripts/cloudflare-preview-safety.mjs",
+    "deploy:cloudflare-preview": "wrangler deploy --config dist-cloudflare/server/wrangler.json",
+    "verify:cloudflare-preview": "node scripts/verify-cloudflare-preview.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.3.4",
     "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "12.0.3",
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/lexend": "^6.0.1",
-    "astro": "^7.3.4"
+    "astro": "^7.3.4",
+    "wrangler": "4.177.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

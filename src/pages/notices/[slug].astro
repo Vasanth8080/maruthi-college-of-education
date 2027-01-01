@@ -1,0 +1,26 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { loadNotice } from '../../content/runtime';
+Astro.response.headers.set('Cache-Control', 'no-store');
+const found = await loadNotice(Astro.params.slug ?? '');
+const item = found.ok ? found.value : null;
+if (!item) {
+  Astro.response.status = found.ok ? 404 : 503;
+  if (!found.ok) Astro.response.headers.set('Retry-After', '60');
+}
+const title = item?.title ?? (found.ok ? 'Notice not found' : 'Notices temporarily unavailable');
+---
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Please visit news and events or contact the college office.'} noindex={!item} crumbs={[{label:'News & Events',href:'/news/'},{label:title}]}>
+  <PageHero title={title} lede={item?.summary ?? "Please contact the college office or return to news and events."} />
+  <Section variant="alt">
+    {item ? <article class="prose">
+      <p><time datetime={item.publishedAt}>{new Date(item.publishedAt).toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'})}</time></p>
+      {item.body.map(paragraph => <p>{paragraph}</p>)}
+      {item.attachments.length > 0 && <><h2>Attachments</h2><ul>{item.attachments.map(file => <li><a href={file.src} target="_blank" rel="noopener">{file.name}</a></li>)}</ul></>}
+    </article> : <p class="notice">{found.ok ? 'This notice may have expired or been withdrawn.' : 'Please check again later.'}</p>}
+    <p><a class="link-arrow" href="/news/">All news and events</a></p>
+  </Section>
+</BaseLayout>

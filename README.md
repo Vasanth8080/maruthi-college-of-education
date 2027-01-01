@@ -33,3 +33,28 @@ npm run build
 - Statutory PDFs live in `public/documents/` (copied from the old site on 29 Dec 2026); `vercel.json` redirects the old PDF addresses to them.
 - Mobile number only on the site; no landlines.
 - Branches named `public-site-*` get Vercel preview deployments.
+
+## Isolated Cloudflare CMS preview
+
+The regular `npm run build` / Vercel setup remains the default (and uses local
+content when no live CMS URL is configured). The Cloudflare preview uses its
+own Astro adapter/configuration and a named Workers.dev deployment. It does not
+change public-domain routing, production hosting or CMS data.
+
+With an authorized Cloudflare CLI account selected:
+
+```sh
+npm ci
+npm run build:cloudflare-preview
+npm run deploy:cloudflare-preview
+npm run verify:cloudflare-preview
+```
+
+The preview Worker uses the staging CMS **origin** via the public read-only API
+and sets `X-Robots-Tag: noindex, nofollow` for dynamic and static routes. Preview
+robots.txt disallows crawling. No staff credentials, tokens, R2/D1 bindings or
+secrets are needed by the public reader. News, notices and approved leadership
+render on demand; other pages remain static, and a configured API is authoritative
+(no resurrection of withdrawn local content).
+
+Same-account previews read via the narrowly scoped CONTENT_DESK service binding; the public CMS origin remains for media links.

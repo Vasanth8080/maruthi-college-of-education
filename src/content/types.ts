@@ -28,6 +28,7 @@ export interface EditorialItem {
   state: EditorialState;
   verification: Verification;
   institution: InstitutionId | 'group';
+  distribution?: 'single' | 'shared';
   kind: EditorialKind;
   title: string;
   summary: string;
@@ -48,6 +49,10 @@ export interface EditorialItem {
 
 export type PersonRole =
   | 'Chairman'
+  | 'Vice Chairman'
+  | 'Joint Secretary'
+  | 'Joint Treasurer'
+  | 'Trustee'
   | 'Secretary'
   | 'Treasurer'
   | 'Correspondent'

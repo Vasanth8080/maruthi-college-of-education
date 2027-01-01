@@ -14,7 +14,8 @@ import NeedNotes from './NeedNotes.astro';
 import PeopleBlock from './PeopleBlock.astro';
 import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
-import { getPublishedEditorial } from '../content/repository';
+import { loadArticles, type ReadResult } from '../content/runtime';
+import type { EditorialItem } from '../content/types';
 import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 import { isPublishable, showPending } from '../lib/verify';
 import type { PageContent } from '../data/pages/types';
@@ -23,6 +24,10 @@ interface Props {
   page: PageContent;
 }
 const { page } = Astro.props;
+const editorial = new Map<number, ReadResult<EditorialItem[]>>();
+await Promise.all(page.blocks.map(async (block, index) => {
+  if (block.kind === 'editorial') editorial.set(index, await loadArticles({ kinds: block.kinds, limit: block.limit ?? 12 }));
+}));
 const phone = contextualContact(page.path);
 const contactInstitution = enquiryInstitution(page.path);
 const title = page.title ?? page.heading;
@@ -279,12 +284,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
             </Section>
           );
         case 'editorial': {
-          const has = getPublishedEditorial({ institution: b.institution, kinds: b.kinds, limit: 1 }).length > 0;
+          const result = editorial.get(i)!;
+          const has = result.ok && result.value.length > 0;
           // An empty news list is only worth a line when it is the page's one block.
-          if (!has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
+          if (result.ok && !has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
           return (
             <Section {...head}>
-              {has ? <EditorialList institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
+              {has || !result.ok ? <EditorialList result={result} institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
               <NeedNotes ids={b.needs} />
             </Section>
           );
