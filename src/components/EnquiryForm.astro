@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText, contactDirectoryEnabled } from '../content/contact-bindings';
 /**
  * Admission enquiry form for Maruthi College of Education (B.Ed & M.Ed).
  * Submitting opens WhatsApp with the enquiry pre-filled so the visitor can send it directly.
@@ -13,7 +14,8 @@ const programmes = [
 const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Com.', 'B.Ed.'];
 ---
 
-<form class="enquiry" data-enquiry data-whatsapp={phone.whatsapp} novalidate>
+{contactDirectoryEnabled && <p data-contact-form-status>WhatsApp enquiry is unavailable. See the <a href="/contact/">contact directory</a> for other enquiry options.</p>}
+<form class="enquiry" data-enquiry data-contact-form data-whatsapp={contactDirectoryEnabled ? undefined : phone.whatsapp} hidden={contactDirectoryEnabled ? true : undefined} novalidate>
   <div class="progress full" aria-hidden="true" hidden>
     <span class="progress-label">Step <b data-step-now>1</b> of 3</span>
     <span class="progress-bar"><span data-step-bar></span></span>
@@ -72,16 +74,16 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
     <button class="btn btn--secondary back" type="button" data-back hidden>Back</button>
     <button class="btn btn--primary next" type="button" data-next hidden>Next</button>
     <button class="btn btn--primary send" type="submit" disabled>Continue to WhatsApp</button>
-    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. Prefer to call? <a href={`tel:${phone.tel}`}>{phone.display}</a></p>
+    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. <span data-contact-row> Prefer to call admissions? <a {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, "")}>{contactText(phone.display, "")}</a></span></p>
   </div>
   <div class="sent full" role="status" tabindex="-1" hidden>
     <p><strong>Not sent yet.</strong> Press Send in WhatsApp to finish. If WhatsApp did not open, use one of these.</p>
     <div class="btn-row">
-      <a class="btn" data-wa-link href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener">Open WhatsApp</a>
-      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+      <a class="btn" data-wa-link {...contactBinding('group-whatsapp', 'whatsapp', `https://wa.me/${phone.whatsapp}`)} target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn btn--secondary" {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, 'Call admissions: ')}>{contactText(phone.display, 'Call admissions: ')}</a>
     </div>
   </div>
-  <noscript><p class="full">This form needs JavaScript. Please call {phone.display} or <a href={`https://wa.me/${phone.whatsapp}`}>message us on WhatsApp</a>.</p></noscript>
+  <noscript><p class="full">This form needs JavaScript. Please see the <a href="/contact/">contact directory</a> for enquiry options.</p></noscript>
 </form>
 
 <style>
@@ -425,6 +427,7 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
         bad.focus();
         return;
       }
+      if (!/^91\d{10}$/.test(form.dataset.whatsapp || "")) { err.textContent = "WhatsApp enquiries are unavailable at the moment."; err.hidden = false; return; }
       const d = new FormData(form);
       const lines = [
         'Admission enquiry: Maruthi College of Education',

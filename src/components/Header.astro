@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import Logo from './Logo.astro';
 import { primaryNav, mobilePriority, mobileSecondary, site, admissionEnquiryHref } from '../data/site';
 
@@ -106,8 +107,8 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
         }
       </ul>
       <p class="drawer-contact">
-        <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a {...contactBinding('coe-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
+        <a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a>
       </p>
     </nav>
   </div>

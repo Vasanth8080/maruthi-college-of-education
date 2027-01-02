@@ -6,19 +6,20 @@
 import type { InstitutionId } from './types';
 
 type PhoneContact = { display: string; tel: string; whatsapp: string };
-const mobileContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919843808104' };
+const generalContact: PhoneContact = { display: '+91 98438 08104', tel: '+919843808104', whatsapp: '919843808104' };
+const admissionsContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: generalContact.whatsapp };
 
 export const contacts = {
-  general: mobileContact,
+  general: generalContact,
   admissions: {
-    'college-of-education': { ...mobileContact },
+    'college-of-education': { ...admissionsContact },
   } satisfies Record<InstitutionId, PhoneContact>,
 };
 
-export const admissionContact = (_institution?: InstitutionId): PhoneContact => contacts.general;
+export const admissionContact = (_institution?: InstitutionId): PhoneContact => contacts.admissions['college-of-education'];
 export const institutionFromPath = (_path: string): InstitutionId | undefined => 'college-of-education';
 export const enquiryInstitution = (_path: string): InstitutionId | undefined => 'college-of-education';
-export const contextualContact = (_path: string): PhoneContact => contacts.general;
+export const contextualContact = (path: string): PhoneContact => /^\/(admissions|programmes)(\/|$)/.test(path) ? admissionContact() : contacts.general;
 export const admissionEnquiryHref = (_path: string): string => '/admissions/#enquire';
 
 export const groupSite = {
@@ -31,7 +32,7 @@ export const site = {
   shortName: 'Maruthi',
   subName: 'College of Education',
   descriptor:
-    'Established in 2007 by Maruthi Educational Trust (founded 1995). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai. NAAC B grade awarded in 2013–14.',
+    'Established in 2007 by Maruthi Educational Trust (serving since 1996). Recognised by NCTE, affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai. NAAC B grade awarded in 2013–14.',
   url: 'https://maruthicollegeedu.org',
   address: {
     lines: ['NH 79, Manivizhundan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636\u00a0121'],
@@ -44,13 +45,14 @@ export const site = {
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
   /** Mobile only: the Trust asked for no landline numbers on the websites (29 Dec 2026). */
-  phones: [{ label: 'Admissions phone', display: mobileContact.display, tel: mobileContact.tel }],
-  primaryPhone: mobileContact,
+  phones: [{ label: 'Admissions calls (shared)', display: admissionsContact.display, tel: admissionsContact.tel }],
+  primaryPhone: admissionsContact,
+  generalPhone: generalContact,
   transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
-  whatsapp: mobileContact.whatsapp,
+  whatsapp: generalContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
   adminEmail: 'admin@maruthicollegeedu.org',
-  officeHours: 'Please contact the college office to confirm opening hours and arrange a visit.',
+  officeHours: '',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
     { label: 'Instagram', href: 'https://www.instagram.com/maruthiinstitutions/' },
@@ -125,7 +127,7 @@ export const primaryNav: NavItem[] = [
         links: [
           { label: 'Mandatory Disclosures (NCTE & TNTEU)', href: '/mandatory-disclosures/' },
           { label: 'NAAC & Quality Assurance', href: '/naac/' },
-          { label: 'Published Documents & Staff Lists', href: '/mandatory-disclosures/#documents' },
+          { label: 'Published Documents', href: '/mandatory-disclosures/#documents' },
           { label: 'Statutory Committees', href: '/mandatory-disclosures/#committees' },
         ],
       },
@@ -173,7 +175,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
     heading: 'Maruthi Group',
     links: [
       { label: 'Maruthi Institutions (Group Site)', href: groupSite.url },
-      { label: 'Hostel & Campus Life', href: `${groupSite.url}/campus-life/` },
+      { label: 'Hostel & Campus Life', href: '/facilities/#hostel' },
       { label: 'Other Maruthi Institutions', href: `${groupSite.url}/institutions/` },
       { label: 'Contact Office', href: '/contact/' },
     ],

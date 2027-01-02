@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { contactDirectoryEnabled, contactEndpoint } from '../content/contact-bindings';
 import { site } from '../data/site';
 import { ogImage, ogImageAlt } from '../data/media';
 
@@ -80,7 +81,7 @@ import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
-  <body data-institution="college-of-education">
+  <body data-institution="college-of-education" data-contact-directory={contactDirectoryEnabled ? "true" : undefined} data-contact-endpoint={contactDirectoryEnabled ? contactEndpoint() : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header overlay={overlayHeader} />
     {crumbs && !crumbsInHero && <Breadcrumbs items={crumbs} strip />}
@@ -90,6 +91,8 @@ import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal
     <Footer />
     <BottomBar eligibilityHref={eligibilityHref} admissionsHref="/admissions/" />
     <script>
+      import { startContactDirectory } from '../content/contact-browser.mjs';
+      startContactDirectory();
       const io = new IntersectionObserver(
         (entries) =>
           entries.forEach((e) => {
@@ -106,6 +109,8 @@ import textFont from '@fontsource-variable/lexend/files/lexend-latin-wght-normal
 </html>
 
 <style is:global>
+  [data-contact-key][hidden], [data-contact-form][hidden], [data-contact-form-status][hidden], [data-contact-row][hidden] { display: none !important; }
+  [data-contact-directory='true'] [data-contact-row]:not(:has([data-contact-key]:not([hidden]))) { display: none !important; }
   body[data-institution='college-of-education'] {
     --accent: var(--c-edu);
   }

@@ -2,7 +2,8 @@
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import '../../styles/inner-pilot.css';
 import Section from '../../components/Section.astro';
 import EditorialList from '../../components/EditorialList.astro';
 import { site } from '../../data/site';
@@ -38,17 +39,20 @@ const jsonLd = item ? {
 ---
 
 {item ? <BaseLayout
+  canonicalUrl={item.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined}
   title={item.title}
   description={item.summary}
   jsonLd={jsonLd}
   crumbs={[{ label: 'News & Events', href: '/news/' }, { label: item.title }]}
 >
-  <PageHero
+  <EditorialHero
     title={item.title}
     lede={item.summary}
+    compact
   />
 
-  <Section variant="alt">
+  <div class="pilot">
+  <Section>
     <article class="article prose">
       <p class="meta">
         <time datetime={eventDate}>{formatted}</time>
@@ -93,18 +97,19 @@ const jsonLd = item ? {
   </Section>
 
   {more && (
-  <Section title="More from the college">
-    <EditorialList result={related} institution="college-of-education" exclude={item.slug} limit={3} showInstitution={false} />
+  <Section title="More from the college" variant="alt">
+    <EditorialList result={related} institution="college-of-education" exclude={item.slug} limit={3} showInstitution={false} layout="index" />
     <p class="links">
       <a class="link-arrow" href="/news/">All news and events</a>
       <a class="link-arrow" href="/student-life/">Student life</a>
     </p>
   </Section>
   )}
-</BaseLayout> : <BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={found.ok ? 'Page not found' : 'News temporarily unavailable'} description={found.ok ? 'This article could not be found.' : 'Please check again later.'} noindex crumbs={[{ label: 'News & Events', href: '/news/' }]}><PageHero title={found.ok ? 'We couldn’t find that article' : 'News is temporarily unavailable'} lede={found.ok ? 'The article may have been moved or withdrawn.' : 'Please check again later.'} /><Section><a class="link-arrow" href="/news/">All news and events</a></Section></BaseLayout>}
+  </div>
+</BaseLayout> : <BaseLayout title={found.ok ? 'Page not found' : 'News temporarily unavailable'} description={found.ok ? 'This article could not be found.' : 'Please check again later.'} noindex crumbs={[{ label: 'News & Events', href: '/news/' }]}><EditorialHero title={found.ok ? 'We couldn’t find that article' : 'News is temporarily unavailable'} lede={found.ok ? 'The article may have been moved or withdrawn.' : 'Please check again later.'} /><Section><a class="link-arrow" href="/news/">All news and events</a></Section></BaseLayout>}
 
 <style>
-  .article {
+  .article { margin-inline:auto;
     max-width: 48rem;
   }
   .meta {

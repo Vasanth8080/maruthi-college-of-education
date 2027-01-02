@@ -1,14 +1,12 @@
 import type { Verified } from './types';
-import { site } from './site';
 
 interface Faq {
   q: string;
   a: Verified<string>;
 }
 const ok = (value: string, source: string): Verified<string> => ({ value, status: 'VERIFIED', source });
-const phone = site.transportPhone.display;
 const bus = ok(
-  `Maruthi runs its own buses to the towns and villages around. Tell us your area by WhatsApp or call transport on ${phone} to check routes and timings.`,
+  `Maruthi runs its own buses to the towns and villages around. See the contact directory for transport enquiries about routes and timings.`,
   'Campus transport arrangements',
 );
 

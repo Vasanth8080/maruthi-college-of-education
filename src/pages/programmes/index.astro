@@ -1,86 +1,58 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
 import Section from '../../components/Section.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { educationProgrammes, educationRecognition } from '../../data/programmes';
 import { photos } from '../../data/media';
-import { v } from '../../lib/verify';
+import { officePack } from '../../data/officePack';
+import '../../styles/inner-pilot.css';
+const details = {
+  bed: { image: photos.eduLanguageLab, focus: 'Professional foundations for school teaching', text: 'Understand learners, explore subject pedagogy and gain supervised school experience.', count: officePack.results.bed },
+  med: { image: photos.eduMedViva, focus: 'Teacher education and educational research', text: 'Extend your understanding of curriculum, assessment, educational research and professional practice.', count: officePack.results.med },
+};
 ---
-
-<BaseLayout
-  title="Programmes"
-  description="B.Ed (Bachelor of Education, 100 seats) and M.Ed (Master of Education, 50 seats) at Maruthi College of Education, affiliated to TNTEU Chennai."
-  crumbs={[{ label: 'Programmes' }]}
->
-  <PageHero
-    title="B.Ed and M.Ed programmes"
-    lede="Two-year teacher education degrees recognised by NCTE and affiliated to Tamil Nadu Teachers Education University (TNTEU), Chennai."
-    primary={{ label: 'Explore B.Ed', href: '/programmes/bed/' }}
-    secondary={{ label: 'Explore M.Ed', href: '/programmes/med/' }}
-    image={photos.eduTeaching.src}
-    imageAlt={photos.eduTeaching.alt}
-    imageFrame="wide"
-  />
-
-  <Section title="Choose your degree" intro="The seat numbers come from dated NCTE orders. Ask the college about current-session affiliation, intake and availability.">
-    <div class="grid grid-2">
-      {educationProgrammes.map((p) => {
-        const rec = educationRecognition[p.id];
-        return (
-          <article class="card card--link">
-            <h3><a class="stretched" href={p.url}>{p.officialName}</a></h3>
-            <p>{p.descriptor}</p>
-            <dl class="prog-meta">
-              <div><dt>Duration</dt><dd>{v(p.duration)}</dd></div>
-              <div><dt>Entry Level</dt><dd>{p.entryLevel}</dd></div>
-              <div><dt>Sanctioned intake ({rec.order})</dt><dd>{rec.intake} seats ({rec.reference})</dd></div>
-            </dl>
-            <p class="link-arrow" style="margin-top: 1rem;">View {p.shortName} eligibility &amp; details</p>
+<BaseLayout title="Programmes" description="Explore Maruthi College of Education's two-year B.Ed and M.Ed programmes, eligibility and sanctioned intake." crumbs={[{label:'Programmes'}]}>
+  <EditorialHero title="B.Ed and M.Ed programmes" lede="Two stages of professional development: B.Ed for graduates building teaching skills, and M.Ed for B.Ed holders interested in deeper academic and research practice." image={photos.eduTeaching.src} alt={photos.eduTeaching.alt} position="50% 35%" primary={{label:'Admission Enquiry',href:'/admissions/#enquire'}} secondary={{label:'Compare the programmes',href:'#compare'}}/>
+  <div class="pilot">
+    <Section id="compare" title="Choose your programme" intro="Both programmes are two-year degrees recognised by NCTE. The intake below is recorded in dated recognition orders.">
+      <div class="programme-grid">
+        {educationProgrammes.map(p=>{const rec=educationRecognition[p.id];const info=details[p.id as 'bed'|'med'];return (
+          <article class="programme">
+            <img src={info.image.src} alt={info.image.alt} loading="lazy" />
+            <div class="prog-copy">
+              <h3>{p.officialName}</h3><p class="focus">{info.focus}</p><p>{info.text}</p>
+              <dl class="facts-row"><div><dt>Duration</dt><dd>2 years</dd></div><div><dt>NCTE sanctioned intake</dt><dd>{rec.intake} seats</dd></div><div><dt>Entry level</dt><dd>{p.entryLevel}</dd></div></dl>
+              <p class="note">University exam results, {info.count.batch}: {info.count.passed} of {info.count.appeared} passed. Source: {officePack.source}.</p>
+              <a class="btn btn--primary" href={p.url}>Explore {p.shortName}</a>
+            </div>
           </article>
-        );
-      })}
-    </div>
-  </Section>
-
-  <Section variant="alt" title="Training, syllabus & career pathways">
-    <div class="grid grid-3">
-      <article class="card card--link">
-        <h3><a class="stretched" href="/teaching-practice/">Teaching Practice</a></h3>
-        <p>Four weeks of first-year school observation and related activities under NCTE; 16-week supervised school internship in Semester III under TNTEU.</p>
-      </article>
-      <article class="card card--link">
-        <h3><a class="stretched" href="/academics/">Academics &amp; Syllabus</a></h3>
-        <p>TNTEU CBCS semester-pattern curriculum frameworks for B.Ed and M.Ed.</p>
-      </article>
-      <article class="card card--link">
-        <h3><a class="stretched" href="/careers/">Careers &amp; TNTET</a></h3>
-        <p>School teaching in private and government schools, TNTET Paper II, TRB recruitment and teacher education.</p>
-      </article>
-    </div>
-  </Section>
-
-  <CtaBand
-    headline="Need help checking your eligibility?"
-    text="Tell the admissions office your degree and marks. Bring your documents for official verification when requested."
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
-    secondary={{ label: 'B.Ed Eligibility Guide', href: '/programmes/bed/#eligibility' }}
-  />
+        )})}
+      </div>
+      <p class="note"><a href="/mandatory-disclosures/#recognition">Recognition and affiliation records</a> · <a href="/admissions/">Admission guidance</a></p>
+    </Section>
+    <Section variant="alt" title="Plan your learning and career">
+      <div class="route-grid">
+        <div><h3>Teaching practice</h3><p>Four weeks of first-year school observation and related activities under NCTE, followed by a 16-week supervised school internship in Semester III under TNTEU.</p><a class="link-arrow" href="/teaching-practice/">School experience</a></div>
+        <div><h3>Academics and syllabus</h3><p>University curriculum areas, pedagogy subjects and research frameworks for B.Ed and M.Ed.</p><a class="link-arrow" href="/academics/">Curriculum overview</a></div>
+        <div><h3>Careers in education</h3><p>School teaching, TET and other education career routes. Requirements vary by role and employer.</p><a class="link-arrow" href="/careers/">Career guidance</a></div>
+      </div>
+    </Section>
+  </div>
+  <CtaBand headline="Check your eligibility" primary={{label:'Admission Enquiry',href:'/admissions/#enquire'}} secondary={{label:'B.Ed eligibility guide',href:'/programmes/bed/#eligibility'}}/>
 </BaseLayout>
-
 <style>
-  .prog-meta {
-    display: grid;
-    gap: 0.75rem;
-    margin: 1rem 0 0;
-  }
-  .prog-meta dt {
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    font-weight: 600;
-  }
-  .prog-meta dd {
-    margin: 0.15rem 0 0;
-    font-weight: 600;
-  }
+  .programme-grid{display:grid;gap:1.4rem}
+  .programme{border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+  .programme img{width:100%;aspect-ratio:16/8.5;object-fit:cover}
+  .prog-copy{padding:clamp(1.15rem,2.4vw,2rem);display:flex;flex-direction:column;flex:1}
+  h3{font-size:var(--fs-xl);color:var(--royal)}
+  .focus{font-weight:600;color:var(--ink)}
+  .prog-copy p{color:var(--ink-2)}
+  .prog-copy .btn{align-self:start;margin-top:1rem}
+  .prog-copy .facts-row{margin-top:auto}
+  .route-grid{display:grid;gap:1.4rem 2rem}
+  .route-grid>div{border-top:1px solid var(--rule-2);padding-top:.9rem}
+  .route-grid p{color:var(--ink-2)}
+  @media(min-width:760px){.programme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>

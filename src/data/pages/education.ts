@@ -10,7 +10,6 @@
  */
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
-import { site } from '../site';
 import { photos } from '../media';
 
 const inst = 'college-of-education' as const;
@@ -53,7 +52,8 @@ export const educationPages: PageContent[] = [
       },
       {
         kind: 'steps',
-        title: 'How it builds over two years',
+        title: 'How school experience builds over two years',
+        variant: 'alt',
         items: [
           { title: 'Learn the skills', text: 'In college you learn how children learn, how to plan a lesson and how to explain, question and use the board and teaching aids well.' },
           { title: 'Practise with peers', text: 'You try out teaching skills in short sessions and get feedback before you face a real class.' },
@@ -64,8 +64,21 @@ export const educationPages: PageContent[] = [
         needs: ['edu-practice-schools'],
       },
       {
+        kind: 'list',
+        title: 'What you do during the internship',
+        style: 'check',
+        items: [
+          'Teach at two levels: Classes 6–8 and Classes 9–10 (Classes 11–12 if you hold a master’s degree).',
+          'Prepare about 50 lesson plans, 25 for each level.',
+          'Prepare teaching aids and achievement tests.',
+          'Obtain the School Internship Completion Certificate from the headmaster for submission by the college to TNTEU.',
+        ],
+        note: 'College office’s December 2026 B.Ed information sheet and TNTEU B.Ed regulations (2021–22); the university rules for your admission batch apply.',
+      },
+      {
         kind: 'split',
         title: 'Out in local schools: Ennum Ezhuthum, 2024',
+        id: 'school-experience',
         paras: [
           'Ennum Ezhuthum is the Tamil Nadu Government’s programme to help young children read, write and use numbers. Our B.Ed students were trained by DIET faculty and then assessed children in schools in Pethanaickenpalayam block between 24 July and 1 August 2024.',
           'On 23 and 28 November 2024, DIET faculty trained them for the national school survey, PARAKH Rashtriya Sarvekshan, which was held on 4 December 2024 for Classes 3, 6 and 9.',
@@ -77,6 +90,8 @@ export const educationPages: PageContent[] = [
         kind: 'split',
         id: 'classroom-activities',
         title: 'Learning to teach with an abacus',
+        reverse: true,
+        variant: 'alt',
         paras: ['On 14 February 2025, B.Ed and M.Ed students took part in a one-day abacus training programme in the college seminar hall. The abacus offers a way for young children to see and move numbers as they learn.'],
         photo: photos.eduAbacus,
         link: { label: 'Read about the February 2025 programme', href: '/news/coe-abacus-training-2025/' },
@@ -90,13 +105,13 @@ export const educationPages: PageContent[] = [
       },
       {
         kind: 'cards',
-        title: 'What you come away with',
+        title: 'What teaching practice develops',
         cols: 3,
         variant: 'alt',
         items: [
           { title: 'Confidence in front of a class', text: 'Supervised classroom teaching and feedback.' },
           { title: 'Planning and improving lessons', text: 'A habit of planning each lesson for the students in front of you.' },
-          { title: 'A record of your teaching', text: 'The records you keep during internship show schools what you can do.' },
+          { title: 'A record of your teaching', text: 'Lesson plans and reflection records support the supervised internship.' },
         ],
       },
       {
@@ -108,7 +123,7 @@ export const educationPages: PageContent[] = [
         ],
       },
     ],
-    cta: { headline: 'Ready to become a teacher?', text: 'Tell us your degree and marks and ask which eligibility rules apply.', primary: enquiry, secondary: visit },
+    cta: { headline: 'Ready to become a teacher?', text: 'Check your degree and marks against the published admission rules.', primary: enquiry, secondary: visit },
   },
 
   {
@@ -116,38 +131,27 @@ export const educationPages: PageContent[] = [
     title: 'Academics',
     description: 'Explore B.Ed and M.Ed studies at Maruthi College of Education and the published Tamil Nadu Teachers Education University frameworks.',
     heading: 'What you will study',
-    lede: 'Both programmes run for two years. For the university curriculum and subject choices, see the published Tamil Nadu Teachers Education University (TNTEU) frameworks. Confirm affiliation and the syllabus for your admission batch with the college.',
+    lede: 'Two distinct programmes under Tamil Nadu Teachers Education University (TNTEU): B.Ed develops school teaching skills; M.Ed extends those foundations into research, curriculum and teacher education.',
     photo: photos.eduReadingRoom,
     institution: inst,
     primary: enquiry,
     secondary: { label: 'Teaching practice', href: '/teaching-practice/' },
     blocks: [
       {
-        "kind": "cards",
-        "title": "Two programmes, two stages of professional growth",
-        "cols": 3,
-        "items": [
-          {
-            "title": "B.Ed: learn to teach",
-            "text": "Understand learners, translate subject knowledge into effective lessons and develop confidence through school practice."
-          },
-          {
-            "title": "M.Ed: understand education more deeply",
-            "text": "Explore questions about curriculum, educational research and the development of teachers and schools."
-          },
-          {
-            "title": "Build your career direction",
-            "text": "Decide whether your next goal is classroom practice, further research or broader responsibilities in education."
-          }
-        ]
+        kind: 'split',
+        title: 'B.Ed: learning to teach',
+        paras: ['Two years of professional teacher education for eligible graduates. The programme connects subject knowledge with lesson planning, child development, assessment and supervised school experience.'],
+        photo: photos.eduLanguageLab,
+        link: { label: 'Programme details and eligibility', href: '/programmes/bed/' },
       },
       {
         kind: 'cards',
-        title: 'B.Ed, two years',
+        title: 'B.Ed curriculum areas',
+        variant: 'alt',
         cols: 3,
         items: [
           { title: 'Learners and learning', text: 'How children grow and learn, and how to support learners who differ.' },
-          { title: 'Teaching your subjects', text: 'The TNTEU 2021–22 CBCS framework covers subject pedagogy and supervised school practice. Confirm which pedagogy subjects are offered for your batch.' },
+          { title: 'Teaching your subjects', text: 'The December 2026 college office sheet lists seven B.Ed pedagogy subjects: Tamil, English, Mathematics, Physical Science, Biological Science, History and Computer Science.' },
           { title: 'Education in society', text: 'Schools, curriculum, assessment and the role of the teacher.' },
           { title: 'Skills for the classroom', text: 'Explore communication, ICT and teaching aids, inclusive education and classroom practice under the TNTEU framework.' },
           { title: 'School experience and internship', text: 'Four weeks of first-year school observation and related activities under the NCTE framework; 16-week supervised internship in Semester III under TNTEU.', href: '/teaching-practice/' },
@@ -156,22 +160,17 @@ export const educationPages: PageContent[] = [
         needs: ['edu-optional-subjects'],
       },
       {
-        kind: 'prose',
-        title: 'M.Ed, two years',
+        kind: 'split',
+        title: 'M.Ed: educational research and teacher education',
         paras: [
-          'M.Ed offers two years of deeper study in education, curriculum and research after B.Ed. Explore the <a href="/programmes/med/">M.Ed page</a> for TNTEU’s four-semester dissertation framework and the dated research proposal circular.',
+          'Over two years, the postgraduate programme develops curriculum, assessment and educational research knowledge. The TNTEU framework describes research topics, proposals, tools, data collection, analysis and viva across four semesters.',
+          'The college office supplied two recent dissertation topics: teaching aptitude of B.Ed students, and problems faced by school students.'
         ],
-        variant: 'alt',
-        needs: ['edu-ncte-med'],
+        photo: photos.eduMedViva,
+        link: { label: 'Explore M.Ed research and eligibility', href: '/programmes/med/' },
+        reverse: true,
       },
-      {
-        kind: 'links',
-        items: [
-          { label: 'B.Ed', href: '/programmes/bed/' },
-          { label: 'M.Ed', href: '/programmes/med/' },
-        ],
-      },
-      { kind: 'sources', intro: 'Published university frameworks; confirm the syllabus and subject choices for your admission batch with the college.', items: [{ label: 'TNTEU B.Ed CBCS regulations and syllabus (2021–22)', href: 'https://tnteu.ac.in/admin/file_storage/cms/B.Ed%20Regulations%20and%20Syllabus%20Semester%20%20Pattern%20%202021-2022.pdf.pdf#page=6' }, { label: 'TNTEU B.Ed syllabus portal', href: 'https://www.tnteu.ac.in/bed_syllabus.php' }, { label: 'TNTEU M.Ed syllabus portal', href: 'https://www.tnteu.ac.in/med_syllabus.php' }, { label: 'TNTEU M.Ed proposal circular (2025–27 batch, dated 3 March 2026)', href: 'https://www.tnteu.ac.in/admin/file_storage/cms/M.Ed%20Proposal%20%282025-2027%20Batch%29%20-%20Circular%20-%20%28WEB%20POST%29%20-%2003.03.2026.pdf#page=1' }] },
+      { kind: 'sources', intro: 'Published university frameworks. Academic-year regulations govern the applicable syllabus.', items: [{ label: 'TNTEU B.Ed CBCS regulations and syllabus (2021–22)', href: 'https://tnteu.ac.in/admin/file_storage/cms/B.Ed%20Regulations%20and%20Syllabus%20Semester%20%20Pattern%20%202021-2022.pdf.pdf#page=6' }, { label: 'TNTEU B.Ed syllabus portal', href: 'https://www.tnteu.ac.in/bed_syllabus.php' }, { label: 'TNTEU M.Ed syllabus portal', href: 'https://www.tnteu.ac.in/med_syllabus.php' }, { label: 'TNTEU M.Ed proposal circular (2025–27 batch, dated 3 March 2026)', href: 'https://www.tnteu.ac.in/admin/file_storage/cms/M.Ed%20Proposal%20%282025-2027%20Batch%29%20-%20Circular%20-%20%28WEB%20POST%29%20-%2003.03.2026.pdf#page=1' }] },
     ],
   },
 
@@ -179,7 +178,7 @@ export const educationPages: PageContent[] = [
     path: '/careers/',
     title: 'Careers in Education',
     description: 'Where a B.Ed or M.Ed can lead: school teaching, the Teacher Eligibility Test (TET), private and government schools, teacher education and more.',
-    heading: 'Where a teaching degree can lead',
+    heading: 'Teaching careers and further study',
     lede: 'A B.Ed prepares you to teach in schools. For posts that require a Teacher Eligibility Test or recruitment examination, plan for those alongside your qualification.',
     photo: photos.eduConvocation,
     photoFrame: 'wide',
@@ -189,16 +188,8 @@ export const educationPages: PageContent[] = [
     secondary: { label: 'About the B.Ed', href: '/programmes/bed/' },
     blocks: [
       {
-        "kind": "prose",
-        "title": "Think beyond the first appointment",
-        "paras": [
-          "A teaching career can begin with a subject you love and grow through experience in lesson planning, assessment, classroom management and helping different learners. Teachers can develop into mentors, curriculum specialists or educational leaders over time.",
-          "Choose B.Ed if you want to build the professional foundations for school teaching. Consider M.Ed if you want deeper academic study and research in education."
-        ]
-      },
-      {
         kind: 'cards',
-        title: 'Common routes',
+        title: 'Explore career routes',
         cols: 3,
         items: [
           { title: 'Teaching in private schools', text: 'B.Ed may qualify graduates to apply for relevant private-school teaching roles, depending on subject, school level and employer requirements.' },
@@ -214,12 +205,13 @@ export const educationPages: PageContent[] = [
         kind: 'split',
         title: 'Graduates at the 2026 convocation',
         paras: ['On 26 July 2026, the college held its ninth convocation for the B.Ed batches of 2021–23 and 2022–24 and the M.Ed batch of 2020–22. '],
-        photo: photos.eduConvocation,
+        photo: photos.eduConvocationCeremony,
+        variant: 'alt',
         link: { label: 'Read about the convocation', href: '/news/coe-ninth-convocation-2026/' },
       },
       {
         kind: 'prose',
-        title: 'About the Teacher Eligibility Test',
+        title: 'Teacher Eligibility Test (TET) and recruitment',
         paras: [
           'In Tamil Nadu the Teacher Eligibility Test (TNTET) is conducted by the Teachers Recruitment Board. The TET has two papers. Eligible B.Ed graduates may take Paper II, for teaching Classes 6 to 8; the TET certificate is valid for life. Passing TET does not guarantee a job. Check the recruitment notification for the requirements of the post.',
         ],
@@ -259,7 +251,7 @@ export const educationPages: PageContent[] = [
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
           { title: 'Sports', text: 'Courts for volleyball, football, basketball, kabaddi, handball and ball badminton.' },
-          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. Call the transport office on '+site.transportPhone.display+' to check routes and timings.' },
+          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. See the <a href="/contact/">transport desk</a> for routes and timings.' },
         ],
         needs: ['edu-facilities'],
       },
@@ -289,25 +281,26 @@ export const educationPages: PageContent[] = [
     title: 'Student Life',
     description: 'Student life at Maruthi College of Education: a calm campus near Attur, college buses and events across the Maruthi campus.',
     heading: 'Campus life near Attur',
-    lede: 'The college shares the Maruthi campus on NH 79 with the school, polytechnic and hotel management institute. It is away from city traffic, and college buses come from the towns and villages around.',
-    photo: photos.eduPongal,
+    lede: 'Campus life at Manivizhundan South combines teacher education, college programmes, celebrations and shared campus facilities. Separate accommodation and college buses support students travelling from surrounding towns and villages.',
+    photo: photos.eduPongal2026,
     photoFrame: 'wide',
-    photoCaption: 'Pongal in the college courtyard, January 2024',
+    photoCaption: 'Pongal in the college courtyard, January 2026',
     institution: inst,
     primary: visit,
     secondary: enquiry,
     blocks: [
       {
         kind: 'photos',
+        title: 'College life in photographs',
         photos: [
-          { photo: photos.eduTour, caption: 'Educational tour to Ooty, April 2024' },
-          { photo: photos.eduWomensDay, caption: 'Women’s Day, March 2025' },
-          { photo: photos.eduConvocation, caption: 'Ninth convocation, July 2026' },
+          { photo: photos.eduPongal2026, caption: 'Pongal in the courtyard, January 2026' },
+          { photo: photos.eduOotyOffice, caption: 'Educational tour to Ooty' },
+          { photo: photos.eduConvocationCeremony, caption: 'Ninth convocation, July 2026' },
         ],
         needs: ['gallery-photos'],
       },
       { kind: 'editorial', title: 'Latest from the college', institution: inst, limit: 9, emptyText: 'Seminars, events and news from the college will appear here as they are published.', variant: 'alt' },
-      { kind: 'links', items: [{ label: 'All news and events', href: '/news/', text: 'Convocations, school assessments, celebrations and tours.' }, { label: 'Facilities', href: '/facilities/', text: 'Labs, library and learning spaces.' }, { label: 'Hostel and campus life', href: 'https://maruthiinstitutions.org/campus-life/', text: 'On the Maruthi Institutions website.' }] },
+      { kind: 'links', title: 'Campus resources', items: [{ label: 'All news and events', href: '/news/', text: 'Convocations, school assessments, celebrations and tours.' }, { label: 'Facilities', href: '/facilities/', text: 'Labs, library and learning spaces.' }, { label: 'Hostel and transport', href: '/facilities/#hostel', text: 'Accommodation and college buses.' }] },
     ],
   },
 
@@ -315,12 +308,12 @@ export const educationPages: PageContent[] = [
   {
     path: '/faculty/',
     title: 'Faculty',
-    description: 'The teachers of the B.Ed and M.Ed at Maruthi College of Education near Attur, Salem, and how to get the current faculty list.',
-    heading: 'Who will teach you',
-    lede: 'Ask the college office for the current faculty list with qualifications, or meet the teachers when you visit.',
+    description: 'Academic staffing disclosures for Maruthi College of Education.',
+    heading: 'Academic staffing',
+    lede: 'See statutory disclosures for the college.',
     photo: photos.eduSeminarHall,
     institution: inst,
     noindex: true,
-    blocks: [{ kind: 'people', institution: inst, roles: ['Faculty'], emptyText: 'Call or visit the college office for the current list.', needs: ['edu-faculty'] }],
+    blocks: [{ kind: 'links', items: [{ label: 'Mandatory disclosures', href: '/mandatory-disclosures/#documents' }] }],
   },
 ];

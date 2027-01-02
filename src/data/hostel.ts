@@ -8,7 +8,7 @@ import type { Block } from './pages/types';
  * count, room capacity, supervision arrangements, fees or available vacancies.
  */
 export const hostel = {
-  href: 'https://maruthiinstitutions.org/campus-life/#hostel',
+  href: '/facilities/#hostel',
   source: 'Trust confirmation, 25 December 2026',
   separate: 'Boys and girls have separate hostel accommodation.',
   school: 'School pupils have hostel arrangements separate from students of the colleges and institute.',
@@ -20,5 +20,5 @@ export const hostelFor = (_institution: InstitutionId) => 'Hostel arrangements a
 export const hostelFacilityBlock = (institution: InstitutionId): Block => ({
   kind: 'prose',
   title: 'Hostel accommodation',
-  paras: [`${hostelFor(institution)} ${hostel.separate} See <a href="${hostel.href}">Hostel &amp; Residential Life</a> and ask the admissions office about room availability and arrangements.`],
+  paras: [`${hostelFor(institution)} ${hostel.separate} <a href="/facilities/#hostel">Read about accommodation on this campus</a>.`],
 });

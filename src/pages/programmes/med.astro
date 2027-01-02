@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
+import '../../styles/inner-pilot.css';
 import Section from '../../components/Section.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { educationProgrammes, educationRecognition, educationRecognitionSource } from '../../data/programmes';
 import { admissions } from '../../data/admissions';
 import { v } from '../../lib/verify';
 import { photos } from '../../data/media';
+import { officePack } from '../../data/officePack';
 
 const p = educationProgrammes.find((x) => x.id === 'med')!;
 const elig = admissions['college-of-education'].eligibility.find((e) => e.route.startsWith('M.Ed'))!;
 const recognition = educationRecognition.med;
+const report = officePack.results.med;
 ---
 
 <BaseLayout
@@ -19,50 +22,59 @@ const recognition = educationRecognition.med;
   crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
   eligibilityHref="/programmes/med/#eligibility"
 >
-  <PageHero
-    title="Should I continue with M.Ed?"
+  <EditorialHero
+    title="Master of Education (M.Ed)"
     lede="A two-year postgraduate programme for B.Ed holders who want to move into teacher education, curriculum or school leadership roles."
     primary={{ label: 'Check eligibility', href: '#eligibility' }}
     secondary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
     image={photos.eduReadingRoom.src}
-    imageAlt={photos.eduReadingRoom.alt}
-    imageFrame="wide"
-    imagePos="50% 20%"
+    alt={photos.eduReadingRoom.alt}
+    position="50% 20%"
   />
 
+  <div class="pilot">
   <Section tight variant="alt">
     <dl class="facts-row">
       <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
       <div><dt>For</dt><dd>B.Ed holders</dd></div>
-      <div><dt>Sanctioned intake (2021 order)</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
+      <div><dt>NCTE sanctioned intake</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
       <div><dt>Affiliation</dt><dd>TNTEU, Chennai</dd></div>
     </dl>
     <p class="fine">
       Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference})</a> and the{' '}
-      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. Confirm current-session affiliation, intake and vacancies with the college before admission.
+      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated 29 November 2021</a>. <a href="/mandatory-disclosures/#recognition">Recognition and affiliation records</a>.
     </p>
   </Section>
 
-  <Section title="What you study in M.Ed" intro="Develop skills in education research, curriculum and assessment, and explore how schools and teachers can improve their practice.">
-    <div class="grid grid-3">
-      <div class="card"><h3>Educational research</h3><p>Learn to frame a research question, select methods, collect and analyse evidence, and explain your findings.</p></div>
-      <div class="card"><h3>Curriculum and assessment</h3><p>Explore how learning goals, teaching methods and assessment can support children and teachers.</p></div>
-      <div class="card"><h3>Professional growth</h3><p>Build an academic foundation for further research, teacher education and other education roles.</p></div>
+  <Section title="Study and research" intro="Develop skills in education research, curriculum and assessment and examine questions about how teachers and institutions support learning.">
+    <div class="med-domains">
+      <div><h3>Educational research</h3><p>Frame a research question, select methods, analyse evidence and communicate findings.</p></div>
+      <div><h3>Curriculum and assessment</h3><p>Explore learning goals, teaching methods and assessment approaches.</p></div>
+      <div><h3>Professional practice</h3><p>Build academic foundations for further research and teacher education.</p></div>
     </div>
-    <div class="prose" style="margin-top: 2rem;">
-      <h3>How the dissertation develops across four semesters</h3>
+  </Section>
+  <Section variant="alt" title="The dissertation across four semesters">
+    <div class="prose med-intro">
       <p>The TNTEU CBCS 2020–21 framework, used for the 2025–27 batch research proposal circular, sets out four phases:</p>
-      <ol>
-        <li><strong>Semester 1:</strong> identify research topics with faculty committee supervision.</li>
-        <li><strong>Semester 2:</strong> prepare and present the research proposal.</li>
-        <li><strong>Semester 3:</strong> develop research tools and collect data.</li>
-        <li><strong>Semester 4:</strong> analyse the data, complete the dissertation and attend the viva.</li>
-      </ol>
+    </div>
+    <ol class="med-timeline">
+      <li><span>Semester 1</span><strong>Research question</strong><p>Select two research topics with your guide and submit them to the university for approval.</p></li>
+      <li><span>Semester 2</span><strong>Proposal</strong><p>Prepare and present the research proposal at a colloquium.</p></li>
+      <li><span>Semester 3</span><strong>Research tools and data</strong><p>Develop or adapt research tools, present them at a colloquium and collect data.</p></li>
+      <li><span>Semester 4</span><strong>Dissertation and viva</strong><p>Analyse evidence, give a final presentation, submit the dissertation and attend the viva.</p></li>
+    </ol>
+    <div class="prose">
       <p class="fine">
         Sources: <a href="https://www.tnteu.ac.in/admin/file_storage/cms/M.Ed%20Proposal%20%282025-2027%20Batch%29%20-%20Circular%20-%20%28WEB%20POST%29%20-%2003.03.2026.pdf#page=1" target="_blank" rel="noopener">TNTEU circular, 3 March 2026 (2025–27 batch)</a> and{' '}
         <a href="https://www.tnteu.ac.in/pdf/Criteria1/Criteria1.1/1.1.1/M.Ed_syllabus_CBCS_2020-2021.pdf#page=15" target="_blank" rel="noopener">M.Ed CBCS regulations</a>.
       </p>
-      <h3>Fieldwork and professional practice</h3>
+      <h3>Examples of recent dissertation topics</h3>
+      <ul>{officePack.medTopics.map(topic => <li>{topic}</li>)}</ul>
+      <p class="fine">Source: {officePack.source}. No student names or individual research submissions are reproduced.</p>
+    </div>
+  </Section>
+  <Section title="Fieldwork and professional practice">
+    <div class="prose">
       <p>The college-hosted 2020–21 CBCS syllabus also describes practical work to develop the perspective of a teacher educator:</p>
       <ul>
         <li><strong>Semester 1:</strong> ten working days of immersion in cooperating schools, followed by a reflective report.</li>
@@ -71,12 +83,35 @@ const recognition = educationRecognition.med;
         <li><strong>Semester 4:</strong> hands-on training and academic writing alongside the dissertation and viva.</li>
       </ul>
       <p class="fine">
-        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. Confirm the curriculum, research supervision and placement arrangements for your admission batch with the college.
+        Source: <a href="/documents/med-syllabus-semester-pattern.pdf#page=7" target="_blank" rel="noopener">M.Ed semester-pattern syllabus (pages 7–11)</a>. University regulations for the admission batch apply.
       </p>
       <p>For examples of activities attended jointly by B.Ed and M.Ed students, see the <a href="/news/coe-abacus-training-2025/">February 2025 abacus training programme</a> and the <a href="/news/coe-brain-based-activities-2024/">February 2024 activity-based learning programme</a>.</p>
     </div>
   </Section>
 
+  <Section variant="alt" title="Course structure and university examinations" intro="The college's information sheet describes four semesters under the TNTEU credit system, with 90 credits in all.">
+    <dl class="facts-row">
+      <div><dt>Attendance</dt><dd>80% for classes; 90% for fieldwork</dd></div>
+      <div><dt>Pass requirement</dt><dd>50% in internal and external marks</dd></div>
+      <div><dt>Time to finish</dt><dd>Within 3 years of joining</dd></div>
+    </dl>
+    <div class="table-wrap" style="max-width:30rem;margin-top:1.5rem" tabindex="0" role="region" aria-label="M.Ed grading table">
+      <table><thead><tr><th scope="col">Marks</th><th scope="col">Grade</th><th scope="col">Grade point</th></tr></thead>
+        <tbody>{[['90–100','A+','10'],['80–89','A','9'],['70–79','B','8'],['60–69','C','7'],['50–59','D','6'],['Below 50','F (re-appear)','0']].map(([marks, grade, point])=><tr><td>{marks}</td><td>{grade}</td><td>{point}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="fine">The December 2026 office sheet records the grade scale above and a medical attendance concession of up to 10%, with a Government doctor’s certificate and Vice-Chancellor approval. Sources: {officePack.source}; <a href="https://www.tnteu.ac.in/pdf/Criteria1/Criteria1.1/1.1.1/M.Ed_syllabus_CBCS_2020-2021.pdf">M.Ed CBCS regulations (2020–21)</a>. The university regulations applicable to the admission batch govern assessment.</p>
+  </Section>
+  <Section title="University examination results" intro={`M.Ed ${report.batch} batch`}>
+    <div class="split split--even split--mid">
+      <div class="med-result"><strong>{report.passed} of {report.appeared} passed</strong><p>{report.percentage} pass rate; {report.distinction} passed with first-class distinction.</p><p class="fine">Source: {officePack.source}.</p></div>
+      <figure class="viva"><img src={photos.eduMedViva.src} alt={photos.eduMedViva.alt} loading="lazy" decoding="async"/><figcaption>M.Ed viva-voce day at the college</figcaption></figure>
+    </div>
+  </Section>
+  <Section tight variant="alt" title="Subject options listed in the M.Ed programme sheet">
+    <p>{officePack.medSubjectOptions.join(', ')}.</p>
+    <p class="fine">The December 2026 college office sheet lists these subject options. Availability for each admission batch is determined through the formal admission process.</p>
+  </Section>
   <Section variant="alt" title="The difference between B.Ed and M.Ed">
     <div class="prose">
       <p>B.Ed builds the skills needed for school teaching. M.Ed develops a deeper understanding of education itself: investigating teaching practices and considering how learning and institutions can improve. If you are interested in teacher education or research, explore the qualifications required for your intended role alongside the degree.</p>
@@ -99,6 +134,7 @@ const recognition = educationRecognition.med;
     <p style="margin-top:1.25rem"><a class="link-arrow" href="/programmes/bed/">Back to B.Ed</a></p>
   </Section>
 
+  </div>
   <CtaBand
     headline={`Apply for ${p.shortName}`}
     primary={{ label: 'Admission Enquiry', href: '/admissions/?programme=med#enquire' }}
@@ -108,4 +144,18 @@ const recognition = educationRecognition.med;
 
 <style>
   .fine { font-size: var(--fs-xs); color: var(--ink-3); }
+  .med-domains{display:grid;gap:1.25rem}
+  .med-domains > div{border-top:1px solid var(--rule-2);padding-top:.85rem;}
+  .med-domains p,.med-timeline p{margin:0;color:var(--ink-2);}
+  .med-timeline{list-style:none;padding:0;display:grid;gap:.85rem;margin:1.2rem 0 1.4rem;}
+  .med-timeline li{background:#fff;border:1px solid var(--rule);padding:1rem 1.2rem;border-radius:var(--r);}
+  .med-timeline span{display:block;font-size:var(--fs-xs);font-weight:650;color:var(--sky-ink);margin-bottom:.3rem;}
+  .med-timeline strong{display:block;margin-bottom:.35rem;}
+  @media(min-width:800px){.med-domains{grid-template-columns:repeat(3,minmax(0,1fr))}.med-timeline{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+  .med-result {background:var(--royal-deep);color:var(--on-royal);padding:1.5rem;border-radius:var(--r-lg)}
+  .med-result strong {font-family:var(--f-display);font-size:clamp(2rem,4vw,3rem);line-height:1.15}
+  .med-result p {margin:.5rem 0;color:var(--on-royal-2)}
+  .viva {margin:0}.viva img{width:100%;height:auto;border-radius:var(--r)}
+  .viva figcaption{margin-top:.5rem;color:var(--ink-3);font-size:var(--fs-xs)}
 </style>

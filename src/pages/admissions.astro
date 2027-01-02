@@ -1,101 +1,63 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
 import Section from '../components/Section.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import ContactBlock from '../components/ContactBlock.astro';
-import NeedNotes from '../components/NeedNotes.astro';
 import AdmissionBanner from '../components/AdmissionBanner.astro';
 import { admissions } from '../data/admissions';
 import { photos } from '../data/media';
 import { hostel, hostelFor } from '../data/hostel';
 import { site } from '../data/site';
 import { publishedDocuments } from '../data/disclosures';
-
+import '../styles/inner-pilot.css';
 const a = admissions['college-of-education'];
-const fees = publishedDocuments.find((d) => d.category === 'Finance & Fees' && d.title.startsWith('Fees'));
+const fees = publishedDocuments.find(d => d.category === 'Finance & Fees' && d.title.startsWith('Fees'));
 ---
-
-<BaseLayout
-  title="Admissions"
-  description="How to join the B.Ed or M.Ed at Maruthi College of Education: eligibility, documents, admission steps and a WhatsApp enquiry form."
-  crumbs={[{ label: 'Admissions' }]}
->
-  <PageHero
-    title="How to join B.Ed or M.Ed"
-    lede={a.intro}
-    primary={{ label: 'Admission Enquiry', href: '#enquire' }}
-    secondary={{ label: 'B.Ed eligibility guide', href: '/programmes/bed/#eligibility' }}
-    image={photos.eduSeminarHall.src}
-    imageAlt={photos.eduSeminarHall.alt}
-  />
-
+<BaseLayout title="Admissions" description="Join B.Ed or M.Ed at Maruthi College of Education: eligibility, application steps, documents, hostel and admission enquiries." crumbs={[{label:'Admissions'}]}>
+  <EditorialHero title="Your next step into education" lede="Explore the B.Ed and M.Ed admission routes, check your qualifications and speak to the college about applying." image={photos.eduStudentTeachers.src} alt={photos.eduStudentTeachers.alt} position="50% 30%" compact primary={{label:'Admission Enquiry',href:'#enquire'}} secondary={{label:'Who can apply?',href:'#eligibility'}}/>
   <AdmissionBanner institution="college-of-education" />
-
-  <Section tight id="eligibility" title="Who can apply">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Programme</th><th scope="col">Eligibility</th></tr>
-        </thead>
-        <tbody>
-          {a.eligibility.map((e) => <tr><td><strong>{e.route}</strong></td><td set:html={e.detail} /></tr>)}
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">{a.note}</p>
-  </Section>
-
-  <Section variant="alt" title="Admission steps">
-    <div class="split">
-      <ol class="steps">
-        {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
-      </ol>
-      <div class="card">
-        <h3>Documents to bring for office verification</h3>
-        <p class="body">Keep these ready for the formal admission process. Do not send identity documents or certificates through a general WhatsApp enquiry.</p>
-        <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
-        <h3 class="sub-h">Fees</h3>
-        <p class="body">Ask the office for the current B.Ed or M.Ed fee breakdown in writing when you call or visit, including university or examination charges and any applicable hostel or transport charges.{fees && <> The last fee sheet published by the college is for {fees.period}: <a href={fees.href}>{fees.title} ({fees.format})</a>.</>}</p>
-        <NeedNotes ids={['edu-fees']} />
-        <h3 class="sub-h">Scholarships and concessions</h3>
-        <p class="body">If fees are a concern, tell the admissions office. Maruthi Educational Trust considers fee concessions case by case. Ask about available financial support, its eligibility criteria and required documents.</p>
-        <h3 class="sub-h">Hostel</h3>
-        <p class="body">{hostelFor('college-of-education')} {hostel.separate} <a href={hostel.href}>Hostel arrangements on the Maruthi Institutions site</a>. Ask the office for current room availability and fees.</p>
-        <h3 class="sub-h">College bus</h3>
-        <p class="body">Call transport on <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a> to check your route and timings. Ask the admissions office for the current transport fee.</p>
+  <div class="pilot">
+    <Section id="eligibility" title="Choose your programme" intro="Selection follows Tamil Nadu Government and TNTEU admission rules for the year.">
+      <div class="admission-routes">
+        {a.eligibility.map((e,i)=><article class="route"><div class="route-title"><h3>{e.route}</h3><span>{i===0?'Undergraduate or postgraduate degree':'B.Ed or equivalent qualification'}</span></div><div><p set:html={e.detail}/><a class="link-arrow" href={i===0?'/programmes/bed/':'/programmes/med/'}>{i===0?'Explore B.Ed':'Explore M.Ed'}</a></div></article>)}
       </div>
-    </div>
-  </Section>
-
-  <Section id="enquire" title="Make an admission enquiry" intro="Tell us your degree and marks and we will get back to you with the next step.">
-    <div class="split">
-      <div><EnquiryForm /></div>
-      <div>
-        <ContactBlock heading="Admissions office" institutionName={site.name} />
-        <p style="margin-top:1rem"><a class="link-arrow" href="/contact/">Directions and visiting</a></p>
+      <p class="note">{a.note}</p>
+    </Section>
+    <Section variant="alt" title="How admission works">
+      <div class="pilot-pair steps-grid">
+        <ol class="steps">{a.steps.map(s=><li><strong>{s.title}</strong><span>{s.detail}</span></li>)}</ol>
+        <div class="documents"><h3>Documents for office verification</h3><ul class="checklist">{a.documents.map(d=><li>{d}</li>)}</ul><p class="note">Bring these documents for formal verification. Do not share Aadhaar, mark sheets, identity documents or certificates in a general WhatsApp enquiry.</p></div>
       </div>
-    </div>
-  </Section>
+    </Section>
+    <Section title="Fees, accommodation and travel">
+      <div class="visitor-grid">
+        <article><h3>Fees & concessions</h3><p>Enquire for the admission-year fee schedule, including university or examination charges and any applicable residential or transport charges. The Trust considers concessions case by case.</p>{fees && <p class="note"><a href={fees.href}>{fees.title}</a> (historical fee schedule, {fees.period})</p>}</article>
+        <article><h3>Hostel accommodation</h3><p>{hostelFor('college-of-education')} {hostel.separate}</p><a class="link-arrow" href="/facilities/#hostel">Hostel & transport</a></article>
+        <article><h3>College bus</h3><p>Shared Maruthi buses serve nearby towns and villages. For route and timing enquiries, see the <a href="/contact/">transport desk</a><span data-contact-row> or call <a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></span>.</p><a class="link-arrow" href="/contact/">Campus directions</a></article>
+      </div>
+    </Section>
+    <Section variant="alt" id="enquire" title="Make an admission enquiry" intro="Tell us your degree and marks. An enquiry is not an application or confirmation of a seat.">
+      <div class="pilot-pair enquiry-grid">
+        <div><EnquiryForm /></div>
+        <div><ContactBlock heading="Admissions office" institutionName={site.name}/><a class="link-arrow" href="/contact/">Directions and visiting</a></div>
+      </div>
+    </Section>
+  </div>
 </BaseLayout>
-
 <style>
-  .sub-h {
-    margin-top: 1.5rem;
-  }
-  .body {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .fine {
-    margin-top: 1rem;
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    max-width: 48rem;
-  }
-  @media (min-width: 900px) {
-    :global(#enquire .split) {
-      grid-template-columns: 7fr 5fr;
-    }
-  }
+  .admission-routes {border-top:1px solid var(--rule);display:grid;}
+  .route{display:grid;gap:.45rem 2rem;padding:1.15rem 0;border-bottom:1px solid var(--rule);}
+  .route-title h3{font-size:var(--fs-xl);color:var(--royal);margin:0 0 .35rem;}
+  .route-title span{color:var(--ink-3);font-size:var(--fs-sm)}
+  .route p{margin:0;color:var(--ink-2)}
+  .steps-grid{gap:1.5rem 3rem}.documents{background:white;border:1px solid var(--rule);border-radius:var(--r);padding:1.25rem}
+  .documents li{font-size:var(--fs-sm)}
+  .visitor-grid{display:grid;gap:1.5rem;margin-top:0;}
+  .visitor-grid article{border-top:1px solid var(--rule-2);padding-top:.85rem;}
+  .visitor-grid p{margin:0;color:var(--ink-2);font-size:var(--fs-sm)}
+  .visitor-grid .note{margin-top:.65rem}
+  @media(min-width:780px){.route{grid-template-columns:minmax(13rem,1fr) 2.2fr}.visitor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:950px){.enquiry-grid{grid-template-columns:1.25fr .75fr}}
 </style>

@@ -1,115 +1,112 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import EditorialHero from '../../components/EditorialHero.astro';
 import Section from '../../components/Section.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import MarksChecker from '../../components/MarksChecker.astro';
-import { educationProgrammes, educationRecognition, educationRecognitionSource } from '../../data/programmes';
+import { educationRecognition } from '../../data/programmes';
 import { admissions } from '../../data/admissions';
-import { v } from '../../lib/verify';
 import { photos } from '../../data/media';
 import { bedGuide } from '../../data/bedGuide';
-
-const p = educationProgrammes.find((x) => x.id === 'bed')!;
+import { officePack } from '../../data/officePack';
+import '../../styles/inner-pilot.css';
 const recognition = educationRecognition.bed;
+const report = officePack.results.bed;
+const subjects = bedGuide.subjects.filter(s => officePack.bedPedagogy.some(name => name === s.teach));
 ---
-
-<BaseLayout
-  title={p.officialName}
-  description={`${p.officialName} at Maruthi College of Education: eligibility, subject mapping, teaching practice and NCTE recognition.`}
-  crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: p.shortName }]}
->
-  <PageHero
-    title="Is B.Ed right for me?"
-    lede="A two-year programme for graduates who want to teach in schools. You'll learn how children learn, how to plan lessons and how to manage a classroom."
-    primary={{ label: 'Check eligibility', href: '#eligibility' }}
-    secondary={{ label: 'Admission Enquiry', href: '/admissions/?programme=bed#enquire' }}
-    image={photos.eduLanguageLab.src}
-    imageAlt={photos.eduLanguageLab.alt}
-    imageFrame="wide"
-    imagePos="50% 18%"
+<BaseLayout title="Bachelor of Education (B.Ed)" description="Two-year B.Ed at Maruthi College of Education: pedagogy subjects, school experience, 2024–26 results and eligibility." crumbs={[{ label: 'Programmes', href: '/programmes/' }, { label: 'B.Ed' }]}>
+  <EditorialHero
+    title="Bachelor of Education (B.Ed)"
+    lede="Turn your degree into the ability to teach: plan lessons, help children learn and develop your classroom practice through a two-year teacher education programme."
+    primary={{label:'Admission Enquiry',href:'/admissions/?programme=bed#enquire'}}
+    secondary={{label:'Check eligibility',href:'#eligibility'}}
+    image={photos.eduLanguageLab.src} alt={photos.eduLanguageLab.alt} position="50% 20%"
   />
+  <div class="pilot">
+    <Section tight variant="alt">
+      <dl class="facts-row">
+        <div><dt>Duration</dt><dd>2 years</dd></div>
+        <div><dt>Entry</dt><dd>Eligible degree</dd></div>
+        <div><dt>NCTE sanctioned intake</dt><dd>{recognition.intake} seats</dd></div>
+        <div><dt>University</dt><dd>TNTEU, Chennai</dd></div>
+      </dl>
+      <p class="note"><a href={recognition.continuationPdf}>NCTE continuation order, {recognition.order}</a> ({recognition.reference}) · <a href="/mandatory-disclosures/#recognition">Recognition and affiliation records</a></p>
+    </Section>
+    <Section title="Learning to teach, step by step" intro="B.Ed is about using your subject knowledge in a classroom, not simply studying the subject again.">
+      <div class="pilot-pair practice">
+        <figure class="frame">
+          <img src={photos.eduEnnum.src} alt={photos.eduEnnum.alt} loading="lazy" />
+          <figcaption>Ennum Ezhuthum, 2024: B.Ed students took part in assessments in local schools following DIET training.</figcaption>
+        </figure>
+        <div>
+          <ol class="steps journey">
+            <li><strong>Learn how children learn</strong><span>Child development, curriculum, assessment and inclusive education.</span></li>
+            <li><strong>Plan and practise lessons</strong><span>Subject pedagogy, teaching aids, communication and micro-teaching.</span></li>
+            <li><strong>Build school experience</strong><span>Four weeks of first-year school observation and related activities under NCTE, followed by a 16-week supervised internship in Semester III under TNTEU.</span></li>
+          </ol>
+          <a class="link-arrow" href="/teaching-practice/">Explore school teaching practice</a>
+        </div>
+      </div>
+    </Section>
+    <Section variant="alt" id="subjects" title="Seven pedagogy subjects" intro="The college office’s December 2026 B.Ed sheet lists these subjects. Your qualifying degree determines your eligibility for a subject.">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Teaching subject and qualifying degree">
+        <table><thead><tr><th scope="col">Teaching subject</th><th scope="col">Related qualifying degree subjects</th></tr></thead>
+          <tbody>{subjects.map(s=><tr><th scope="row">{s.teach}</th><td>{s.degrees}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">The degree mapping follows the <a href={bedGuide.source.href}>{bedGuide.year} Tamil Nadu B.Ed admission guidelines</a>. Subject-level seat availability is determined during admission.</p>
+    </Section>
+    <Section title="The two-year course and results">
+      <div class="pilot-pair">
+        <div>
+          <h3>Study and assessment</h3>
+          <p>The college’s information sheet describes four semesters with theory, practical work and university examinations.</p>
+          <dl class="facts-row">
+            <div><dt>Semester structure</dt><dd>100 working days each</dd></div>
+            <div><dt>Credits</dt><dd>100 (75 theory + 25 practicum)</dd></div>
+            <div><dt>Marks</dt><dd>2,000 (1,500 theory + 500 practicum)</dd></div>
+            <div><dt>Attendance</dt><dd>85% per semester</dd></div>
+            <div><dt>Time to finish</dt><dd>Within 5 years of joining</dd></div>
+          </dl>
+          <p class="note">The college’s December 2026 sheet also records a medical attendance concession down to 75%, subject to university approval under the TNTEU Syndicate decision of 20 August 2020. Source: {officePack.source}; <a href="https://tnteu.ac.in/admin/file_storage/cms/B.Ed%20Regulations%20and%20Syllabus%20Semester%20%20Pattern%20%202021-2022.pdf.pdf">TNTEU 2021–22 B.Ed regulations</a>. The applicable university rules for the admission batch govern progression.</p>
+        </div>
+        <article class="result-band">
+          <h3>University examination results · {report.batch} batch</h3>
+          <p class="figure-big">{report.passed} of {report.appeared} passed</p>
+          <p>{report.percentage} pass rate (rounded to whole percent)</p>
+          <div class="subresults"><div><strong>{report.distinction}</strong><span>First class with distinction</span></div><div><strong>{report.firstClass}</strong><span>First class</span></div></div>
+          <p class="note">Source: {officePack.source}. Examination results, not placement outcomes.</p>
+        </article>
+      </div>
+    </Section>
 
-  <Section tight variant="alt">
-    <dl class="facts-row">
-      <div><dt>Duration</dt><dd>{v(p.duration) ?? '—'}</dd></div>
-      <div><dt>For</dt><dd>Graduates &amp; Postgraduates</dd></div>
-      <div><dt>Sanctioned intake ({recognition.order})</dt><dd>{recognition.intake} seats ({recognition.reference})</dd></div>
-      <div><dt>Initial NCTE Order</dt><dd>{recognition.initialOrder}</dd></div>
-    </dl>
-    <p class="fine">
-      Source: <a href={educationRecognitionSource} target="_blank" rel="noopener">NCTE order listing ({recognition.reference}, {recognition.order})</a> and{' '}
-      <a href={recognition.continuationPdf} target="_blank" rel="noopener">continuation order dated {recognition.order}</a>. Confirm current-session affiliation, intake and vacancies with the college office.
-    </p>
-  </Section>
-
-  <Section title="From knowing a subject to teaching it">
-    <div class="grid grid-3">
-      <div class="card"><h3>Understand the learner</h3><p>Explore how children think, learn and respond differently to the same lesson.</p></div>
-      <div class="card"><h3>Develop your teaching craft</h3><p>Learn to plan lessons, explain ideas clearly, use teaching aids and check whether students understand.</p></div>
-      <div class="card"><h3>Practise in schools</h3><p>Four weeks of first-year school observation and related activities in the NCTE framework; 16-week supervised internship in Semester III under TNTEU.</p><a class="link-arrow" href="/teaching-practice/">Explore teaching practice</a></div>
-    </div>
-  </Section>
-
-  <Section variant="alt" title="Why teach?">
-    <div class="prose">
-      <p>Whether your degree is in Mathematics, English, Science or another eligible subject, B.Ed helps you move from knowing the content to making it accessible to learners. A lesson on a difficult topic can become an opportunity to encourage curiosity and confidence.</p>
-      <p>In 2024 our student-teachers checked children’s reading and number skills in local schools for the State’s Ennum Ezhuthum programme. <a href="/news/coe-ennum-ezhuthum-2024/">Read the campus story.</a></p>
-      <p>See <a href="/teaching-practice/#classroom-activities">documented classroom-learning activities</a>, including the abacus demonstration and model-making sessions involving B.Ed and M.Ed students.</p>
-    </div>
-  </Section>
-
-  <Section id="eligibility" title="Am I eligible?" intro={`Standard undergraduate route: eligible degree and minimum marks below. Separate postgraduate and B.E./B.Tech rules apply. Published rules for ${bedGuide.year}; check later-session rules when issued.`}>
-    <MarksChecker />
-    <div class="prose count">
-      <h3>How to count your marks</h3>
-      <p>For the standard undergraduate route, count Part III major and allied subjects excluding language papers. A relevant postgraduate degree with 50% or B.E./B.Tech with 55% may qualify under separate conditions; see Special cases below.</p>
-      <p>Marks are not rounded up: 44.9% does not count as 45%.</p>
-    </div>
-  </Section>
-
-  <Section variant="alt" id="subjects" title="Which subject will you teach?" intro="Your degree determines the subject you may train to teach. Check available subjects for your batch with the college.">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col">Your degree</th><th scope="col">You train to teach</th></tr></thead>
-        <tbody>{bedGuide.subjects.map((s) => <tr><td>{s.degrees}</td><th scope="row">{s.teach}</th></tr>)}</tbody>
-      </table>
-    </div>
-    <p class="ask">Subjects and seats differ from year to year. <a href="/admissions/?programme=bed#enquire">Ask us</a> which subjects have seats this year.</p>
-  </Section>
-
-  <Section title="Special cases">
-    <dl class="cases">
-      {bedGuide.cases.map((c) => <div><dt>{c.title}</dt><dd>{c.text}</dd></div>)}
-    </dl>
-    <p class="fine">Source: <a href={bedGuide.source.href} target="_blank" rel="noopener">{bedGuide.source.label}</a>. The Government issues new guidelines each year. {admissions['college-of-education'].note}</p>
-  </Section>
-
-  <Section variant="alt" title="Who is it for?">
-    <ul class="checklist prose">
-      <li>Graduates who want a career in school teaching</li>
-      <li>Those preparing for teacher eligibility tests (TNTET / CTET) after B.Ed</li>
-    </ul>
-    <p style="margin-top:1.25rem"><a class="link-arrow" href="/programmes/med/">M.Ed, after your B.Ed</a></p>
-  </Section>
-
-  <CtaBand
-    headline={`Apply for ${p.shortName}`}
-    primary={{ label: 'Admission Enquiry', href: '/admissions/?programme=bed#enquire' }}
-    secondary={{ label: 'Careers in education', href: '/careers/' }}
-  />
+    <Section variant="alt" id="eligibility" title="Check your eligibility" intro={`Standard undergraduate route: eligible degree and minimum marks for ${bedGuide.year}. Separate rules apply to postgraduate and engineering graduates.`}>
+      <MarksChecker />
+      <div class="prose count">
+        <h3>How to count your marks</h3>
+        <p>For the standard undergraduate route, count Part III major and allied subjects excluding language papers. A relevant postgraduate degree with 50% or B.E./B.Tech with 55% may qualify under separate conditions. Marks are not rounded up: 44.9% does not count as 45%.</p>
+      </div>
+    </Section>
+    <Section title="Special eligibility cases">
+      <div class="cases">{bedGuide.cases.map(c=><details><summary>{c.title}</summary><p>{c.text}</p></details>)}</div>
+      <p class="note">Source: <a href={bedGuide.source.href}>{bedGuide.source.label}</a>. {admissions['college-of-education'].note}</p>
+    </Section>
+    <Section variant="alt" title="After B.Ed">
+      <div class="pilot-pair">
+        <div><h3>School teaching</h3><p>Prepare for the school teaching roles relevant to your subject and qualification. Posts may require a teacher eligibility test or recruitment examination.</p><a class="link-arrow" href="/careers/">Careers in education</a></div>
+        <div><h3>Further study</h3><p>M.Ed develops deeper knowledge of teacher education, curriculum and educational research.</p><a class="link-arrow" href="/programmes/med/">Explore M.Ed</a></div>
+      </div>
+    </Section>
+  </div>
+  <CtaBand headline="Enquire about B.Ed" primary={{label:'Admission Enquiry',href:'/admissions/?programme=bed#enquire'}} secondary={{label:'Visit the college',href:'/contact/'}} />
 </BaseLayout>
-
 <style>
-  .fine { font-size: var(--fs-xs); color: var(--ink-3); max-width: 48rem; margin: 2rem 0 0; }
-  .count { margin-top: 2.5rem; }
-  tbody th { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; color: var(--ink); background: none; }
-  tbody tr:last-child th { border-bottom: 0; }
-  .ask { margin: 1.25rem 0 0; }
-  .cases { display: grid; gap: 1.5rem 3rem; margin: 0; }
-  .cases dt { font-size: var(--fs-base, 1rem); text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 650; }
-  .cases dd { margin: 0.25rem 0 0; font-weight: 400; color: var(--ink-2); }
-  @media (min-width: 760px) {
-    .cases { grid-template-columns: 1fr 1fr; }
-  }
+  .practice {align-items:center;}
+  .journey {gap:.7rem;margin-bottom:1rem;}
+  .count{margin-top:1.4rem}
+  tbody th {font-size:var(--fs-sm);color:var(--ink);background:#fff;min-width:7rem}
+  .cases {border-top:1px solid var(--rule);display:grid;gap:0;}
+  .cases details{padding:.85rem 0;border-bottom:1px solid var(--rule);}
+  .cases summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;align-content:center;}
+  .cases details p {margin:.1rem 0 .75rem;max-width:70ch;color:var(--ink-2)}
 </style>

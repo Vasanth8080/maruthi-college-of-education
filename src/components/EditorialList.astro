@@ -122,12 +122,11 @@ const fmt = (d: string) =>
     color: var(--sky-ink);
   }
   @media (max-width: 640px) {
-    .index li {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .index img {
-      display: none;
-    }
+    .index li {grid-template-columns:minmax(0,1fr) 6rem;gap:.75rem;align-items:start}
+    .index img {width:100%;aspect-ratio:4/3;}
+    .index h3{font-size:var(--fs-lg)}
+    .index li:not(:has(img)){grid-template-columns:minmax(0,1fr)}
+
   }
   /* auto-fill, so a single story keeps the size of a card. */
   .stories {

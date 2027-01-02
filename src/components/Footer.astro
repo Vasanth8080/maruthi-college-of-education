@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import Logo from './Logo.astro';
 import { footerColumns, groupSite, site, whatsappUrl } from '../data/site';
 const year = new Date().getFullYear();
@@ -36,9 +37,10 @@ const year = new Date().getFullYear();
         <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
       </address>
       <p>
-        <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a {...contactBinding('coe-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
+        <a {...contactBinding('group-general', 'phone', `tel:${site.generalPhone.tel}`, "General enquiries: ")}>{contactText(site.generalPhone.display, "General enquiries: ")}</a>
+        <a {...contactBinding('group-whatsapp', 'whatsapp', whatsappUrl())} target="_blank" rel="noopener">Common WhatsApp</a>
+        <a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a>
       </p>
     </div>
 

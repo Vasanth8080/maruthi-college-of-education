@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 /**
  * Renders a data-driven page (src/data/content) with the standard template:
  * Hero → content blocks → next step. Verified facts render; anything still
@@ -6,7 +7,8 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from './Faq.astro';
-import PageHero from './PageHero.astro';
+import EditorialHero from './EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import FramedPhoto from './FramedPhoto.astro';
 import Section from './Section.astro';
 import CtaBand from './CtaBand.astro';
@@ -16,8 +18,8 @@ import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
 import { loadArticles, type ReadResult } from '../content/runtime';
 import type { EditorialItem } from '../content/types';
-import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
-import { isPublishable, showPending } from '../lib/verify';
+import { admissionContact, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
+import { isPublishable } from '../lib/verify';
 import type { PageContent } from '../data/pages/types';
 
 interface Props {
@@ -42,18 +44,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
   crumbs={crumbs}
   noindex={page.noindex}
 >
-  <PageHero
-    title={page.heading}
-    lede={page.lede}
-    image={page.photo?.src}
-    imageAlt={page.photo?.alt}
-    imageSrcset={page.photo?.srcset}
-    imagePos={page.photoPos}
-    imageFrame={page.photoFrame}
-    imageCaption={page.photoCaption}
-    primary={page.primary}
-    secondary={page.secondary}
+  <EditorialHero
+    title={page.heading} lede={page.lede}
+    image={page.photo?.src} alt={page.photo?.alt}
+    position={page.photoPos} caption={page.photoCaption}
+    primary={page.primary} secondary={page.secondary}
   />
+  <div class="pilot editorial-page">
 
   {
     page.blocks.map((b, i) => {
@@ -70,13 +67,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'cards':
           return (
             <Section {...head}>
-              <div class:list={['grid', `grid-${b.cols ?? 3}`]}>
+              <div class:list={['editorial-items', b.cols === 2 ? 'two' : 'three']}>
                 {b.items.map((c) => (
-                  <div class:list={['card', { 'card--link': c.href }]}>
+                  <article class:list={['editorial-item', { 'with-photo': c.photo }]}>
                     {c.photo && <div class="card-img"><FramedPhoto photo={c.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" /></div>}
-                    <h3>{c.href ? <a class="stretched" href={c.href}>{c.title}</a> : c.title}</h3>
+                    <h3>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h3>
                     <p set:html={c.text} />
-                  </div>
+                  </article>
                 ))}
               </div>
               <NeedNotes ids={b.needs} />
@@ -95,7 +92,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'steps':
           return (
             <Section {...head}>
-              <ol class="steps">
+              <ol class="steps pathway">
                 {b.items.map((s) => (
                   <li>
                     <strong>{s.title}</strong>
@@ -108,7 +105,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           );
         case 'split':
           return (
-            <Section variant={variant}>
+            <Section variant={variant} id={b.id}>
               <div class:list={['split', 'split--even', { 'split--reverse': b.reverse }]}>
                 <FramedPhoto photo={b.photo} />
                 <div class="reveal">
@@ -123,7 +120,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'photos':
           return (
             <Section {...head}>
-              <div class="grid grid-3 photo-grid">
+              <div class="grid grid-3 photo-grid editorial-gallery">
                 {b.photos.map((p) => (
                   <figure>
                     <FramedPhoto photo={p.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" />
@@ -143,8 +140,8 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           );
         case 'facts': {
           const rows = b.rows.filter((r) => isPublishable(r.value.status) && r.value.value);
-          const pendingRows = showPending ? b.rows.filter((r) => r.value.status === 'PENDING' || !r.value.value) : [];
-          return rows.length || pendingRows.length || (showPending && b.needs?.length) ? (
+
+          return rows.length ? (
             <Section {...head}>
               {rows.length > 0 && (
                 <div class="table-wrap">
@@ -160,11 +157,6 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
                   </table>
                 </div>
               )}
-              {pendingRows.map((r) => (
-                <p class="notice">
-                  <span class="pending">Pending</span> {r.label}: {r.value.source}
-                </p>
-              ))}
               <NeedNotes ids={b.needs} />
             </Section>
           ) : null;
@@ -217,21 +209,21 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'links':
           return (
             <Section {...head}>
-              <div class="grid grid-3">
+              <div class="editorial-items three">
                 {b.items.map((l) => (
-                  <div class="card card--link">
+                  <article class="editorial-item">
                     <h3>
-                      <a class="stretched" href={l.href}>{l.label}</a>
+                      <a href={l.href}>{l.label}</a>
                     </h3>
                     {l.text && <p>{l.text}</p>}
-                  </div>
+                  </article>
                 ))}
               </div>
             </Section>
           );
         case 'sources':
           return (
-            <Section {...head} variant={variant} title={b.title ?? 'Official sources'} intro={b.intro ?? 'Rules can change each academic year. Check the current notice on these official websites, or ask our office.'}>
+            <Section {...head} variant={variant} title={b.title ?? 'Official sources'} intro={b.intro ?? 'University and regulatory sources for this information.'}>
               <ul class="sources">
                 {b.items.map((s) => (
                   <li>
@@ -242,20 +234,15 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               </ul>
             </Section>
           );
-        case 'needs':
-          return showPending && b.needs?.length ? (
-            <Section {...head}>
-              <NeedNotes ids={b.needs} />
-            </Section>
-          ) : null;
+        case 'needs': return null;
         case 'contact':
           return (
             <Section {...head}>
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
-                    <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
+                    <a class="btn btn--secondary" {...contactBinding(phone.tel === admissionContact().tel ? 'coe-admissions' : 'group-general', 'phone', `tel:${phone.tel}`, phone.tel === admissionContact().tel ? 'Admissions: ' : 'General enquiries: ')}>{contactText(phone.display, phone.tel === admissionContact().tel ? 'Admissions: ' : 'General enquiries: ')}</a>
+                    <a class="btn btn--secondary" {...contactBinding('group-whatsapp', 'whatsapp', whatsappUrl(b.whatsappText, contactInstitution))} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
             </Section>
@@ -287,10 +274,10 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           const result = editorial.get(i)!;
           const has = result.ok && result.value.length > 0;
           // An empty news list is only worth a line when it is the page's one block.
-          if (result.ok && !has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
+          if (result.ok && !has && page.blocks.length > 1) return null;
           return (
             <Section {...head}>
-              {has || !result.ok ? <EditorialList result={result} institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
+              {has || !result.ok ? <EditorialList result={result} institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} layout="index" /> : <p class="empty">{b.emptyText}</p>}
               <NeedNotes ids={b.needs} />
             </Section>
           );
@@ -299,10 +286,25 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
     })
   }
 
+  </div>
   {cta && <CtaBand headline={cta.headline} text={cta.text} primary={cta.primary} secondary={cta.secondary} />}
 </BaseLayout>
 
 <style>
+  .editorial-items{display:grid;gap:1.15rem 2rem;grid-template-columns: minmax(0,1fr);}
+  .editorial-item{border-top:1px solid var(--rule-2);padding: .85rem 0 0;min-width:0;}
+  .editorial-item h3{font-size:var(--fs-lg);margin:.15rem 0 .4rem;}
+  .editorial-item p{font-size:var(--fs-base);color:var(--ink-2);margin:0;max-width:65ch;}
+  .pathway{gap:1rem 1.5rem;display:grid;max-width:66rem;}
+  .pathway li{padding-block:.5rem;}
+  .pathway li span{font-size:var(--fs-base);}
+  .editorial-page .split{gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+  .editorial-page .split h2{font-size:clamp(1.65rem,1.3rem + 1.5vw,2.65rem);}
+  .editorial-page .split p{line-height:1.65;color:var(--ink-2);}
+  .editorial-gallery{gap:1.25rem;}
+  @media(min-width:700px){.editorial-items.two{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-items.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pathway{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1100px){.editorial-items.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
   .split--reverse > :first-child {
     order: 2;
   }

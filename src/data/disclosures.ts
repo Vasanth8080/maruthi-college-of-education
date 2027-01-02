@@ -6,7 +6,7 @@
 
 export const recognitionSummary = {
   established: '2007',
-  trust: 'Maruthi Educational Trust (founded 1995)',
+  trust: 'Maruthi Educational Trust (Since 1996)',
   ncteInitialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656',
   ncteInitialDate: '24/10/2006',
   bedCode: 'APS04476',
@@ -24,29 +24,18 @@ export const recognitionSummary = {
 };
 
 export const visionAndMission = {
-  vision:
-    'To become one of the best Higher Education as well as Research Institutions that could observe and make admirable citizens of the country and thereby make the entire human race live with peace and prosperity on our Mother Earth.',
+  vision: 'Prepare teachers who contribute to education and to their communities.',
   mission: [
-    {
-      title: 'Mission Statement 1',
-      text: 'Enriching the educational qualification and experience of the teaching faculty.',
-    },
-    {
-      title: 'Mission Statement 2',
-      text: 'Enhancing the infrastructure in such a way as to compete globally.',
-    },
-    {
-      title: 'Mission Statement 3',
-      text: 'Enabling student-teachers to develop finer qualities of the human race and establish a society with peaceful life.',
-    },
+    { title: 'Teacher development', text: 'Support the academic qualifications and professional development of teaching staff.' },
+    { title: 'Learning resources', text: 'Develop the infrastructure and learning facilities needed for teacher education.' },
+    { title: 'Responsibility and values', text: 'Help student-teachers develop professional skills and social responsibility.' },
   ],
-  qualityPolicy:
-    'Maruthi College of Education is dedicated in its attitude towards quality and academic devotion, primarily because we want to be ranked among the best institutions in the field of education. For us, Quality is not just another goal — it is our basic strategy for reaching excellence in education by contributing towards the holistic development of students continuously.',
+  qualityPolicy: 'Support student-teachers through academic work, practical preparation and continuing improvement in learning and teaching.',
 };
 
 export interface StatutoryDocument {
   title: string;
-  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Staff & Library' | 'Safety & Publications';
+  category: 'Admissions' | 'Finance & Fees' | 'Approvals & Affiliation' | 'Library' | 'Safety & Publications';
   period: string;
   format: string;
   href: string;
@@ -61,22 +50,8 @@ export const publishedDocuments: StatutoryDocument[] = [
     href: '/documents/fees-details-2023-24.pdf',
   },
   {
-    title: 'B.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/bed-staff-list-2023.pdf',
-  },
-  {
-    title: 'M.Ed Staff List',
-    category: 'Staff & Library',
-    period: '2023',
-    format: 'PDF',
-    href: '/documents/med-staff-list-2023.pdf',
-  },
-  {
     title: 'Library Details 2023–24',
-    category: 'Staff & Library',
+    category: 'Library',
     period: '2023–24',
     format: 'PDF',
     href: '/documents/library-details-2023-24.pdf',
@@ -117,7 +92,7 @@ export const landAndBuildingRows = [
   { item: 'Classrooms & Lecture Halls', detail: 'Lecture halls for the B.Ed and M.Ed classes' },
   { item: 'Multipurpose & Seminar Halls', detail: 'A multipurpose hall and a seminar hall for workshops, micro-teaching and college events' },
   { item: 'Staff & Administrative Rooms', detail: 'Principal’s office, administrative office, ladies’ staff room, gents’ staff room, and notice boards' },
-  { item: 'Safety & Fire Compliance', detail: 'The earlier Fire Safety No Objection Certificate expired on 1 May 2023. Contact the college office for the current certificate.' },
+  { item: 'Safety & Fire Compliance', detail: 'Earlier Fire Safety No Objection Certificate: valid until 1 May 2023.' },
 ];
 
 export const instructionalFacilityRows = [
@@ -137,19 +112,22 @@ export const statutoryCommittees = [
     name: 'Anti-Ragging Committee & Squad',
     purpose:
       'Set up under the UGC regulations and the Tamil Nadu Prohibition of Ragging Act, to prevent ragging and act on any complaint.',
-    contact: 'Principal’s Office, +91 97511 33133, maruthi.coe@gmail.com',
+    contact: 'Principal’s Office',
+    contactEmail: 'coe-email',
   },
   {
     name: 'Student Grievance Redressal Cell',
     purpose:
       'Takes complaints from student-teachers about studies, the office or campus life, in person or in writing.',
-    contact: 'Principal & Grievance Cell, +91 97511 33133, admin@maruthicollegeedu.org',
+    contact: 'Principal & Grievance Cell',
+    contactEmail: 'coe-admin-email',
   },
   {
     name: 'Internal Complaints Committee (ICC)',
     purpose:
       'Constituted under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 to ensure a safe, respectful environment for women students and staff.',
-    contact: 'College Office, +91 97511 33133, maruthi.coe@gmail.com',
+    contact: 'College Office',
+    contactEmail: 'coe-email',
   },
 ];
 

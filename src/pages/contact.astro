@@ -1,6 +1,8 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import '../styles/inner-pilot.css';
 import Section from '../components/Section.astro';
 import NeedNotes from '../components/NeedNotes.astro';
 import { photos } from '../data/media';
@@ -12,16 +14,19 @@ import { groupSite, site, whatsappUrl } from '../data/site';
   description="Contact Maruthi College of Education, NH 79, Manivizhundan South, Thalaivasal, Attur, Salem: phone, WhatsApp, email and directions."
   crumbs={[{ label: 'Contact' }]}
 >
-  <PageHero
-    title="Visit, call or message the college"
-    lede="The college is on the Maruthi campus on NH 79 near Attur. Call or message to arrange a visit and bring your mark sheets."
+  <EditorialHero
+    title="Contact and visit the college"
+    lede="Find Maruthi College of Education at Manivizhundan South, near Attur on NH 79. Use the contact information below for admissions, transport and campus visits."
     image={photos.campusAerialWide.src}
-    imageAlt={photos.campusAerialWide.alt}
-    imageFrame="wide"
+    alt={photos.campusAerialWide.alt}
+    compact
+    primary={{label:"Admission Enquiry",href:"/admissions/#enquire"}}
+    secondary={{label:"Get directions",href:site.address.directionsUrl}}
   />
-  <Section tight srTitle="Ways to reach us">
-    <div class="grid grid-3">
-      <div class="card">
+  <div class="pilot">
+  <Section tight title="Contact directory">
+    <div class="contact-grid">
+      <div class="contact-panel">
         <h3>Visit</h3>
         <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
         <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
@@ -31,22 +36,39 @@ import { groupSite, site, whatsappUrl } from '../data/site';
           <figcaption>Campus entrance from NH 79</figcaption>
         </figure>
       </div>
-      <div class="card">
-        <h3>Call</h3>
-        <ul class="plain">
-          {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-          <li><span>College bus enquiries</span> <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a></li>
-        </ul>
-        <p class="muted">{site.officeHours}</p>
+      <div class="contact-panel">
+        <h3>College office &amp; admissions</h3>
+        <dl class="directory">
+          <div data-contact-row hidden><dt>College admissions phone</dt><dd><a {...contactBinding('coe-admissions', 'phone', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>College admissions email</dt><dd><a {...contactBinding('coe-admissions-email', 'email', undefined, '', true)}></a></dd></div>
+          <div data-contact-row><dt>Admissions calls (shared)</dt><dd><a {...contactBinding('group-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "")}>{contactText(site.primaryPhone.display, "")}</a></dd></div>
+           <div data-contact-row hidden><dt>College office phone</dt><dd><a {...contactBinding('coe-office', 'phone', undefined, '', true)}></a></dd></div>
+          <div data-contact-row><dt>College of Education enquiries</dt><dd><a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a></dd></div>
+          <div data-contact-row><dt>College administration</dt><dd><a {...contactBinding('coe-admin-email', 'email', `mailto:${site.adminEmail}`, "")}>{contactText(site.adminEmail, "")}</a></dd></div>
+        </dl>
+        <div data-contact-row hidden>
+          <h3 class="follow">Career &amp; placement enquiries</h3>
+          <dl class="directory">
+            <div data-contact-row hidden><dt>Placement phone</dt><dd><a {...contactBinding('coe-placement-phone', 'phone', undefined, '', true)}></a></dd></div>
+            <div data-contact-row hidden><dt>Placement email</dt><dd><a {...contactBinding('coe-placement-email', 'email', undefined, '', true)}></a></dd></div>
+            <div data-contact-row hidden><dt>Shared careers email</dt><dd><a {...contactBinding('group-careers-email', 'email', undefined, '', true)}></a></dd></div>
+          </dl>
+        </div>
+        {site.officeHours && <p class="muted">{site.officeHours}</p>}
         <NeedNotes ids={['office-hours', 'edu-contacts']} />
       </div>
-      <div class="card">
-        <h3>Message</h3>
-        <ul class="plain">
-          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp the college</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></li>
-        </ul>
+      <div class="contact-panel">
+        <h3>Shared Maruthi contacts</h3>
+        <dl class="directory">
+          <div data-contact-row><dt>General enquiries</dt><dd><a {...contactBinding('group-general', 'phone', `tel:${site.generalPhone.tel}`, "")}>{contactText(site.generalPhone.display, "")}</a></dd></div>
+          <div data-contact-row><dt>Common WhatsApp</dt><dd><a {...contactBinding('group-whatsapp', 'whatsapp', whatsappUrl(), "")} target="_blank" rel="noopener">{contactText(site.generalPhone.display, "")}</a></dd></div>
+          <div data-contact-row hidden><dt>Shared admissions email</dt><dd><a {...contactBinding('group-admissions-email', 'email', undefined, '', true)}></a></dd></div>
+          <div data-contact-row><dt>Transport desk</dt><dd><a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></dd></div>
+          <div data-contact-row hidden><dt>Transport email</dt><dd><a {...contactBinding('group-transport-email', 'email', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>Hostel enquiries</dt><dd><a {...contactBinding('group-hostel-phone', 'phone', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>Hostel email</dt><dd><a {...contactBinding('group-hostel-email', 'email', undefined, '', true)}></a></dd></div>
+        </dl>
+        <p><a class="link-arrow" href={`${groupSite.url}/contact/`}>Group contact directory</a></p>
         <h3 class="follow">Follow Maruthi</h3>
         <ul class="plain">
           {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
@@ -73,9 +95,14 @@ import { groupSite, site, whatsappUrl } from '../data/site';
       <a class="btn btn--secondary" href="/programmes/bed/#eligibility">B.Ed eligibility guide</a>
     </div>
   </Section>
+  </div>
 </BaseLayout>
 
 <style>
+  .contact-grid{display:grid;gap:1.4rem 2rem;}
+  .contact-panel{border-top:1px solid var(--rule-2);padding-top:1rem;min-width:0}
+  .contact-panel h3{font-size:var(--fs-xl);color:var(--royal)}
+  @media(min-width:850px){.contact-grid{grid-template-columns:1.3fr 1fr 1fr}}
   address {
     font-style: normal;
     color: var(--ink-2);
@@ -89,6 +116,9 @@ import { groupSite, site, whatsappUrl } from '../data/site';
     gap: 0.5rem;
     overflow-wrap: anywhere;
   }
+  .directory {display:grid;gap:1rem;margin:0 0 1rem;overflow-wrap:anywhere;}
+  .directory dt {font-size:var(--fs-sm);font-weight:600;color:var(--ink-3);}
+  .directory dd {margin:0.2rem 0 0;}
   .plain span {
     display: inline-block;
     min-width: 6rem;
