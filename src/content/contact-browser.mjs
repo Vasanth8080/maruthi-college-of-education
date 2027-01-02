@@ -76,7 +76,11 @@ export async function refreshContacts({ endpoint, root, storage, request = fetch
     const map = parseContacts(await response.json());
     if (!map) throw new Error('Invalid directory');
     snapshot = map;
-    try { storage?.setItem(storageKey, JSON.stringify({ version: 1, ready: true, items: [...map.values()] })); } catch {}
+    try {
+      // Clear first: a quota error must not leave an older snapshot after withdrawal.
+      storage?.removeItem(storageKey);
+      storage?.setItem(storageKey, JSON.stringify({ version: 1, ready: true, items: [...map.values()] }));
+    } catch {}
   } catch { /* use the last approved snapshot, never the disabled static fallback */ }
   applyContacts(root, snapshot || new Map());
   return snapshot;
