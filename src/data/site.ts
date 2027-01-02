@@ -6,19 +6,20 @@
 import type { InstitutionId } from './types';
 
 type PhoneContact = { display: string; tel: string; whatsapp: string };
-const mobileContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919843808104' };
+const generalContact: PhoneContact = { display: '+91 98438 08104', tel: '+919843808104', whatsapp: '919843808104' };
+const admissionsContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: generalContact.whatsapp };
 
 export const contacts = {
-  general: mobileContact,
+  general: generalContact,
   admissions: {
-    'college-of-education': { ...mobileContact },
+    'college-of-education': { ...admissionsContact },
   } satisfies Record<InstitutionId, PhoneContact>,
 };
 
-export const admissionContact = (_institution?: InstitutionId): PhoneContact => contacts.general;
+export const admissionContact = (_institution?: InstitutionId): PhoneContact => contacts.admissions['college-of-education'];
 export const institutionFromPath = (_path: string): InstitutionId | undefined => 'college-of-education';
 export const enquiryInstitution = (_path: string): InstitutionId | undefined => 'college-of-education';
-export const contextualContact = (_path: string): PhoneContact => contacts.general;
+export const contextualContact = (path: string): PhoneContact => /^\/(admissions|programmes)(\/|$)/.test(path) ? admissionContact() : contacts.general;
 export const admissionEnquiryHref = (_path: string): string => '/admissions/#enquire';
 
 export const groupSite = {
@@ -44,10 +45,11 @@ export const site = {
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
   /** Mobile only: the Trust asked for no landline numbers on the websites (29 Dec 2026). */
-  phones: [{ label: 'Admissions phone', display: mobileContact.display, tel: mobileContact.tel }],
-  primaryPhone: mobileContact,
+  phones: [{ label: 'Admissions calls (shared)', display: admissionsContact.display, tel: admissionsContact.tel }],
+  primaryPhone: admissionsContact,
+  generalPhone: generalContact,
   transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
-  whatsapp: mobileContact.whatsapp,
+  whatsapp: generalContact.whatsapp,
   email: 'maruthi.coe@gmail.com',
   adminEmail: 'admin@maruthicollegeedu.org',
   officeHours: '',

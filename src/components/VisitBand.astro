@@ -1,6 +1,6 @@
 ---
 /** Closing band: a full-width photo of the college under royal blue. */
-import { admissionContact, institutionFromPath } from '../data/site';
+import { contacts } from '../data/site';
 interface Props {
   title: string;
   text: string;
@@ -12,7 +12,7 @@ interface Props {
   pos?: string;
 }
 const { title, text, enquireHref, visitHref, photo, pos = '50% 50%' } = Astro.props;
-const phone = admissionContact(institutionFromPath(enquireHref));
+const phone = contacts.general;
 ---
 
 <section class="visit on-dark" aria-labelledby="visit-h">
@@ -23,7 +23,7 @@ const phone = admissionContact(institutionFromPath(enquireHref));
     <div class="btn-row">
       <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
       <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>General enquiries: {phone.display}</a>
     </div>
   </div>
 </section>

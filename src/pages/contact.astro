@@ -23,7 +23,7 @@ import { groupSite, site, whatsappUrl } from '../data/site';
     secondary={{label:"Get directions",href:site.address.directionsUrl}}
   />
   <div class="pilot">
-  <Section tight title="Ways to reach us">
+  <Section tight title="Contact directory">
     <div class="contact-grid">
       <div class="contact-panel">
         <h3>Visit</h3>
@@ -36,21 +36,23 @@ import { groupSite, site, whatsappUrl } from '../data/site';
         </figure>
       </div>
       <div class="contact-panel">
-        <h3>Call</h3>
-        <ul class="plain">
-          {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-          <li><span>College bus enquiries</span> <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a></li>
-        </ul>
+        <h3>Admissions &amp; college enquiries</h3>
+        <dl class="directory">
+          <div><dt>Admissions calls (shared)</dt><dd><a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></dd></div>
+          <div><dt>College of Education enquiries</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>College administration</dt><dd><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></dd></div>
+          <div><dt>Transport desk</dt><dd><a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a></dd></div>
+        </dl>
         {site.officeHours && <p class="muted">{site.officeHours}</p>}
         <NeedNotes ids={['office-hours', 'edu-contacts']} />
       </div>
       <div class="contact-panel">
-        <h3>Message</h3>
-        <ul class="plain">
-          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp the college</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></li>
-        </ul>
+        <h3>Shared Maruthi contacts</h3>
+        <dl class="directory">
+          <div><dt>General enquiries</dt><dd><a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a></dd></div>
+          <div><dt>Common WhatsApp</dt><dd><a href={whatsappUrl()} target="_blank" rel="noopener">{site.generalPhone.display}</a></dd></div>
+        </dl>
+        <p><a class="link-arrow" href={`${groupSite.url}/contact/`}>Group contact directory</a></p>
         <h3 class="follow">Follow Maruthi</h3>
         <ul class="plain">
           {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
@@ -98,6 +100,9 @@ import { groupSite, site, whatsappUrl } from '../data/site';
     gap: 0.5rem;
     overflow-wrap: anywhere;
   }
+  .directory {display:grid;gap:1rem;margin:0 0 1rem;overflow-wrap:anywhere;}
+  .directory dt {font-size:var(--fs-sm);font-weight:600;color:var(--ink-3);}
+  .directory dd {margin:0.2rem 0 0;}
   .plain span {
     display: inline-block;
     min-width: 6rem;

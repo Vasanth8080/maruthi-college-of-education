@@ -1,12 +1,12 @@
 ---
-import { site, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
+import { site, admissionContact, enquiryInstitution, whatsappUrl } from '../data/site';
 interface Props {
   heading?: string;
   institutionName?: string;
   contactPerson?: string;
 }
 const { heading = 'Talk to us', institutionName, contactPerson } = Astro.props;
-const phone = contextualContact(Astro.url.pathname);
+const phone = admissionContact();
 const institution = enquiryInstitution(Astro.url.pathname);
 const message = institution ? 'Hello, I would like to enquire about admissions at Maruthi ' + institution.replace(/-/g, ' ') + '.' : undefined;
 ---
@@ -15,9 +15,10 @@ const message = institution ? 'Hello, I would like to enquire about admissions a
   <h3>{heading}</h3>
   {institutionName && <p class="inst">{institutionName}</p>}
   <ul>
-    <li><span>Admissions phone</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
-    <li><span>WhatsApp</span><a href={whatsappUrl(message, institution)} target="_blank" rel="noopener">Message on WhatsApp</a></li>
-    <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></li>
+    <li><span>Admissions calls (shared)</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
+    <li><span>General enquiries / common WhatsApp</span><a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a><a href={whatsappUrl(message, institution)} target="_blank" rel="noopener">Message on WhatsApp</a></li>
+    <li><span>College enquiries</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><span>Administration</span><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></li>
     {contactPerson && <li><span>Contact</span>{contactPerson}</li>}
     {site.officeHours && <li><span>Office hours</span>{site.officeHours}</li>}
   </ul>

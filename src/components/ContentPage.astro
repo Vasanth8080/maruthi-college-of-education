@@ -17,7 +17,7 @@ import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
 import { loadArticles, type ReadResult } from '../content/runtime';
 import type { EditorialItem } from '../content/types';
-import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
+import { admissionContact, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 import { isPublishable } from '../lib/verify';
 import type { PageContent } from '../data/pages/types';
 
@@ -240,7 +240,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+                    <a class="btn btn--secondary" href={`tel:${phone.tel}`}>{phone.tel === admissionContact().tel ? 'Admissions' : 'General enquiries'}: {phone.display}</a>
                     <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>

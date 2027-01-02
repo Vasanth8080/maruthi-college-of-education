@@ -112,19 +112,19 @@ export const statutoryCommittees = [
     name: 'Anti-Ragging Committee & Squad',
     purpose:
       'Set up under the UGC regulations and the Tamil Nadu Prohibition of Ragging Act, to prevent ragging and act on any complaint.',
-    contact: 'Principal’s Office, +91 97511 33133, maruthi.coe@gmail.com',
+    contact: 'Principal’s Office, shared admissions phone +91 97511 33133, maruthi.coe@gmail.com',
   },
   {
     name: 'Student Grievance Redressal Cell',
     purpose:
       'Takes complaints from student-teachers about studies, the office or campus life, in person or in writing.',
-    contact: 'Principal & Grievance Cell, +91 97511 33133, admin@maruthicollegeedu.org',
+    contact: 'Principal & Grievance Cell, shared admissions phone +91 97511 33133, admin@maruthicollegeedu.org',
   },
   {
     name: 'Internal Complaints Committee (ICC)',
     purpose:
       'Constituted under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 to ensure a safe, respectful environment for women students and staff.',
-    contact: 'College Office, +91 97511 33133, maruthi.coe@gmail.com',
+    contact: 'College Office, shared admissions phone +91 97511 33133, maruthi.coe@gmail.com',
   },
 ];
 
