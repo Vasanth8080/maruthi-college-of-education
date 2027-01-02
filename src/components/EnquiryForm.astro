@@ -74,13 +74,13 @@ const quals = ['B.A.', 'B.Sc.', 'B.Com.', 'B.E. / B.Tech.', 'M.A. / M.Sc. / M.Co
     <button class="btn btn--secondary back" type="button" data-back hidden>Back</button>
     <button class="btn btn--primary next" type="button" data-next hidden>Next</button>
     <button class="btn btn--primary send" type="submit" disabled>Continue to WhatsApp</button>
-    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. <span data-contact-row> Prefer to call admissions? <a {...contactBinding('group-admissions', 'phone', `tel:${phone.tel}`, "")}>{contactText(phone.display, "")}</a></span></p>
+    <p class="hint">Your enquiry opens as a WhatsApp draft. Do not include Aadhaar or certificates here. <span data-contact-row> Prefer to call admissions? <a {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, "")}>{contactText(phone.display, "")}</a></span></p>
   </div>
   <div class="sent full" role="status" tabindex="-1" hidden>
     <p><strong>Not sent yet.</strong> Press Send in WhatsApp to finish. If WhatsApp did not open, use one of these.</p>
     <div class="btn-row">
-      <a class="btn" data-wa-link {...contactBinding('group-general', 'whatsapp', `https://wa.me/${phone.whatsapp}`)} target="_blank" rel="noopener">Open WhatsApp</a>
-      <a class="btn btn--secondary" {...contactBinding('group-admissions', 'phone', `tel:${phone.tel}`, 'Call admissions: ')}>{contactText(phone.display, 'Call admissions: ')}</a>
+      <a class="btn" data-wa-link {...contactBinding('group-whatsapp', 'whatsapp', `https://wa.me/${phone.whatsapp}`)} target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn btn--secondary" {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, 'Call admissions: ')}>{contactText(phone.display, 'Call admissions: ')}</a>
     </div>
   </div>
   <noscript><p class="full">This form needs JavaScript. Please see the <a href="/contact/">contact directory</a> for enquiry options.</p></noscript>

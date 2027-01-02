@@ -107,7 +107,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
         }
       </ul>
       <p class="drawer-contact">
-        <a {...contactBinding('group-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
+        <a {...contactBinding('coe-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
         <a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a>
       </p>
     </nav>

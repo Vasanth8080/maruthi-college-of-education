@@ -37,13 +37,23 @@ import { groupSite, site, whatsappUrl } from '../data/site';
         </figure>
       </div>
       <div class="contact-panel">
-        <h3>Admissions &amp; college enquiries</h3>
+        <h3>College office &amp; admissions</h3>
         <dl class="directory">
+          <div data-contact-row hidden><dt>College admissions phone</dt><dd><a {...contactBinding('coe-admissions', 'phone', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>College admissions email</dt><dd><a {...contactBinding('coe-admissions-email', 'email', undefined, '', true)}></a></dd></div>
           <div data-contact-row><dt>Admissions calls (shared)</dt><dd><a {...contactBinding('group-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "")}>{contactText(site.primaryPhone.display, "")}</a></dd></div>
+           <div data-contact-row hidden><dt>College office phone</dt><dd><a {...contactBinding('coe-office', 'phone', undefined, '', true)}></a></dd></div>
           <div data-contact-row><dt>College of Education enquiries</dt><dd><a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a></dd></div>
           <div data-contact-row><dt>College administration</dt><dd><a {...contactBinding('coe-admin-email', 'email', `mailto:${site.adminEmail}`, "")}>{contactText(site.adminEmail, "")}</a></dd></div>
-          <div data-contact-row><dt>Transport desk</dt><dd><a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></dd></div>
         </dl>
+        <div data-contact-row hidden>
+          <h3 class="follow">Career &amp; placement enquiries</h3>
+          <dl class="directory">
+            <div data-contact-row hidden><dt>Placement phone</dt><dd><a {...contactBinding('coe-placement-phone', 'phone', undefined, '', true)}></a></dd></div>
+            <div data-contact-row hidden><dt>Placement email</dt><dd><a {...contactBinding('coe-placement-email', 'email', undefined, '', true)}></a></dd></div>
+            <div data-contact-row hidden><dt>Shared careers email</dt><dd><a {...contactBinding('group-careers-email', 'email', undefined, '', true)}></a></dd></div>
+          </dl>
+        </div>
         {site.officeHours && <p class="muted">{site.officeHours}</p>}
         <NeedNotes ids={['office-hours', 'edu-contacts']} />
       </div>
@@ -51,7 +61,12 @@ import { groupSite, site, whatsappUrl } from '../data/site';
         <h3>Shared Maruthi contacts</h3>
         <dl class="directory">
           <div data-contact-row><dt>General enquiries</dt><dd><a {...contactBinding('group-general', 'phone', `tel:${site.generalPhone.tel}`, "")}>{contactText(site.generalPhone.display, "")}</a></dd></div>
-          <div data-contact-row><dt>Common WhatsApp</dt><dd><a {...contactBinding('group-general', 'whatsapp', whatsappUrl(), "")} target="_blank" rel="noopener">{contactText(site.generalPhone.display, "")}</a></dd></div>
+          <div data-contact-row><dt>Common WhatsApp</dt><dd><a {...contactBinding('group-whatsapp', 'whatsapp', whatsappUrl(), "")} target="_blank" rel="noopener">{contactText(site.generalPhone.display, "")}</a></dd></div>
+          <div data-contact-row hidden><dt>Shared admissions email</dt><dd><a {...contactBinding('group-admissions-email', 'email', undefined, '', true)}></a></dd></div>
+          <div data-contact-row><dt>Transport desk</dt><dd><a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></dd></div>
+          <div data-contact-row hidden><dt>Transport email</dt><dd><a {...contactBinding('group-transport-email', 'email', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>Hostel enquiries</dt><dd><a {...contactBinding('group-hostel-phone', 'phone', undefined, '', true)}></a></dd></div>
+          <div data-contact-row hidden><dt>Hostel email</dt><dd><a {...contactBinding('group-hostel-email', 'email', undefined, '', true)}></a></dd></div>
         </dl>
         <p><a class="link-arrow" href={`${groupSite.url}/contact/`}>Group contact directory</a></p>
         <h3 class="follow">Follow Maruthi</h3>

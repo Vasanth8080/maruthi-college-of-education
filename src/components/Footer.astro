@@ -37,9 +37,9 @@ const year = new Date().getFullYear();
         <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
       </address>
       <p>
-        <a {...contactBinding('group-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
+        <a {...contactBinding('coe-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "Admissions: ")}>{contactText(site.primaryPhone.display, "Admissions: ")}</a>
         <a {...contactBinding('group-general', 'phone', `tel:${site.generalPhone.tel}`, "General enquiries: ")}>{contactText(site.generalPhone.display, "General enquiries: ")}</a>
-        <a {...contactBinding('group-general', 'whatsapp', whatsappUrl())} target="_blank" rel="noopener">Common WhatsApp</a>
+        <a {...contactBinding('group-whatsapp', 'whatsapp', whatsappUrl())} target="_blank" rel="noopener">Common WhatsApp</a>
         <a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a>
       </p>
     </div>

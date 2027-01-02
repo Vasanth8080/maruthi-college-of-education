@@ -93,7 +93,7 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <div class="cover-tag">
         <strong>NCTE recognised, TNTEU affiliated</strong>
         <p>Near Attur, Salem, since 2007.</p>
-        <a class="cover-phone" {...contactBinding('group-admissions', 'phone', `tel:${phone.tel}`, "Call admissions: ")}>{contactText(phone.display, "Call admissions: ")}</a>
+        <a class="cover-phone" {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, "Call admissions: ")}>{contactText(phone.display, "Call admissions: ")}</a>
       </div>
       <div class="cover-border" aria-hidden="true"></div>
     </div>
@@ -240,8 +240,8 @@ const faqs = marketingEducationFaqs.flatMap((f) => {
       <div class="closing-actions">
         <a class="btn btn--primary btn--lg" href="#marks">Check your B.Ed marks</a>
         <a class="closing-link" href="/admissions/#enquire">Admission enquiry</a>
-        <a class="closing-link" {...contactBinding('group-admissions', 'phone', `tel:${phone.tel}`, "Call admissions: ")}>{contactText(phone.display, "Call admissions: ")}</a>
-        <a class="closing-link" {...contactBinding('group-general', 'whatsapp', visitUrl)}>WhatsApp</a>
+        <a class="closing-link" {...contactBinding('coe-admissions', 'phone', `tel:${phone.tel}`, "Call admissions: ")}>{contactText(phone.display, "Call admissions: ")}</a>
+        <a class="closing-link" {...contactBinding('group-whatsapp', 'whatsapp', visitUrl)}>WhatsApp</a>
       </div>
     </div>
   </section>
