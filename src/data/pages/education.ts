@@ -65,6 +65,18 @@ export const educationPages: PageContent[] = [
         needs: ['edu-practice-schools'],
       },
       {
+        kind: 'list',
+        title: 'What you do during the internship',
+        style: 'check',
+        items: [
+          'Teach at two levels: Classes 6–8 and Classes 9–10 (Classes 11–12 if you hold a master’s degree).',
+          'Prepare about 50 lesson plans, 25 for each level.',
+          'Prepare teaching aids and achievement tests.',
+          'Obtain the School Internship Completion Certificate from the headmaster for submission by the college to TNTEU.',
+        ],
+        note: 'College office’s December 2026 B.Ed information sheet and TNTEU B.Ed regulations (2021–22); the university rules for your admission batch apply.',
+      },
+      {
         kind: 'split',
         title: 'Out in local schools: Ennum Ezhuthum, 2024',
         id: 'school-experience',

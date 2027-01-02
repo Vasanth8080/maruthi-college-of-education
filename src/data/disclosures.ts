@@ -92,7 +92,7 @@ export const landAndBuildingRows = [
   { item: 'Classrooms & Lecture Halls', detail: 'Lecture halls for the B.Ed and M.Ed classes' },
   { item: 'Multipurpose & Seminar Halls', detail: 'A multipurpose hall and a seminar hall for workshops, micro-teaching and college events' },
   { item: 'Staff & Administrative Rooms', detail: 'Principal’s office, administrative office, ladies’ staff room, gents’ staff room, and notice boards' },
-  { item: 'Safety & Fire Compliance', detail: 'The earlier Fire Safety No Objection Certificate expired on 1 May 2023. Contact the college office for the current certificate.' },
+  { item: 'Safety & Fire Compliance', detail: 'Earlier Fire Safety No Objection Certificate: valid until 1 May 2023.' },
 ];
 
 export const instructionalFacilityRows = [

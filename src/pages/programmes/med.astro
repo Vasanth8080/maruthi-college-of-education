@@ -58,10 +58,10 @@ const report = officePack.results.med;
       <p>The TNTEU CBCS 2020–21 framework, used for the 2025–27 batch research proposal circular, sets out four phases:</p>
     </div>
     <ol class="med-timeline">
-      <li><span>Semester 1</span><strong>Research question</strong><p>Identify research topics with faculty committee supervision.</p></li>
-      <li><span>Semester 2</span><strong>Proposal</strong><p>Prepare and present the research proposal.</p></li>
-      <li><span>Semester 3</span><strong>Research tools and data</strong><p>Develop research tools and collect data.</p></li>
-      <li><span>Semester 4</span><strong>Dissertation and viva</strong><p>Analyse evidence, complete the dissertation and present it at the viva.</p></li>
+      <li><span>Semester 1</span><strong>Research question</strong><p>Select two research topics with your guide and submit them to the university for approval.</p></li>
+      <li><span>Semester 2</span><strong>Proposal</strong><p>Prepare and present the research proposal at a colloquium.</p></li>
+      <li><span>Semester 3</span><strong>Research tools and data</strong><p>Develop or adapt research tools, present them at a colloquium and collect data.</p></li>
+      <li><span>Semester 4</span><strong>Dissertation and viva</strong><p>Analyse evidence, give a final presentation, submit the dissertation and attend the viva.</p></li>
     </ol>
     <div class="prose">
       <p class="fine">
@@ -95,7 +95,12 @@ const report = officePack.results.med;
       <div><dt>Pass requirement</dt><dd>50% in internal and external marks</dd></div>
       <div><dt>Time to finish</dt><dd>Within 3 years of joining</dd></div>
     </dl>
-    <p class="fine">Source: {officePack.source}. The university regulations applicable to the admission batch govern assessment.</p>
+    <div class="table-wrap" style="max-width:30rem;margin-top:1.5rem" tabindex="0" role="region" aria-label="M.Ed grading table">
+      <table><thead><tr><th scope="col">Marks</th><th scope="col">Grade</th><th scope="col">Grade point</th></tr></thead>
+        <tbody>{[['90–100','A+','10'],['80–89','A','9'],['70–79','B','8'],['60–69','C','7'],['50–59','D','6'],['Below 50','F (re-appear)','0']].map(([marks, grade, point])=><tr><td>{marks}</td><td>{grade}</td><td>{point}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="fine">The December 2026 office sheet records the grade scale above and a medical attendance concession of up to 10%, with a Government doctor’s certificate and Vice-Chancellor approval. Sources: {officePack.source}; <a href="https://www.tnteu.ac.in/pdf/Criteria1/Criteria1.1/1.1.1/M.Ed_syllabus_CBCS_2020-2021.pdf">M.Ed CBCS regulations (2020–21)</a>. The university regulations applicable to the admission batch govern assessment.</p>
   </Section>
   <Section title="University examination results" intro={`M.Ed ${report.batch} batch`}>
     <div class="split split--even split--mid">

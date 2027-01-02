@@ -6,7 +6,7 @@ export const people: PersonRecord[] = [
   {
     id: 'edu-principal-shanmugaboopathi',
     name: 'Dr. P. S. Shanmugaboopathi',
-    qualification: 'M.Sc., M.Ed., M.Phil., Ph.D.',
+    qualification: 'M.Sc., M.Ed., Ph.D.',
     role: 'Principal',
     institution: 'college-of-education',
     activeFrom: '2017-01-12',
@@ -19,9 +19,9 @@ export const people: PersonRecord[] = [
       credit: 'https://maruthicollegeedu.org/images/principal_photo_new.jpg',
     },
     message: [
-      'Dr. P. S. Shanmugaboopathi was identified as Principal at the July 2026 convocation. Contact the office for the current appointment.',
+      'Principal since January 2017, with 19 years of teaching experience as of December 2026.',
     ],
-    source: 'College’s July 2026 convocation record and archival principal profile, maruthicollegeedu.org',
+    source: 'College office’s B.Ed and M.Ed information sheets (Dec 2026) and archival principal profile, maruthicollegeedu.org',
   },
   {
     id: 'edu-chairman-sundaram',

@@ -19,7 +19,6 @@ import {
   type StatutoryDocument,
 } from '../data/disclosures';
 import { educationRecognition, educationRecognitionSource } from '../data/programmes';
-import { site } from '../data/site';
 import { officePack } from '../data/officePack';
 const affiliation = officePack.affiliation;
 
@@ -145,10 +144,9 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
 
   </div>
   <CtaBand
-    headline="Need an official document?"
-    text={`Tell us the programme and academic year to request an available copy. Email ${site.email}.`}
-    primary={{ label: 'Contact the office', href: '/contact/' }}
-    secondary={{ label: 'NAAC & quality', href: '/naac/' }}
+    headline="Recognition and quality"
+    primary={{ label: 'NAAC & quality', href: '/naac/' }}
+    secondary={{ label: 'College programmes', href: '/programmes/' }}
   />
 </BaseLayout>
 
