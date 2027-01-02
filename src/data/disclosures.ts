@@ -6,7 +6,7 @@
 
 export const recognitionSummary = {
   established: '2007',
-  trust: 'Maruthi Educational Trust (founded 1995)',
+  trust: 'Maruthi Educational Trust (Since 1996)',
   ncteInitialOrder: 'No. F.SRO/NCTE/B.Ed/2006-2007/8656',
   ncteInitialDate: '24/10/2006',
   bedCode: 'APS04476',

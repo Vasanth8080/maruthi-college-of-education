@@ -16,7 +16,6 @@ const [trust, management] = await Promise.all([loadTrust(), loadPeople({ trust: 
 const rows = cmsConfigured() ? (trust.ok ? trust.value.map(person => ({ name: person.name, designation: person.role })) : []) : governingBody;
 const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' : governingBodySource + '.';
 const trustTimeline = [
-  { year: '1995', institution: 'Maruthi Educational Trust', detail: 'The Trust is founded.' },
   { year: '1996–97', institution: 'Maruthi Polytechnic College', detail: 'The Trust’s first institution opens.' },
   { year: '2001', institution: 'Maruthi School', detail: 'The school opens. It has been a Matriculation school since 2020.' },
   { year: '2007', institution: 'Maruthi College of Education', detail: 'College of Education opens in 2007 following the initial NCTE recognition order dated 24 October 2006.' },
@@ -83,7 +82,7 @@ const trustTimeline = [
     </div>}
   </Section>
 
-  <Section title="Maruthi Educational Trust, founded 1995">
+  <Section title="Maruthi Educational Trust · Since 1996">
     <ol class="history-timeline">
       {trustTimeline.map(row=><li><time>{row.year}</time><div><h3>{row.institution}</h3><p>{row.detail}</p></div></li>)}
     </ol>
