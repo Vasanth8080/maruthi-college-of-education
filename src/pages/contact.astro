@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialHero from '../components/EditorialHero.astro';
 import '../styles/inner-pilot.css';
@@ -38,10 +39,10 @@ import { groupSite, site, whatsappUrl } from '../data/site';
       <div class="contact-panel">
         <h3>Admissions &amp; college enquiries</h3>
         <dl class="directory">
-          <div><dt>Admissions calls (shared)</dt><dd><a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></dd></div>
-          <div><dt>College of Education enquiries</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-          <div><dt>College administration</dt><dd><a href={`mailto:${site.adminEmail}`}>{site.adminEmail}</a></dd></div>
-          <div><dt>Transport desk</dt><dd><a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a></dd></div>
+          <div data-contact-row><dt>Admissions calls (shared)</dt><dd><a {...contactBinding('group-admissions', 'phone', `tel:${site.primaryPhone.tel}`, "")}>{contactText(site.primaryPhone.display, "")}</a></dd></div>
+          <div data-contact-row><dt>College of Education enquiries</dt><dd><a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a></dd></div>
+          <div data-contact-row><dt>College administration</dt><dd><a {...contactBinding('coe-admin-email', 'email', `mailto:${site.adminEmail}`, "")}>{contactText(site.adminEmail, "")}</a></dd></div>
+          <div data-contact-row><dt>Transport desk</dt><dd><a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></dd></div>
         </dl>
         {site.officeHours && <p class="muted">{site.officeHours}</p>}
         <NeedNotes ids={['office-hours', 'edu-contacts']} />
@@ -49,8 +50,8 @@ import { groupSite, site, whatsappUrl } from '../data/site';
       <div class="contact-panel">
         <h3>Shared Maruthi contacts</h3>
         <dl class="directory">
-          <div><dt>General enquiries</dt><dd><a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a></dd></div>
-          <div><dt>Common WhatsApp</dt><dd><a href={whatsappUrl()} target="_blank" rel="noopener">{site.generalPhone.display}</a></dd></div>
+          <div data-contact-row><dt>General enquiries</dt><dd><a {...contactBinding('group-general', 'phone', `tel:${site.generalPhone.tel}`, "")}>{contactText(site.generalPhone.display, "")}</a></dd></div>
+          <div data-contact-row><dt>Common WhatsApp</dt><dd><a {...contactBinding('group-general', 'whatsapp', whatsappUrl(), "")} target="_blank" rel="noopener">{contactText(site.generalPhone.display, "")}</a></dd></div>
         </dl>
         <p><a class="link-arrow" href={`${groupSite.url}/contact/`}>Group contact directory</a></p>
         <h3 class="follow">Follow Maruthi</h3>

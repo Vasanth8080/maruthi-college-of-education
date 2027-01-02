@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialHero from '../components/EditorialHero.astro';
 import Section from '../components/Section.astro';
@@ -34,7 +35,7 @@ const fees = publishedDocuments.find(d => d.category === 'Finance & Fees' && d.t
       <div class="visitor-grid">
         <article><h3>Fees & concessions</h3><p>Enquire for the admission-year fee schedule, including university or examination charges and any applicable residential or transport charges. The Trust considers concessions case by case.</p>{fees && <p class="note"><a href={fees.href}>{fees.title}</a> (historical fee schedule, {fees.period})</p>}</article>
         <article><h3>Hostel accommodation</h3><p>{hostelFor('college-of-education')} {hostel.separate}</p><a class="link-arrow" href="/facilities/#hostel">Hostel & transport</a></article>
-        <article><h3>College bus</h3><p>Shared Maruthi buses serve nearby towns and villages. For route and timing enquiries, contact <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a>.</p><a class="link-arrow" href="/contact/">Campus directions</a></article>
+        <article><h3>College bus</h3><p>Shared Maruthi buses serve nearby towns and villages. For route and timing enquiries, see the <a href="/contact/">transport desk</a><span data-contact-row> or call <a {...contactBinding('group-transport', 'phone', `tel:${site.transportPhone.tel}`, "")}>{contactText(site.transportPhone.display, "")}</a></span>.</p><a class="link-arrow" href="/contact/">Campus directions</a></article>
       </div>
     </Section>
     <Section variant="alt" id="enquire" title="Make an admission enquiry" intro="Tell us your degree and marks. An enquiry is not an application or confirmation of a seat.">

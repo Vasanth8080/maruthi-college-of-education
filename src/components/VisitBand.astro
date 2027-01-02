@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 /** Closing band: a full-width photo of the college under royal blue. */
 import { contacts } from '../data/site';
 interface Props {
@@ -22,8 +23,8 @@ const phone = contacts.general;
     <p>{text}</p>
     <div class="btn-row">
       <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
-      <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-      <a class="btn btn--secondary" href={`tel:${phone.tel}`}>General enquiries: {phone.display}</a>
+      <a class="btn btn--secondary" {...contactBinding('group-general', 'whatsapp', visitHref)} target="_blank" rel="noopener">Plan a visit</a>
+      <a class="btn btn--secondary" {...contactBinding('group-general', 'phone', `tel:${phone.tel}`, "General enquiries: ")}>{contactText(phone.display, "General enquiries: ")}</a>
     </div>
   </div>
 </section>

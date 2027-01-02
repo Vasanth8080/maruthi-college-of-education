@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 export const prerender = false;
 import { cmsConfigured, loadTrust } from '../content/runtime';
 Astro.response.headers.set('Cache-Control', 'no-store');
@@ -19,6 +20,7 @@ import {
   type StatutoryDocument,
 } from '../data/disclosures';
 import { educationRecognition, educationRecognitionSource } from '../data/programmes';
+import { site } from '../data/site';
 import { officePack } from '../data/officePack';
 const affiliation = officePack.affiliation;
 
@@ -125,7 +127,7 @@ const trustIntro = cmsConfigured() ? 'Current published Trust office-bearers.' :
         <article>
           <h3>{c.name}</h3>
           <p>{c.purpose}</p>
-          <p class="contact">{c.contact}</p>
+          <p class="contact">{c.contact}<span data-contact-row> · <a {...contactBinding('group-admissions','phone',`tel:${site.primaryPhone.tel}`,'Shared admissions phone: ')}>{contactText(site.primaryPhone.display,'Shared admissions phone: ')}</a></span><span data-contact-row> · <a {...contactBinding(c.contactEmail === 'coe-admin-email' ? 'coe-admin-email' : 'coe-email','email',`mailto:${c.contactEmail === 'coe-admin-email' ? site.adminEmail : site.email}`,'')}>{contactText(c.contactEmail === 'coe-admin-email' ? site.adminEmail : site.email)}</a></span></p>
         </article>
       ))}
     </div>

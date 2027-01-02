@@ -10,7 +10,6 @@
  */
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
-import { site } from '../site';
 import { photos } from '../media';
 
 const inst = 'college-of-education' as const;
@@ -252,7 +251,7 @@ export const educationPages: PageContent[] = [
           { title: 'Library', text: '8,053 books and 30 journals (2023–24), with a reading room that seats 50.' },
           { title: 'Seminar and multipurpose halls', text: 'For seminars, workshops and college events.' },
           { title: 'Sports', text: 'Courts for volleyball, football, basketball, kabaddi, handball and ball badminton.' },
-          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. Call the transport office on '+site.transportPhone.display+' to check routes and timings.' },
+          { title: 'College bus', text: 'Shared Maruthi buses from the surrounding towns and villages. See the <a href="/contact/">transport desk</a> for routes and timings.' },
         ],
         needs: ['edu-facilities'],
       },

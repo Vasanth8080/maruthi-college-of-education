@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 /**
  * Renders a data-driven page (src/data/content) with the standard template:
  * Hero → content blocks → next step. Verified facts render; anything still
@@ -240,8 +241,8 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${phone.tel}`}>{phone.tel === admissionContact().tel ? 'Admissions' : 'General enquiries'}: {phone.display}</a>
-                    <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
+                    <a class="btn btn--secondary" {...contactBinding(phone.tel === admissionContact().tel ? 'group-admissions' : 'group-general', 'phone', `tel:${phone.tel}`, phone.tel === admissionContact().tel ? 'Admissions: ' : 'General enquiries: ')}>{contactText(phone.display, phone.tel === admissionContact().tel ? 'Admissions: ' : 'General enquiries: ')}</a>
+                    <a class="btn btn--secondary" {...contactBinding('group-general', 'whatsapp', whatsappUrl(b.whatsappText, contactInstitution))} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
             </Section>

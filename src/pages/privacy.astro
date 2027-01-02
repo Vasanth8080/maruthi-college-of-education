@@ -1,4 +1,5 @@
 ---
+import { contactBinding, contactText } from '../content/contact-bindings';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditorialHero from '../components/EditorialHero.astro';
 import '../styles/inner-pilot.css';
@@ -47,7 +48,7 @@ import { site } from '../data/site';
       <h2>Changes to this policy</h2>
       <p>We will update this policy before introducing new services that change how your personal information is processed.</p>
 
-      <p class="contact-note"><strong>Website contact:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="contact-note" data-contact-row><strong>Website contact:</strong> <a {...contactBinding('coe-email', 'email', `mailto:${site.email}`, "")}>{contactText(site.email, "")}</a></p>
     </div>
   </Section></div>
 </BaseLayout>
